@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-11-30T04:58">
+<meta name="build" content="2026-11-30T04:59">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -265,8 +265,10 @@ const TABS=[
  ${sp('역',c=>c.h.stn)}
  ${sp('지형',c=>`<span style="color:var(--${col(c.h.slope[0])})">${c.h.slope[1]}</span>`)}
  ${g('돈')}
- ${sp('은행 대출',c=>c.R.bank?fmtE(c.R.bank):'없음')}
+ ${sp('증여',c=>fmtE(c.R.G))}
  ${sp('증여세',c=>fmtE(c.R.T))}
+ ${sp('무이자 차용',c=>fmtE(c.R.free))}
+ ${sp('은행 대출',c=>c.R.bank?fmtE(c.R.bank):'없음')}
  ${sp('부대비용',c=>fmtE(c.R.costs))}
  ${sp('매달',c=>`<b>${fmtE(c.R.m)}</b>`)}
  </tbody></table>
