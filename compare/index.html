@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-11-30T05:01">
+<meta name="build" content="2026-11-30T05:05">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -318,8 +318,6 @@ $('chips').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(T+1,true);e
 $('prev').addEventListener('click',()=>{go(T-1)});
 $('next').addEventListener('click',()=>{go(T+1)});
 addEventListener('hashchange',()=>{fromHash();render()});
-let sx=null;$('view').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-$('view').addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>70)go(T+(d<0?1:-1))},{passive:true});
 $('inputs').addEventListener('input',render);
 $('view').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;MODE=b.dataset.mode;try{localStorage.setItem('house-compare-mode2',MODE)}catch(e){}render()});
 render();
