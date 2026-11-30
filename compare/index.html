@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-11-30T05:05">
+<meta name="build" content="2026-11-30T05:12">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -78,10 +78,11 @@ ul.pc{margin:0;padding-left:18px;font-size:13.5px}ul.pc li{margin:2px 0}
 .sub{font-size:12px;font-weight:700;color:var(--mute);margin:4px 0 0}
 dl.facts{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 10px;margin:0;font-size:13px}dl.facts dt{color:var(--mute)}dl.facts dd{margin:0}
 .verdict{background:var(--acs);border-radius:12px;padding:12px 14px;font-size:13.5px}.verdict p{margin:4px 0}
+.modebox{background:var(--panel);border-radius:10px;padding:8px}.modebox .mt{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--mute)}.modebox .seg{margin:0;background:transparent;padding:0;grid-template-columns:1fr;gap:6px}.modebox .seg button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;min-height:44px;padding:6px 12px}.modebox .seg button small{display:inline;font-size:12.5px;color:var(--ink);white-space:nowrap}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--panel);border-radius:12px;padding:4px;margin:0 0 12px}
 .seg button{font:inherit;font-size:13.5px;min-height:48px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;padding:6px;line-height:1.3}
 .seg button small{display:block;font-size:11.5px;color:var(--mute);font-weight:400}
-.seg button[aria-pressed=true]{background:var(--bg);color:var(--ac);font-weight:700;box-shadow:0 1px 3px light-dark(#0002,#0006)}
+.seg button{background:var(--bg)!important;border:1px solid var(--line)!important}.seg button[aria-pressed=true]{border:2px solid var(--ac)!important;color:var(--ac);font-weight:700;box-shadow:0 1px 3px light-dark(#0002,#0006)}
 details.cost summary{cursor:pointer;font-size:12.5px;color:var(--ac);min-height:32px;display:flex;align-items:center}details.cost dl{margin-top:4px}details.cost dt{font-size:12px}details.cost dd{font-size:12.5px}
 .alert{margin:0;background:var(--badb);color:var(--bad);border-left:3px solid var(--bad);border-radius:6px;padding:4px 8px;font-size:12px;font-weight:500;line-height:1.45}
 .scroll{overflow-x:auto}
@@ -113,7 +114,7 @@ footer{font-size:12px;color:var(--mute)}footer a{color:var(--ac)}
 <header>
 <a class="home" href="../">‹ 홈</a>
 <h1>후보 3곳 집 비교</h1>
-<p>항목을 누르면 세 집을 같은 기준으로 나란히 볼 수 있어요. 6억 이하는 가족 돈만, 6억 넘는 집도 지금은 대출 없이 증여로 계산해요(“필요한 돈” 탭에서 대출 방식으로 바꿔 볼 수 있어요). 2026년 11월 30일 기준이에요.</p>
+<p>항목을 누르면 세 집을 같은 기준으로 나란히 볼 수 있어요. 6억 이하는 가족 돈만, 6억 넘는 집도 지금은 대출 없이 증여로 계산해요(더포레스트힐 카드에서 대출 섞는 방식으로 바꿔 볼 수 있어요). 2026년 11월 30일 기준이에요.</p>
 </header>
 <div class="bar"><div class="chips" role="tablist" id="chips"></div></div>
 <main>
@@ -225,7 +226,9 @@ function calc(h,I,mode){mode=mode||MODE;
  R.G=G;R.T=giftTax(G,1200);R.put=Math.max(0,R.own0-R.T);
  R.bm=pmt(R.bank,I.rate,30);R.bInt1=R.bank*I.rate/1200;R.bPrin1=R.bm-R.bInt1;R.iAll=R.bank?R.bm*360-R.bank:0;R.fm=R.free*I.fsRepay/1200;R.m=R.bm+R.fm;
  R.i5=cumInt(R.bank,I.rate,30,60);R.c5=R.T+R.i5;R.cash=I.jeonse+I.cash;R.fam=R.G+R.free;return R}
-const modeBox=()=>`<div class="seg" role="group" aria-label="6억 넘는 집 조달 방식">${[['gift','대출 없이 증여','부족분 전부 증여'],['match','증여 6억 집만큼','나머지 대출'],['fixed','은행 1억','나머지 증여']].map(m=>`<button type="button" data-mode="${m[0]}" aria-pressed="${MODE===m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div>`;
+const fmtA=v=>v>=10000?(Math.round(v/1000)/10)+'억':fmtE(v);
+const modeBox=(h)=>{const I=read(),M=[['gift','전부 증여'],['match','해링턴만큼 증여'],['fixed','대출 1억']].map(m=>{const R=calc(h,I,m[0]);return [m[0],m[1],R.bank?`증여 ${fmtA(R.G)} + 대출 ${fmtE(R.bank)}`:`증여 ${fmtA(R.G)} · 대출 없음`]});
+ return `<div class="modebox"><p class="mt">6억 넘는 부분을 채우는 방법</p><div class="seg" role="group" aria-label="6억 넘는 부분을 채우는 방법">${M.map(m=>`<button type="button" data-mode="${m[0]}" aria-pressed="${MODE===m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div></div>`};
 const costLine=(R,I,h)=>`<details class="cost"><summary>부대비용 ${fmtE(R.costs)} 내역</summary><dl class="facts">
 <dt>취득세</dt><dd>${fmtE(R.acq)} (${R.rate}%)</dd><dt>지방교육세</dt><dd>${fmtE(R.edu)} (취득세의 10%)</dd><dt>생애최초 감면</dt><dd>−${fmtE(-R.relief)}</dd>
 <dt>중개보수</dt><dd>${fmtE(R.broker)} (0.4% + 부가세, 상한)</dd>
@@ -275,15 +278,15 @@ const TABS=[
  </tbody></table>
  <p class="note">방·욕실은 해링턴만 매물 설명 기준이고 나머지는 추정이에요. 입주 시기: 해링턴은 계약 후 1~2개월, 포레스트힐은 허가·본계약·대출 심사 후, 임곡은 집주인 일정.</p>`}},
 {id:'money',t:'필요한 돈',q:'집마다 누구 돈이 얼마나 들어가나',qs:'내 돈, 증여, 부모님 차용(무이자, 매년 5% 상환), 은행으로 나눠서 보여줘요.',r(C){
- const I=read();return `${modeBox()}<div class="list">${C.map((c,i)=>{const R=c.R,p=c.h.price,seg=[[R.free,'var(--fam)','차용'],[R.G,'light-dark(#e08a1e,#f0b35a)','증여'],[R.put,'var(--ac)','내 돈'],[R.bank,'var(--bank)','은행']].filter(s=>s[0]>0.5);
- return `<article class="it">${head(c,i)}
+ const I=read();return `<div class="list">${C.map((c,i)=>{const R=c.R,p=c.h.price,seg=[[R.free,'var(--fam)','차용'],[R.G,'light-dark(#e08a1e,#f0b35a)','증여'],[R.put,'var(--ac)','내 돈'],[R.bank,'var(--bank)','은행']].filter(s=>s[0]>0.5);
+ return `<article class="it">${head(c,i)}${R.over?modeBox(c.h):''}
  <div class="stack" aria-hidden="true">${seg.map(s=>`<i style="width:${s[0]/p*100}%;background:${s[1]}"></i>`).join('')}</div>
  <div class="leg">${seg.map(s=>`<span><i class="dot" style="background:${s[1]}"></i>${s[2]} ${fmtE(s[0])}</span>`).join('')}</div>
  <div class="kv"><div><span>부모님 차용 (무이자)</span><b>${fmtE(R.free)}</b></div><div><span>증여받는 돈</span><b>${fmtE(R.G)}</b></div><div><span>증여세 (내 돈)</span><b>${fmtE(R.T)}</b></div><div><span>은행 대출</span><b>${R.bank?fmtE(R.bank):'없음'}</b></div><div><span>내 돈</span><b>${fmtE(R.put)}</b></div><div><span>취득세 등 부대비용</span><b>${fmtE(R.costs)}</b></div></div>${costLine(R,I,c.h)}</article>`}).join('')}</div>
  <h2 style="margin-top:16px">증여세 비교</h2>${bars(C,c=>c.R.T)}`}},
 {id:'month',t:'매달 내는 돈',q:'매달 부모님과 은행에 각각 얼마',qs:'부모님께는 차용 상환, 은행에는 원리금이에요.',r(C){
  const w=win(C,c=>c.R.m),I=read();
- return `${modeBox()}<div class="list">${C.map((c,i)=>{const R=c.R;return `<article class="it${w[i]?' win':''}">${head(c,i,fmtE(R.m),'매달 합계')}
+ return `<div class="list">${C.map((c,i)=>{const R=c.R;return `<article class="it${w[i]?' win':''}">${head(c,i,fmtE(R.m),'매달 합계')}${R.over?modeBox(c.h):''}
  <div><div class="mrow"><span><i class="dot" style="background:var(--fam)"></i>부모님께 갚는 돈</span><b>${fmtE(R.fm)}</b><small>차용 ${fmtE(R.free)} × ${I.fsRepay}% ÷ 12 · 1년 ${fmtE(R.fm*12)}</small></div>
  <div class="mrow"><span><i class="dot" style="background:var(--bank)"></i>은행 원리금</span><b>${R.bank?fmtE(R.bm):'0원'}</b><small>${R.bank?`첫 달 이자 ${fmtE(R.bInt1)} + 원금 ${fmtE(R.bPrin1)} · 금리 ${I.rate}% 30년 · 이자 총 ${fmtE(R.iAll)}`:'은행 대출 없음'}</small></div>
  <div class="mrow tot"><span>합계</span><b>${fmtE(R.m)}</b></div></div></article>`}).join('')}</div>
