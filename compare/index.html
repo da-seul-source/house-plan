@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-11-30T04:56">
+<meta name="build" content="2026-11-30T04:58">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -78,12 +78,12 @@ ul.pc{margin:0;padding-left:18px;font-size:13.5px}ul.pc li{margin:2px 0}
 .sub{font-size:12px;font-weight:700;color:var(--mute);margin:4px 0 0}
 dl.facts{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 10px;margin:0;font-size:13px}dl.facts dt{color:var(--mute)}dl.facts dd{margin:0}
 .verdict{background:var(--acs);border-radius:12px;padding:12px 14px;font-size:13.5px}.verdict p{margin:4px 0}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);border-radius:12px;padding:4px;margin:0 0 12px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--panel);border-radius:12px;padding:4px;margin:0 0 12px}
 .seg button{font:inherit;font-size:13.5px;min-height:48px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;padding:6px;line-height:1.3}
 .seg button small{display:block;font-size:11.5px;color:var(--mute);font-weight:400}
 .seg button[aria-pressed=true]{background:var(--bg);color:var(--ac);font-weight:700;box-shadow:0 1px 3px light-dark(#0002,#0006)}
 details.cost summary{cursor:pointer;font-size:12.5px;color:var(--ac);min-height:32px;display:flex;align-items:center}details.cost dl{margin-top:4px}details.cost dt{font-size:12px}details.cost dd{font-size:12.5px}
-.alert{margin:0;background:var(--badb);color:var(--bad);border-left:4px solid var(--bad);border-radius:8px;padding:8px 10px;font-size:13.5px;font-weight:700;line-height:1.5}
+.alert{margin:0;background:var(--badb);color:var(--bad);border-left:3px solid var(--bad);border-radius:6px;padding:4px 8px;font-size:12px;font-weight:500;line-height:1.45}
 .scroll{overflow-x:auto}
 table.spec{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4;table-layout:fixed;min-width:340px}
 table.spec th,table.spec td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -112,7 +112,7 @@ footer{font-size:12px;color:var(--mute)}footer a{color:var(--ac)}
 <header>
 <a class="home" href="../">‹ 홈</a>
 <h1>후보 3곳 집 비교</h1>
-<p>항목을 누르면 세 집을 같은 기준으로 나란히 볼 수 있어요. 6억 이하는 가족 돈만, 6억 넘는 집은 6억 집과 같은 금액을 증여받고 모자란 만큼만 대출해요(은행 1억 고정으로 바꿔 볼 수 있어요). 2026년 11월 30일 기준이에요.</p>
+<p>항목을 누르면 세 집을 같은 기준으로 나란히 볼 수 있어요. 6억 이하는 가족 돈만, 6억 넘는 집도 지금은 대출 없이 증여로 계산해요(“필요한 돈” 탭에서 대출 방식으로 바꿔 볼 수 있어요). 2026년 11월 30일 기준이에요.</p>
 </header>
 <div class="bar"><div class="chips" role="tablist" id="chips"></div></div>
 <main>
@@ -206,7 +206,7 @@ const B=(c,t)=>`<span class="badge ${c}">${t}</span>`;
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 $('inputs').innerHTML=Object.keys(DEF).map(k=>`<div class="f"><label for="i_${k}">${LBL[k][0]}${LBL[k][1]?` <small>(${LBL[k][1]})</small>`:''}</label><input id="i_${k}" type="text" inputmode="decimal" value="${(k in S?S[k]:DEF[k]).toLocaleString('ko-KR')}"></div>`).join('');
 function read(){const I={};for(const k in DEF)I[k]=parseFloat($('i_'+k).value.replace(/[^0-9.\-]/g,''))||0;return I}
-let MODE='match';try{MODE=localStorage.getItem('house-compare-mode')||'match'}catch(e){}
+let MODE='gift';try{MODE=localStorage.getItem('house-compare-mode2')||'gift'}catch(e){}
 function calc(h,I,mode){mode=mode||MODE;
  const p=h.price,R={};R.rate=acqRate(p);R.acq=p*R.rate/100;R.edu=R.acq*.1;R.relief=-Math.min(200,R.acq);
  R.broker=p*0.4/100*1.1;const gs=h.gs||p*0.45;R.bondRate=gs<2000?0:gs<5000?13:gs<10000?14:gs<16000?16:gs<26000?18:gs<60000?21:26;
@@ -218,13 +218,13 @@ function calc(h,I,mode){mode=mode||MODE;
   for(let k=0;k<20;k++){R.st=stampTax(R.bank)/2;const b=Math.max(0,p-R.free-G-(base-R.st-T));if(Math.abs(b-R.bank)<0.01)break;R.bank=b}
   R.st=stampTax(R.bank)/2;R.own0=base-R.st;
  }else{
-  R.bank=R.over?I.bankAmt:0;R.st=stampTax(R.bank)/2;R.own0=base-R.st;
+  R.bank=R.over&&mode==='fixed'?I.bankAmt:0;R.st=stampTax(R.bank)/2;R.own0=base-R.st;
   for(let i=0;i<60;i++){T=giftTax(G,1200);const g=Math.max(0,p-R.free-R.bank-(R.own0-T));if(Math.abs(g-G)<0.01){G=g;break}G=g}
  }
  R.G=G;R.T=giftTax(G,1200);R.put=Math.max(0,R.own0-R.T);
  R.bm=pmt(R.bank,I.rate,30);R.bInt1=R.bank*I.rate/1200;R.bPrin1=R.bm-R.bInt1;R.iAll=R.bank?R.bm*360-R.bank:0;R.fm=R.free*I.fsRepay/1200;R.m=R.bm+R.fm;
  R.i5=cumInt(R.bank,I.rate,30,60);R.c5=R.T+R.i5;R.cash=I.jeonse+I.cash;R.fam=R.G+R.free;return R}
-const modeBox=()=>`<div class="seg" role="group" aria-label="6억 넘는 집 조달 방식"><button type="button" data-mode="match" aria-pressed="${MODE==='match'}">증여 6억 집과 같게<small>모자란 만큼만 대출</small></button><button type="button" data-mode="fixed" aria-pressed="${MODE==='fixed'}">은행 1억 고정<small>나머지는 증여</small></button></div>`;
+const modeBox=()=>`<div class="seg" role="group" aria-label="6억 넘는 집 조달 방식">${[['gift','대출 없이 증여','부족분 전부 증여'],['match','증여 6억 집만큼','나머지 대출'],['fixed','은행 1억','나머지 증여']].map(m=>`<button type="button" data-mode="${m[0]}" aria-pressed="${MODE===m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div>`;
 const costLine=(R,I,h)=>`<details class="cost"><summary>부대비용 ${fmtE(R.costs)} 내역</summary><dl class="facts">
 <dt>취득세</dt><dd>${fmtE(R.acq)} (${R.rate}%)</dd><dt>지방교육세</dt><dd>${fmtE(R.edu)} (취득세의 10%)</dd><dt>생애최초 감면</dt><dd>−${fmtE(-R.relief)}</dd>
 <dt>중개보수</dt><dd>${fmtE(R.broker)} (0.4% + 부가세, 상한)</dd>
@@ -318,7 +318,7 @@ addEventListener('hashchange',()=>{fromHash();render()});
 let sx=null;$('view').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 $('view').addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>70)go(T+(d<0?1:-1))},{passive:true});
 $('inputs').addEventListener('input',render);
-$('view').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;MODE=b.dataset.mode;try{localStorage.setItem('house-compare-mode',MODE)}catch(e){}render()});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;MODE=b.dataset.mode;try{localStorage.setItem('house-compare-mode2',MODE)}catch(e){}render()});
 render();
 }
 </script>
