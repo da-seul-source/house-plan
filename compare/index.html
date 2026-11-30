@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-11-30T05:55">
+<meta name="build" content="2026-11-30T06:00">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -35,7 +35,7 @@ header{padding:20px max(4vw,16px) 8px;max-width:720px;margin:0 auto}
 h1{margin:0 0 4px;font-size:22px;line-height:1.3}
 header p{margin:0;color:var(--mute);font-size:13px}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);max-width:720px;margin:0 auto;scrollbar-width:none}
+.chips{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;padding:10px max(4vw,16px);max-width:720px;margin:0 auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;font:inherit;font-size:13.5px;min-height:38px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chips button[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:light-dark(#fff,#04201d);font-weight:700}
@@ -298,10 +298,10 @@ ${sp('교통 호재',c=>c.h.hoj.map(x=>x[0].replace(' (경강선 연장)','')).j
  </tbody></table>
  <p class="note">방·욕실은 해링턴만 매물 설명 기준이고 나머지는 추정이에요. 입주 시기: 해링턴은 계약 후 1~2개월, 포레스트힐은 허가·본계약·대출 심사 후, 임곡은 집주인 일정.</p>`}},
 {id:'unit',t:'집·단지',q:'집 자체와 단지',qs:'면적, 층, 상태, 연식, 최근 실거래.',r(C){
- return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i,'전용 '+c.h.area+'㎡','약 '+c.h.pyeong+'평')}${mapFig(c.h,i)}
+ return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i,'전용 '+c.h.area+'㎡','약 '+c.h.pyeong+'평')}
  <dl class="facts">${c.h.addr?`<dt>주소</dt><dd>${c.h.addr}</dd>`:''}<dt>층·향</dt><dd>${c.h.floor} · ${c.h.dir}</dd><dt>상태</dt><dd>${c.h.cond}</dd><dt>입주</dt><dd>${c.h.move}</dd><dt>준공</dt><dd>${c.h.built}</dd><dt>규모</dt><dd>${c.h.units}</dd><dt>주차</dt><dd>${c.h.park}</dd><dt>관리비</dt><dd>${c.h.fee}</dd><dt>실거래</dt><dd>${B(c.h.priceTag[0],c.h.priceTag[1])} ${c.h.trade}</dd></dl></article>`).join('')}</div>`}},
-{id:'transit',t:'교통',q:'지하철과 앞으로 생길 노선',qs:'거리는 지도·후기 기준 추정이에요. 호재는 2026년 11월 기사 기준.',r(C){
- return `<div class="list">${C.map((c,i)=>`<article class="it${c.h.id==='ig'?' win':''}">${head(c,i)}<p class="tx">${c.h.subway}</p><p class="sub">교통 호재</p>${c.h.hoj.map(x=>`<div class="hoj"><b>${x[0]}</b><p>${x[1]}</p><p class="rk">${x[2]}</p></div>`).join('')}<div class="lk"><a href="https://m.land.naver.com/search/result/${encodeURIComponent(c.h.nm)}" target="_blank" rel="noopener">네이버 부동산</a></div></article>`).join('')}</div>`}},
+{id:'transit',t:'위치·교통',q:'어디 있고, 지하철은 어떤가',qs:'거리는 지도·후기 기준 추정이에요. 호재는 2026년 11월 기사 기준.',r(C){
+ return `<div class="list">${C.map((c,i)=>`<article class="it${c.h.id==='ig'?' win':''}">${head(c,i)}${c.h.addr?`<p class="sub" style="margin-top:0">${c.h.addr}</p>`:''}${mapFig(c.h,i)}<p class="tx">${c.h.subway}</p><p class="sub">교통 호재</p>${c.h.hoj.map(x=>`<div class="hoj"><b>${x[0]}</b><p>${x[1]}</p><p class="rk">${x[2]}</p></div>`).join('')}<div class="lk"><a href="https://m.land.naver.com/search/result/${encodeURIComponent(c.h.nm)}" target="_blank" rel="noopener">네이버 부동산</a></div></article>`).join('')}</div>`}},
 {id:'town',t:'상권·지형',q:'동네 생활과 언덕',qs:'장보기, 걷기, 학교를 봤어요.',r(C){
  return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i)}<div class="tags">${B(c.h.slope[0],c.h.slope[1])}</div>
  <dl class="facts"><dt>지형</dt><dd>${c.h.slopeTxt}</dd><dt>상권</dt><dd>${c.h.shop}</dd><dt>학교</dt><dd>${c.h.school}</dd></dl></article>`).join('')}</div>`}},
@@ -335,13 +335,14 @@ try{const s=+(localStorage.getItem(KEY+'-tab'));if(s>=0&&s<TABS.length)T=s}catch
 function render(){
  const I=read();try{localStorage.setItem(KEY,JSON.stringify(I))}catch(e){}
  const C=H.map(h=>({h,R:calc(h,I)})),t=TABS[T];
- $('chips').innerHTML=TABS.map((x,i)=>`<button type="button" role="tab" id="c_${x.id}" aria-selected="${i===T}" tabindex="${i===T?0:-1}" data-i="${i}">${x.t}</button>`).join('');
+ if(!$('chips').children.length)$('chips').innerHTML=TABS.map((x,i)=>`<button type="button" role="tab" id="c_${x.id}" data-i="${i}">${x.t}</button>`).join('');
+ [...$('chips').children].forEach((b,i)=>{b.setAttribute('aria-selected',i===T);b.tabIndex=i===T?0:-1});
  $('view').setAttribute('aria-labelledby','c_'+t.id);
  $('view').innerHTML=`<p class="q">${t.q}</p><p class="qs">${t.qs}</p>${t.r(C)}`;
  $('prev').disabled=T===0;$('next').disabled=T===TABS.length-1;
  $('prev').textContent=T>0?'‹ '+TABS[T-1].t:'';$('next').textContent=T<TABS.length-1?TABS[T+1].t+' ›':'';
 }
-function go(i,focus){T=(i+TABS.length)%TABS.length;try{localStorage.setItem(KEY+'-tab',T);history.replaceState(null,'','#'+TABS[T].id)}catch(e){}render();const y=document.querySelector('header').offsetHeight;if(scrollY>y)scrollTo({top:y});const b=$('c_'+TABS[T].id),ch=$('chips');ch.scrollTo({left:b.offsetLeft-(ch.clientWidth-b.offsetWidth)/2,behavior:'smooth'});if(focus)b.focus({preventScroll:true})}
+function go(i,focus){T=(i+TABS.length)%TABS.length;try{localStorage.setItem(KEY+'-tab',T);history.replaceState(null,'','#'+TABS[T].id)}catch(e){}render();const y=document.querySelector('header').offsetHeight;if(scrollY>y)scrollTo({top:y});const b=$('c_'+TABS[T].id),ch=$('chips');const cr=ch.getBoundingClientRect(),br=b.getBoundingClientRect();if(br.left<cr.left+8)ch.scrollBy({left:br.left-cr.left-24,behavior:'smooth'});else if(br.right>cr.right-8)ch.scrollBy({left:br.right-cr.right+24,behavior:'smooth'});if(focus)b.focus({preventScroll:true})}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i,true)});
 $('chips').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(T+1,true);else if(e.key==='ArrowLeft')go(T-1,true)});
 $('prev').addEventListener('click',()=>{go(T-1)});
