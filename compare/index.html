@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-11-30T05:17">
+<meta name="build" content="2026-11-30T05:18">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -97,6 +97,7 @@ table.spec .badge{font-size:11px;padding:1px 6px}
 .kv3 div{background:var(--panel);border-radius:8px;padding:6px 8px}.kv3 span{display:block;font-size:11px;color:var(--mute)}.kv3 b{font-size:13.5px;white-space:nowrap}
 table.spec tr.g2 th{padding:12px 4px 4px;font-size:11.5px;font-weight:700;color:var(--ac);border-bottom:1px solid var(--line);width:auto}
 .steps{margin:0;font-size:12px;color:var(--ink);background:var(--panel);border-radius:6px;padding:4px 8px;line-height:1.45}
+.taxbox{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px}.taxbox .tt{margin:0 0 4px;font-weight:700;font-size:13px}.taxbox ul{margin:0;padding-left:18px}.taxbox li{margin:3px 0;line-height:1.5}
 .nav2{display:flex;justify-content:space-between;gap:8px}
 .nav2 button{font:inherit;font-size:13.5px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .nav2 button:disabled{visibility:hidden}
@@ -289,7 +290,12 @@ const TABS=[
  <div class="stack" aria-hidden="true">${seg.map(s=>`<i style="width:${s[0]/p*100}%;background:${s[1]}"></i>`).join('')}</div>
  <div class="leg">${seg.map(s=>`<span><i class="dot" style="background:${s[1]}"></i>${s[2]} ${fmtE(s[0])}</span>`).join('')}</div>
  <div class="kv"><div><span>부모님 차용 (무이자)</span><b>${fmtE(R.free)}</b></div><div><span>증여받는 돈</span><b>${fmtE(R.G)}</b></div><div><span>증여세 (내 돈)</span><b>${fmtE(R.T)}</b></div><div><span>은행 대출</span><b>${R.bank?fmtE(R.bank):'없음'}</b></div><div><span>내 돈</span><b>${fmtE(R.put)}</b></div><div><span>취득세 등 부대비용</span><b>${fmtE(R.costs)}</b></div></div>${costLine(R,I,c.h)}</article>`}).join('')}</div>
- <h2 style="margin-top:16px">증여세 비교</h2>${bars(C,c=>c.R.T)}`}},
+ <h2 style="margin-top:16px">증여세 비교</h2>${bars(C,c=>c.R.T)}
+ <div class="taxbox"><p class="tt">증여세는 이렇게 계산해요</p>
+ <ul><li>성인 자녀는 부모님께 10년간 <b>5천만</b>까지 공제. 기존 계산기 기준으로 이미 3,800만을 써서 <b>남은 공제 ${fmtE(I.giftDed)}</b>로 계산했어요.</li>
+ <li>과세표준(증여 − 공제) 1억 이하 <b>10%</b> · 1억~5억 <b>20%</b>(누진공제 1천만) · 5억~10억 <b>30%</b>(누진공제 6천만), 기한 내 신고하면 3% 공제.</li>
+ <li>세 집 모두 <b>20% 구간</b>이에요. 30% 구간은 증여가 ${fmtE(50000+I.giftDed)}을 넘을 때부터예요.</li>
+ <li>결혼 전후 2년이나 출산 2년 안이면 <b>혼인·출산 공제 1억</b>을 더 받을 수 있어요. 해당되면 증여세가 약 ${fmtE(10000*0.2*0.97)} 줄어요("내 자금 조건"의 남은 공제에 1억 더해 보세요).</li></ul></div>`}},
 {id:'month',t:'매달 내는 돈',q:'매달 부모님과 은행에 각각 얼마',qs:'부모님께는 차용 상환, 은행에는 원리금이에요.',r(C){
  const w=win(C,c=>c.R.m),I=read();
  return `<div class="list">${C.map((c,i)=>{const R=c.R;return `<article class="it${w[i]?' win':''}">${head(c,i,fmtE(R.m),'매달 합계')}${R.over?modeBox(c.h):''}
