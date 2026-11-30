@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-11-30T06:05">
+<meta name="build" content="2026-12-01T08:15">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -128,7 +128,7 @@ footer{font-size:12px;color:var(--mute)}footer a{color:var(--ac)}
 <header>
 <a class="home" href="../">‹ 홈</a>
 <h1>후보 3곳 집 비교</h1>
-<p>항목을 누르면 세 집을 같은 기준으로 나란히 볼 수 있어요. 6억 이하는 가족 돈만, 부모님 돈(차용+증여)은 5억까지, 넘는 만큼은 은행 대출로 계산해요(더포레스트힐 카드에서 다른 방식으로 바꿔 볼 수 있어요). 2026년 11월 30일 기준이에요.</p>
+<p>항목을 누르면 세 집을 같은 기준으로 나란히 볼 수 있어요. 기본은 증여 1억 1,200만(면세 1,200만 + 추가 1억), 부모님 무이자 차용 2억 1,000만, 내 돈을 넣고 모자란 만큼 은행 대출로 계산해요(돈 탭 카드에서 다른 방식으로 바꿔 볼 수 있어요). 2026년 11월 30일 기준이에요.</p>
 </header>
 <div class="bar"><div class="chips" role="tablist" id="chips"></div></div>
 <main>
@@ -168,9 +168,9 @@ footer{font-size:12px;color:var(--mute)}footer a{color:var(--ac)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const DEF={famCap:50000,giftDed:1200,jeonse:5000,cash:13000,reserve:500,fsFree:21700,fsRepay:5,rate:5.0,bankAmt:10000,cut:60000,bondDisc:14,lawyer:90,etc:250};
-const LBL={giftDed:['남은 증여재산공제','만원'],famCap:['부모님 돈(차용+증여) 상한','만원'],jeonse:['지금 집 전세보증금','만원'],cash:['예금·주식 등','만원'],reserve:['비상금으로 남길 돈','만원'],fsFree:['부모님 무이자 차용','만원'],fsRepay:['차용 매년 상환 %',''],rate:['은행 금리 %',''],bankAmt:['“은행 1억 고정”일 때 대출','만원'],cut:['대출 기준 매매가','만원'],bondDisc:['채권 즉시매도 할인율 %',''],lawyer:['법무사 보수+부가세+실비 (상단)','만원'],etc:['이사 200·세무사 33·공증 등','만원']};
-const KEY='house-compare-standalone-v5';
+const DEF={giftAdd:10000,famCap:50000,giftDed:1200,jeonse:5000,cash:13000,reserve:500,fsFree:21000,fsRepay:5,rate:5.0,bankAmt:10000,cut:60000,bondDisc:14,lawyer:90,etc:250};
+const LBL={giftDed:['남은 증여재산공제','만원'],giftAdd:['공제 넘는 추가 증여','만원'],famCap:['부모님 돈(차용+증여) 상한','만원'],jeonse:['지금 집 전세보증금','만원'],cash:['예금·주식 등','만원'],reserve:['비상금으로 남길 돈','만원'],fsFree:['부모님 무이자 차용','만원'],fsRepay:['차용 매년 상환 %',''],rate:['은행 금리 %',''],bankAmt:['“은행 1억 고정”일 때 대출','만원'],cut:['대출 기준 매매가','만원'],bondDisc:['채권 즉시매도 할인율 %',''],lawyer:['법무사 보수+부가세+실비 (상단)','만원'],etc:['이사 200·세무사 33·공증 등','만원']};
+const KEY='house-compare-standalone-v6';
 const H=[
 {id:'hr',addr:'경기 고양시 덕양구 향기로 185',nlink:'https://naver.me/xCjDrC7t',map:{img:'img/map-hr.jpg',x:81.7,y:50,q:'%EB%94%94%EC%97%A0%EC%94%A8%ED%95%B4%EB%A7%81%ED%84%B4%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4',cap:'향동초 바로 위. 아래 회색 점선이 고양은평선 예정 노선(남쪽 상가 쪽 향동지구역), 왼쪽 초록 영역이 창릉 공공주택지구예요.'},rooms:'방2 · 욕실1',roomsNote:'매물 설명 기준, 욕실 수 확인',when:'2027년 1~2월',whenNote:'계약 후 잔금까지 1~2개월, 매도인 협의',stn:'버스 (도보권 역 없음)',gs:21525,gsNote:'보수적 · 같은 단지 24평 공시가를 그대로 적용',nm:'DMC해링턴플레이스',dong:'1014동',loc:'고양 덕양구 향동동',price:60000,area:51.96,sup:71,pyeong:21,floor:'중층 / 17층',dir:'남향',
  built:'2019년 7월 (8년차)',units:'1,521세대 · 17~21층',park:'세대당 0.92대',fee:'확인 필요',cond:'채광 좋음, 관리 잘된 집, 입주 협의',move:'즉시 입주 가능 (토허제 없음, 날짜는 매도인과 협의)',mt:['g','즉시 입주'],warn:'',
@@ -221,14 +221,18 @@ const B=(c,t)=>`<span class="badge ${c}">${t}</span>`;
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 $('inputs').innerHTML=Object.keys(DEF).map(k=>`<div class="f"><label for="i_${k}">${LBL[k][0]}${LBL[k][1]?` <small>(${LBL[k][1]})</small>`:''}</label><input id="i_${k}" type="text" inputmode="decimal" value="${(k in S?S[k]:DEF[k]).toLocaleString('ko-KR')}"></div>`).join('');
 function read(){const I={};for(const k in DEF)I[k]=parseFloat($('i_'+k).value.replace(/[^0-9.\-]/g,''))||0;return I}
-let MODE='cap';try{MODE=localStorage.getItem('house-compare-mode3')||'cap'}catch(e){}
+let MODE='plan';try{MODE=localStorage.getItem('house-compare-mode4')||'plan'}catch(e){}
 function calc(h,I,mode){mode=mode||MODE;
  const p=h.price,R={};R.rate=acqRate(p);R.acq=p*R.rate/100;R.edu=R.acq*.1;R.relief=-Math.min(200,R.acq);
  R.broker=p*0.4/100*1.1;const gs=h.gs||p*0.45;R.bondRate=gs<2000?0:gs<5000?13:gs<10000?14:gs<16000?16:gs<26000?18:gs<60000?21:26;
  R.bondBuy=gs*R.bondRate/1000;R.bond=R.bondBuy*I.bondDisc/100;R.law=I.lawyer;R.reg=1.5;R.cstamp=p>10000&&p<=100000?15:p>100000?35:p>5000?4:0;
  R.costs=R.acq+R.edu+R.relief+R.broker+R.bond+R.law+R.reg+R.cstamp+I.etc;R.free=Math.min(I.fsFree,p);R.over=p>I.cut;
  const base=I.jeonse+I.cash-R.costs-I.reserve;let G=0,T=0;
- if(mode==='cap'){
+ if(mode==='plan'){
+  G=I.giftDed+I.giftAdd;T=giftTax(G,I.giftDed);R.bank=0;
+  for(let k=0;k<20;k++){R.st=stampTax(R.bank)/2;const b=Math.max(0,p-R.free-G-(base-R.st-T));if(Math.abs(b-R.bank)<0.01)break;R.bank=b}
+  R.st=stampTax(R.bank)/2;R.own0=base-R.st;
+ }else if(mode==='cap'){
   const r0=calc(h,I,'gift');G=r0.G;
   if(G+R.free>I.famCap){G=Math.max(0,I.famCap-R.free);T=giftTax(G,I.giftDed);R.bank=0;
    for(let k=0;k<20;k++){R.st=stampTax(R.bank)/2;const b=Math.max(0,p-R.free-G-(base-R.st-T));if(Math.abs(b-R.bank)<0.01)break;R.bank=b}}
@@ -242,12 +246,12 @@ function calc(h,I,mode){mode=mode||MODE;
   R.bank=R.over&&mode==='fixed'?I.bankAmt:0;R.st=stampTax(R.bank)/2;R.own0=base-R.st;
   for(let i=0;i<60;i++){T=giftTax(G,I.giftDed);const g=Math.max(0,p-R.free-R.bank-(R.own0-T));if(Math.abs(g-G)<0.01){G=g;break}G=g}
  }
- R.G=G;R.T=giftTax(G,I.giftDed);R.put=Math.max(0,R.own0-R.T);
+ R.G=G;R.T=giftTax(G,I.giftDed);R.put=Math.max(0,R.own0-R.T);if(mode==='plan'){R.put=Math.min(R.put,Math.max(0,p-R.free-G-R.bank));R.left=Math.max(0,R.own0-R.T-R.put)}
  R.bm=pmt(R.bank,I.rate,30);R.bInt1=R.bank*I.rate/1200;R.bPrin1=R.bm-R.bInt1;R.iAll=R.bank?R.bm*360-R.bank:0;R.fm=R.free*I.fsRepay/1200;R.m=R.bm+R.fm;
  R.i5=cumInt(R.bank,I.rate,30,60);R.c5=R.T+R.i5;R.cash=I.jeonse+I.cash;R.fam=R.G+R.free;return R}
 const fmtA=v=>v>=10000?(Math.round(v/1000)/10)+'억':fmtE(v);
-const modeBox=(h)=>{const I=read(),M=[['cap','부모님 돈 5억까지'],['gift','전부 증여'],['match','해링턴만큼 증여'],['fixed','대출 1억']].map(m=>{const R=calc(h,I,m[0]);return [m[0],m[1],R.bank?`증여 ${fmtA(R.G)} + 대출 ${fmtE(R.bank)}`:`증여 ${fmtA(R.G)} · 대출 없음`]});
- return `<div class="modebox"><p class="mt">6억 넘는 부분을 채우는 방법</p><div class="seg" role="group" aria-label="6억 넘는 부분을 채우는 방법">${M.map(m=>`<button type="button" data-mode="${m[0]}" aria-pressed="${MODE===m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div></div>`};
+const modeBox=(h)=>{const I=read(),M=[['plan','증여 1.12억 + 차용 2.1억'],['cap','부모님 돈 5억까지'],['gift','전부 증여'],['match','해링턴만큼 증여'],['fixed','대출 1억']].filter(m=>h.price>read().cut||m[0]==='plan'||m[0]==='gift').map(m=>{const R=calc(h,I,m[0]);return [m[0],m[1],R.bank?`증여 ${fmtA(R.G)} + 대출 ${fmtE(R.bank)}`:`증여 ${fmtA(R.G)} · 대출 없음`]});
+ return `<div class="modebox"><p class="mt">자금 구성 방법</p><div class="seg" role="group" aria-label="자금 구성 방법">${M.map(m=>`<button type="button" data-mode="${m[0]}" aria-pressed="${MODE===m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div></div>`};
 const costLine=(R,I,h)=>`<details class="cost"><summary>부대비용 ${fmtE(R.costs)} 내역</summary><dl class="facts">
 <dt>취득세</dt><dd>${fmtE(R.acq)} (${R.rate}%)</dd><dt>지방교육세</dt><dd>${fmtE(R.edu)} (취득세의 10%)</dd><dt>생애최초 감면</dt><dd>−${fmtE(-R.relief)}</dd>
 <dt>중개보수</dt><dd>${fmtE(R.broker)} (0.4% + 부가세, 상한)</dd>
@@ -310,12 +314,12 @@ ${sp('교통 호재',c=>c.h.hoj.map(x=>x[0].replace(' (경강선 연장)','')).j
  return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i)}<p class="sub">좋은 점</p>${li(c.h.pros,'pros')}<p class="sub">아쉬운 점</p>${li(c.h.cons,'cons')}</article>`).join('')}</div>`}},
 {id:'toh',t:'토허제',q:'토지거래허가구역인가',qs:'허가구역이면 허가 후 2년 실거주해야 해요.',r(C){
  return `<div class="list">${C.map((c,i)=>`<article class="it${c.h.toh[0]==='g'?' win':''}">${head(c,i)}<div class="tags">${B(c.h.toh[0],c.h.toh[1])}</div><p class="tx">${c.h.tohTxt}</p><p class="tx" style="color:var(--mute);font-size:12.5px">${c.h.reg}</p></article>`).join('')}</div>`}},
-{id:'money',t:'필요한 돈',q:'집마다 누구 돈이 얼마나 들어가나',qs:'증여세는 기존 계산기와 같이 남은 증여공제 1,200만(5천만 중 이미 쓴 3,800만 제외)만 빼고, 신고세액공제 3%를 넣어 계산했어요.',r(C){
+{id:'money',t:'필요한 돈',q:'집마다 누구 돈이 얼마나 들어가나',qs:'증여세는 기존 계산기와 같이 남은 증여공제 1,200만(5천만 중 이미 쓴 3,800만 제외)만 빼고, 신고세액공제 3%를 넣어 계산했어요. 무이자 차용 2.1억은 적정이자 4.6%로 치면 연 966만이라 증여로 안 보는 기준(연 1,000만 미만) 안이에요. 차용증 쓰고 매년 실제로 갚은 기록을 남겨야 해요.',r(C){
  const I=read();return `<div class="list">${C.map((c,i)=>{const R=c.R,p=c.h.price,seg=[[R.free,'var(--fam)','차용'],[R.G,'light-dark(#e08a1e,#f0b35a)','증여'],[R.put,'var(--ac)','내 돈'],[R.bank,'var(--bank)','은행']].filter(s=>s[0]>0.5);
- return `<article class="it">${head(c,i)}${R.over?modeBox(c.h):''}
+ return `<article class="it">${head(c,i)}${modeBox(c.h)}
  <div class="stack" aria-hidden="true">${seg.map(s=>`<i style="width:${s[0]/p*100}%;background:${s[1]}"></i>`).join('')}</div>
  <div class="leg">${seg.map(s=>`<span><i class="dot" style="background:${s[1]}"></i>${s[2]} ${fmtE(s[0])}</span>`).join('')}</div>
- <div class="kv"><div><span>부모님 차용 (무이자)</span><b>${fmtE(R.free)}</b></div><div><span>증여받는 돈</span><b>${fmtE(R.G)}</b></div><div><span>증여세 (내 돈)</span><b>${fmtE(R.T)}</b></div><div><span>은행 대출</span><b>${R.bank?fmtE(R.bank):'없음'}</b></div><div><span>내 돈</span><b>${fmtE(R.put)}</b></div><div><span>취득세 등 부대비용</span><b>${fmtE(R.costs)}</b></div></div>${costLine(R,I,c.h)}</article>`}).join('')}</div>
+ <div class="kv"><div><span>부모님 차용 (무이자)</span><b>${fmtE(R.free)}</b></div><div><span>증여받는 돈</span><b>${fmtE(R.G)}</b></div><div><span>증여세 (내 돈)</span><b>${fmtE(R.T)}</b></div><div><span>은행 대출</span><b>${R.bank?fmtE(R.bank):'없음'}</b></div><div><span>내 돈</span><b>${fmtE(R.put)}</b></div>${R.left>0.5?`<div><span>쓰고 남는 내 돈</span><b>${fmtE(R.left)}</b></div>`:''}<div><span>취득세 등 부대비용</span><b>${fmtE(R.costs)}</b></div></div>${costLine(R,I,c.h)}</article>`}).join('')}</div>
  <h2 style="margin-top:16px">증여세 비교</h2>${bars(C,c=>c.R.T)}
  <div class="taxbox"><p class="tt">증여세는 이렇게 계산해요</p>
  <ul><li>성인 자녀는 부모님께 10년간 <b>5천만</b>까지 공제. 기존 계산기 기준으로 이미 3,800만을 써서 <b>남은 공제 ${fmtE(I.giftDed)}</b>로 계산했어요.</li>
@@ -324,7 +328,7 @@ ${sp('교통 호재',c=>c.h.hoj.map(x=>x[0].replace(' (경강선 연장)','')).j
  <li>결혼 전후 2년이나 출산 2년 안이면 <b>혼인·출산 공제 1억</b>을 더 받을 수 있어요. 해당되면 증여세가 약 ${fmtE(10000*0.2*0.97)} 줄어요("내 자금 조건"의 남은 공제에 1억 더해 보세요).</li></ul></div>`}},
 {id:'month',t:'매달 내는 돈',q:'매달 부모님과 은행에 각각 얼마',qs:'부모님께는 차용 상환, 은행에는 원리금이에요.',r(C){
  const w=win(C,c=>c.R.m),I=read();
- return `<div class="list">${C.map((c,i)=>{const R=c.R;return `<article class="it${w[i]?' win':''}">${head(c,i,fmtE(R.m),'매달 합계')}${R.over?modeBox(c.h):''}
+ return `<div class="list">${C.map((c,i)=>{const R=c.R;return `<article class="it${w[i]?' win':''}">${head(c,i,fmtE(R.m),'매달 합계')}${modeBox(c.h)}
  <div><div class="mrow"><span><i class="dot" style="background:var(--fam)"></i>부모님께 갚는 돈</span><b>${fmtE(R.fm)}</b><small>차용 ${fmtE(R.free)} × ${I.fsRepay}% ÷ 12 · 1년 ${fmtE(R.fm*12)}</small></div>
  <div class="mrow"><span><i class="dot" style="background:var(--bank)"></i>은행 원리금</span><b>${R.bank?fmtE(R.bm):'0원'}</b><small>${R.bank?`첫 달 이자 ${fmtE(R.bInt1)} + 원금 ${fmtE(R.bPrin1)} · 금리 ${I.rate}% 30년 · 이자 총 ${fmtE(R.iAll)}`:'은행 대출 없음'}</small></div>
  <div class="mrow tot"><span>합계</span><b>${fmtE(R.m)}</b></div></div></article>`}).join('')}</div>
@@ -351,7 +355,7 @@ $('prev').addEventListener('click',()=>{go(T-1)});
 $('next').addEventListener('click',()=>{go(T+1)});
 addEventListener('hashchange',()=>{fromHash();render()});
 $('inputs').addEventListener('input',render);
-$('view').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;MODE=b.dataset.mode;try{localStorage.setItem('house-compare-mode3',MODE)}catch(e){}render()});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;MODE=b.dataset.mode;try{localStorage.setItem('house-compare-mode4',MODE)}catch(e){}render()});
 render();
 }
 </script>
