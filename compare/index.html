@@ -102,7 +102,7 @@ footer{font-size:12px;color:var(--mute)}footer a{color:var(--ac)}
 <details class="inp">
 <summary>내 자금 조건 바꾸기</summary>
 <div id="inputs"></div>
-<p class="note">국민주택채권 할인율은 매일 바뀌어요(2026년 대략 10~14%). 고정값: 생애최초 취득세 감면 200만, 남은 증여 공제 1,200만, 은행 30년 원리금균등, 중개보수 0.4% + 부가세.</p>
+<p class="note">부대비용은 보수적으로(가장 많이 나올 때 기준) 잡았어요. 국민주택채권 할인율은 매일 바뀌어요(2026년 대략 10~14%). 고정값: 생애최초 취득세 감면 200만, 남은 증여 공제 1,200만, 은행 30년 원리금균등, 중개보수 0.4% + 부가세.</p>
 </details>
 
 <section>
@@ -133,11 +133,11 @@ footer{font-size:12px;color:var(--mute)}footer a{color:var(--ac)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const DEF={jeonse:5000,cash:13000,reserve:500,fsFree:21700,fsRepay:5,rate:5.0,bankAmt:10000,cut:60000,bondDisc:12,lawyer:55,etc:190};
-const LBL={jeonse:['지금 집 전세보증금','만원'],cash:['예금·주식 등','만원'],reserve:['비상금으로 남길 돈','만원'],fsFree:['부모님 무이자 차용','만원'],fsRepay:['차용 매년 상환 %',''],rate:['은행 금리 %',''],bankAmt:['“은행 1억 고정”일 때 대출','만원'],cut:['대출 기준 매매가','만원'],bondDisc:['채권 즉시매도 할인율 %',''],lawyer:['법무사 보수+부가세+실비','만원'],etc:['이사·세무사·공증','만원']};
-const KEY='house-compare-standalone-v2';
+const DEF={jeonse:5000,cash:13000,reserve:500,fsFree:21700,fsRepay:5,rate:5.0,bankAmt:10000,cut:60000,bondDisc:14,lawyer:90,etc:250};
+const LBL={jeonse:['지금 집 전세보증금','만원'],cash:['예금·주식 등','만원'],reserve:['비상금으로 남길 돈','만원'],fsFree:['부모님 무이자 차용','만원'],fsRepay:['차용 매년 상환 %',''],rate:['은행 금리 %',''],bankAmt:['“은행 1억 고정”일 때 대출','만원'],cut:['대출 기준 매매가','만원'],bondDisc:['채권 즉시매도 할인율 %',''],lawyer:['법무사 보수+부가세+실비 (상단)','만원'],etc:['이사 200·세무사 33·공증 등','만원']};
+const KEY='house-compare-standalone-v3';
 const H=[
-{id:'hr',gs:18700,gsNote:'추정 · 같은 단지 24평 2억 1,525만을 면적 비율로 환산',nm:'DMC해링턴플레이스',dong:'1014동',loc:'고양 덕양구 향동동',price:60000,area:51.96,sup:71,pyeong:21,floor:'중층 / 17층',dir:'남향',
+{id:'hr',gs:21525,gsNote:'보수적 · 같은 단지 24평 공시가를 그대로 적용',nm:'DMC해링턴플레이스',dong:'1014동',loc:'고양 덕양구 향동동',price:60000,area:51.96,sup:71,pyeong:21,floor:'중층 / 17층',dir:'남향',
  built:'2019년 7월 (8년차)',units:'1,521세대 · 17~21층',park:'세대당 0.92대',fee:'확인 필요',cond:'채광 좋음, 관리 잘된 집, 입주 협의',move:'입주 협의',
  toh:['g','토허제 아님'],tohTxt:'덕양구는 2026년 8월 그린벨트(GB) 109㎢만 지정. 향동 택지지구 아파트는 대상 아님. 비규제지역.',
  reg:'비규제지역 · 6억 이상이라 자금조달계획서 제출 대상',
@@ -150,7 +150,7 @@ const H=[
  pros:['8년차 신축급, 조용하고 공기 좋음','향동천 산책로, 초·중 학교 바로 옆','채광·환기 좋고 이중창 방음','서울(상암·은평) 가까움'],
  cons:['대중교통이 가장 큰 단점: 버스 배차 길고 지하철 멀다','주차 세대당 0.9대, 저녁 이중주차','층간소음 후기 있음','수색교 방면 출근길 정체'],
  one:'가장 새 집, 대출 없이 가능. 대신 지하철이 생기기 전까지는 버스 생활.'},
-{id:'ig',gs:21000,gsNote:'추정 · 같은 동네 시세 대비 공시가 비율로 환산',nm:'안양임곡휴먼시아',dong:'205동',loc:'안양 동안구 비산동',price:58000,area:46.78,sup:63,pyeong:19,floor:'2층 / 19층',dir:'남동향',
+{id:'ig',gs:26000,gsNote:'보수적 추정 · 채권 매입률이 높아지는 2.6억 구간으로',nm:'안양임곡휴먼시아',dong:'205동',loc:'안양 동안구 비산동',price:58000,area:46.78,sup:63,pyeong:19,floor:'2층 / 19층',dir:'남동향',
  built:'2007년 7월 (19년차)',units:'492세대 · 6개 동 · 최고 20층',park:'세대당 1.02대',fee:'확인 필요',cond:'샷시 포함 특올수리, 공원뷰',move:'2027년 8월 (집주인 거주 중)',
  toh:['r','토허제 대상'],tohTxt:'동안구 전체 지정(~2026.12.31, 12월 중 연장 결정). 허가 후 2년 실거주. 집주인 거주 중이라 지금 약정 → 2027년 4월 허가 신청 → 허가 후 본계약 → 8월 잔금·입주 순서.',
  reg:'투기과열지구·조정대상지역 · 자금조달계획서 + 증빙 제출',
@@ -190,11 +190,11 @@ let MODE='match';try{MODE=localStorage.getItem('house-compare-mode')||'match'}ca
 function calc(h,I,mode){mode=mode||MODE;
  const p=h.price,R={};R.rate=acqRate(p);R.acq=p*R.rate/100;R.edu=R.acq*.1;R.relief=-Math.min(200,R.acq);
  R.broker=p*0.4/100*1.1;const gs=h.gs||p*0.45;R.bondRate=gs<2000?0:gs<5000?13:gs<10000?14:gs<16000?16:gs<26000?18:gs<60000?21:26;
- R.bondBuy=gs*R.bondRate/1000;R.bond=R.bondBuy*I.bondDisc/100;R.law=I.lawyer;R.reg=1.5;R.cstamp=p>10000&&p<=100000?7.5:p>100000?17.5:p>5000?2:0;
+ R.bondBuy=gs*R.bondRate/1000;R.bond=R.bondBuy*I.bondDisc/100;R.law=I.lawyer;R.reg=1.5;R.cstamp=p>10000&&p<=100000?15:p>100000?35:p>5000?4:0;
  R.costs=R.acq+R.edu+R.relief+R.broker+R.bond+R.law+R.reg+R.cstamp+I.etc;R.free=Math.min(I.fsFree,p);R.over=p>I.cut;
  const base=I.jeonse+I.cash-R.costs-I.reserve;let G=0,T=0;
  if(R.over&&mode==='match'){
-  G=calc({price:I.cut},I,'fixed').G;T=giftTax(G,1200);R.bank=0;
+  G=calc(H.find(x=>x.price===I.cut)||{price:I.cut},I,'fixed').G;T=giftTax(G,1200);R.bank=0;
   for(let k=0;k<20;k++){R.st=stampTax(R.bank)/2;const b=Math.max(0,p-R.free-G-(base-R.st-T));if(Math.abs(b-R.bank)<0.01)break;R.bank=b}
   R.st=stampTax(R.bank)/2;R.own0=base-R.st;
  }else{
@@ -208,9 +208,9 @@ const modeBox=()=>`<div class="seg" role="group" aria-label="6억 넘는 집 조
 const costLine=(R,I,h)=>`<details class="cost"><summary>부대비용 ${fmtE(R.costs)} 내역</summary><dl class="facts">
 <dt>취득세</dt><dd>${fmtE(R.acq)} (${R.rate}%)</dd><dt>지방교육세</dt><dd>${fmtE(R.edu)} (취득세의 10%)</dd><dt>생애최초 감면</dt><dd>−${fmtE(-R.relief)}</dd>
 <dt>중개보수</dt><dd>${fmtE(R.broker)} (0.4% + 부가세, 상한)</dd>
-<dt>국민주택채권</dt><dd>${fmtE(R.bond)} · 공시가 ${fmtE(h.gs)}(${h.gsNote}) × ${R.bondRate}/1000 = ${fmtE(R.bondBuy)} 매입 후 즉시매도 할인 ${I.bondDisc}% (추정)</dd>
-<dt>법무사</dt><dd>${fmtE(R.law)} (보수+부가세+실비, 추정)</dd><dt>등기 신청수수료</dt><dd>1.5만 (증지)</dd><dt>계약서 인지세</dt><dd>${R.cstamp}만 (15만의 매수인 절반)</dd>
-<dt>이사·세무사·공증</dt><dd>${fmtE(I.etc)}</dd>
+<dt>국민주택채권</dt><dd>${fmtE(R.bond)} · 공시가 ${fmtE(h.gs)}(${h.gsNote}) × ${R.bondRate}/1000 = ${fmtE(R.bondBuy)} 매입 후 즉시매도 할인 ${I.bondDisc}% (2026년 범위 10~14% 중 높은 쪽)</dd>
+<dt>법무사</dt><dd>${fmtE(R.law)} (보수+부가세+실비, 견적 상단으로)</dd><dt>등기 신청수수료</dt><dd>1.5만 (증지)</dd><dt>계약서 인지세</dt><dd>${R.cstamp}만 (매도인과 반반이 보통이지만 15만 전액으로)</dd>
+<dt>이사·세무사·공증 등</dt><dd>${fmtE(I.etc)}</dd>
 ${R.bank?`<dt>근저당</dt><dd>설정비(등록면허세·채권·법무사)는 보통 은행 부담 · 대출 인지세 내 몫 ${R.st?R.st+'만':'0원 (5천만 이하 비과세)'}</dd>`:''}</dl></details>`;
 
 const NO=['①','②','③'];
