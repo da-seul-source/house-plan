@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-11-30T05:43">
+<meta name="build" content="2026-11-30T05:45">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -109,6 +109,7 @@ figure.map{margin:0}figure.map a{display:block;text-decoration:none;color:inheri
 .pin.off i{width:24px;height:24px;font-size:12px;background:#8a9695;border-width:2px;opacity:.85}.pin.off b{left:28px;background:#8a9695;font-size:11px;opacity:.85}.pin.off.l b{left:auto;right:28px}
 .open{position:absolute;right:8px;bottom:8px;background:#fff;color:#0f766e;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;box-shadow:0 1px 4px #0004}
 figure.map figcaption{font-size:12.5px;line-height:1.5;color:var(--mute);margin-top:6px}
+.nbtn{display:inline-flex;align-items:center;white-space:nowrap;background:#03c75a;color:#fff;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:99px;text-decoration:none;min-height:34px}
 .nav2{display:flex;justify-content:space-between;gap:8px}
 .nav2 button{font:inherit;font-size:13.5px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .nav2 button:disabled{visibility:hidden}
@@ -256,12 +257,12 @@ ${R.bank?`<dt>근저당</dt><dd>설정비(등록면허세·채권·법무사)는
 
 const NO=['①','②','③'];
 const short=h=>h.nm.replace('안양','').replace('플레이스','');
-const head=(c,i,val,sub)=>`<div class="hd"><span class="no">${NO[i]}</span><span><div class="nm">${short(c.h)} <span style="font-weight:400;color:var(--mute);font-size:12.5px">${c.h.dong}</span></div><div class="ds">${c.h.loc} · ${fmtE(c.h.price)}</div></span>${val!=null?`<span class="val">${val}${sub?`<small>${sub}</small>`:''}</span>`:'<span></span>'}</div>`;
+const head=(c,i,val,sub)=>`<div class="hd"><span class="no">${NO[i]}</span><span><div class="nm">${short(c.h)} <span style="font-weight:400;color:var(--mute);font-size:12.5px">${c.h.dong}</span></div><div class="ds">${c.h.loc} · ${fmtE(c.h.price)}</div></span>${val!=null?`<span class="val">${val}${sub?`<small>${sub}</small>`:''}</span>`:`<a class="nbtn" href="${c.h.nlink}" target="_blank" rel="noopener">네이버 지도</a>`}</div>`;
 const li=(a,c)=>`<ul class="pc ${c}">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const bars=(C,f,lbl)=>{const v=C.map(f),mx=Math.max(...v,1),mn=Math.min(...v);return `<div class="hb">${C.map((c,i)=>`<div class="r1"><span style="white-space:nowrap">${NO[i]} ${({hr:'해링턴',ig:'임곡',fh:'포레스트힐'})[c.h.id]}</span><span class="tr"><i style="width:${Math.max(2,v[i]/mx*100)}%;${Math.abs(v[i]-mn)<0.5?'':'opacity:.45'}"></i></span><b>${fmtE(v[i])}</b></div>`).join('')}</div>`};
 const win=(C,f)=>{const v=C.map(f),m=Math.min(...v);return v.map(x=>Math.abs(x-m)<0.5)};
 
-const mapFig=(h,i)=>`<figure class="map"><a href="${h.nlink||'https://map.naver.com/p/search/'+h.map.q}" target="_blank" rel="noopener" aria-label="${h.nm} 네이버 지도에서 보기"><span class="mw"><img src="${h.map.img}" alt="${h.nm} 주변 지도" loading="lazy" width="720" height="720"><span class="pin${h.map.x>60?' l':''}" style="left:${h.map.x}%;top:${h.map.y}%"><i>${NO[i]}</i><b>${short(h)}</b></span>${(h.map.oth||[]).map(o=>`<span class="pin off${o[0]>60?' l':''}" style="left:${o[0]}%;top:${o[1]}%"><i>${o[2]}</i><b>${o[3]}</b></span>`).join('')}<span class="open">네이버 지도 ›</span></span></a><figcaption>${h.addr?h.addr+' · ':''}${h.map.cap}</figcaption></figure>`;
+const mapFig=(h,i)=>`<figure class="map"><a href="${h.nlink||'https://map.naver.com/p/search/'+h.map.q}" target="_blank" rel="noopener" aria-label="${h.nm} 네이버 지도에서 보기"><span class="mw"><img src="${h.map.img}" alt="${h.nm} 주변 지도" loading="lazy" width="720" height="720"><span class="pin${h.map.x>60?' l':''}" style="left:${h.map.x}%;top:${h.map.y}%"><i>${NO[i]}</i><b>${short(h)}</b></span>${(h.map.oth||[]).map(o=>`<span class="pin off${o[0]>60?' l':''}" style="left:${o[0]}%;top:${o[1]}%"><i>${o[2]}</i><b>${o[3]}</b></span>`).join('')}</span></a><figcaption>${h.addr?h.addr+' · ':''}${h.map.cap}</figcaption></figure>`;
 const TABS=[
 {id:'sum',t:'요약',q:'세 집 한눈에',qs:'위는 핵심, 아래는 항목별 비교예요.',r(C){
  const ab={hr:'해링턴',ig:'임곡',fh:'포레스트힐'},col=m=>m==='g'?'ok':m==='y'?'warn':'bad';
@@ -318,7 +319,7 @@ ${sp('교통 호재',c=>c.h.hoj.map(x=>x[0].replace(' (경강선 연장)','')).j
 {id:'toh',t:'토허제',q:'토지거래허가구역인가',qs:'허가구역이면 허가 후 2년 실거주해야 해요.',r(C){
  return `<div class="list">${C.map((c,i)=>`<article class="it${c.h.toh[0]==='g'?' win':''}">${head(c,i)}<div class="tags">${B(c.h.toh[0],c.h.toh[1])}</div><p class="tx">${c.h.tohTxt}</p><p class="tx" style="color:var(--mute);font-size:12.5px">${c.h.reg}</p></article>`).join('')}</div>`}},
 {id:'transit',t:'교통',q:'지하철과 앞으로 생길 노선',qs:'거리는 지도·후기 기준 추정이에요. 호재는 2026년 11월 기사 기준.',r(C){
- return `<div class="list">${C.map((c,i)=>`<article class="it${c.h.id==='ig'?' win':''}">${head(c,i)}${mapFig(c.h,i)}<p class="tx">${c.h.subway}</p><p class="sub">교통 호재</p>${c.h.hoj.map(x=>`<div class="hoj"><b>${x[0]}</b><p>${x[1]}</p><p class="rk">${x[2]}</p></div>`).join('')}<div class="lk"><a href="${c.h.nlink||'https://map.naver.com/p/search/'+encodeURIComponent(c.h.loc.split(' ').slice(-1)[0]+' '+c.h.nm)}" target="_blank" rel="noopener">네이버 지도</a><a href="https://m.land.naver.com/search/result/${encodeURIComponent(c.h.nm)}" target="_blank" rel="noopener">네이버 부동산</a></div></article>`).join('')}</div>`}},
+ return `<div class="list">${C.map((c,i)=>`<article class="it${c.h.id==='ig'?' win':''}">${head(c,i)}${mapFig(c.h,i)}<p class="tx">${c.h.subway}</p><p class="sub">교통 호재</p>${c.h.hoj.map(x=>`<div class="hoj"><b>${x[0]}</b><p>${x[1]}</p><p class="rk">${x[2]}</p></div>`).join('')}<div class="lk"><a href="https://m.land.naver.com/search/result/${encodeURIComponent(c.h.nm)}" target="_blank" rel="noopener">네이버 부동산</a></div></article>`).join('')}</div>`}},
 {id:'town',t:'상권·지형',q:'동네 생활과 언덕',qs:'장보기, 걷기, 학교를 봤어요.',r(C){
  return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i)}<div class="tags">${B(c.h.slope[0],c.h.slope[1])}</div>
  <dl class="facts"><dt>지형</dt><dd>${c.h.slopeTxt}</dd><dt>상권</dt><dd>${c.h.shop}</dd><dt>학교</dt><dd>${c.h.school}</dd></dl></article>`).join('')}</div>`}},
