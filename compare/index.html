@@ -220,13 +220,12 @@ const TABS=[
  <div class="list">${C.map((c,i)=>`<article class="it${w[i]?' win':''}">${head(c,i,fmtE(c.R.m)+'/월',w[i]?'돈 부담 가장 적음':'')}
  <div class="tags">${B(c.h.toh[0],c.h.toh[1])} ${B(c.R.bank?'y':'g',c.R.bank?'은행 '+fmtE(c.R.bank):'대출 없음')} ${B(c.h.slope[0],c.h.slope[1])} ${B(c.h.priceTag[0],c.h.priceTag[1])} ${B(c.h.move.includes('2027')?'r':'g',c.h.move.includes('2027')?'27년 8월 입주':'입주 빠름')}</div>
  <p class="tx">${c.h.one}</p></article>`).join('')}</div>`}},
-{id:'money',t:'필요한 돈',q:'집마다 누구 돈이 얼마나 들어가나',qs:'부모님 차용, 증여, 은행을 나눠서 보여줘요.',r(C){
+{id:'money',t:'필요한 돈',q:'집마다 누구 돈이 얼마나 들어가나',qs:'내 돈, 증여, 부모님 차용(무이자, 매년 5% 상환), 은행으로 나눠서 보여줘요.',r(C){
  const I=read();return `${modeBox()}<div class="list">${C.map((c,i)=>{const R=c.R,p=c.h.price,seg=[[R.put,'var(--ac)','내 돈'],[R.G,'light-dark(#e08a1e,#f0b35a)','증여'],[R.free,'var(--fam)','차용'],[R.bank,'var(--bank)','은행']].filter(s=>s[0]>0.5);
  return `<article class="it">${head(c,i)}
- <div class="loan"><span>부모님 무이자 차용</span><b>${fmtE(R.free)}</b><small>이자 0원 · 매년 ${read().fsRepay}%씩 갚고 남은 돈은 집 팔 때 상환</small></div>
  <div class="stack" aria-hidden="true">${seg.map(s=>`<i style="width:${s[0]/p*100}%;background:${s[1]}"></i>`).join('')}</div>
  <div class="leg">${seg.map(s=>`<span><i class="dot" style="background:${s[1]}"></i>${s[2]} ${fmtE(s[0])}</span>`).join('')}</div>
- <div class="kv"><div><span>증여받는 돈</span><b>${fmtE(R.G)}</b></div><div><span>증여세 (내 돈)</span><b>${fmtE(R.T)}</b></div><div><span>은행 대출</span><b>${R.bank?fmtE(R.bank):'없음'}</b></div><div><span>취득세 등 부대비용</span><b>${fmtE(R.costs)}</b></div></div>${costLine(R,I)}</article>`}).join('')}</div>
+ <div class="kv"><div><span>증여받는 돈</span><b>${fmtE(R.G)}</b></div><div><span>증여세 (내 돈)</span><b>${fmtE(R.T)}</b></div><div><span>부모님 차용 (무이자)</span><b>${fmtE(R.free)}</b></div><div><span>은행 대출</span><b>${R.bank?fmtE(R.bank):'없음'}</b></div><div><span>내 돈</span><b>${fmtE(R.put)}</b></div><div><span>취득세 등 부대비용</span><b>${fmtE(R.costs)}</b></div></div>${costLine(R,I)}</article>`}).join('')}</div>
  <h2 style="margin-top:16px">증여세 비교</h2>${bars(C,c=>c.R.T)}`}},
 {id:'month',t:'매달 내는 돈',q:'매달 부모님과 은행에 각각 얼마',qs:'부모님께는 차용 상환, 은행에는 원리금이에요.',r(C){
  const w=win(C,c=>c.R.m),I=read();
