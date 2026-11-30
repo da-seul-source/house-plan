@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-11-30T05:12">
+<meta name="build" content="2026-11-30T05:14">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -114,7 +114,7 @@ footer{font-size:12px;color:var(--mute)}footer a{color:var(--ac)}
 <header>
 <a class="home" href="../">‹ 홈</a>
 <h1>후보 3곳 집 비교</h1>
-<p>항목을 누르면 세 집을 같은 기준으로 나란히 볼 수 있어요. 6억 이하는 가족 돈만, 6억 넘는 집도 지금은 대출 없이 증여로 계산해요(더포레스트힐 카드에서 대출 섞는 방식으로 바꿔 볼 수 있어요). 2026년 11월 30일 기준이에요.</p>
+<p>항목을 누르면 세 집을 같은 기준으로 나란히 볼 수 있어요. 6억 이하는 가족 돈만, 부모님 돈(차용+증여)은 5억까지, 넘는 만큼은 은행 대출로 계산해요(더포레스트힐 카드에서 다른 방식으로 바꿔 볼 수 있어요). 2026년 11월 30일 기준이에요.</p>
 </header>
 <div class="bar"><div class="chips" role="tablist" id="chips"></div></div>
 <main>
@@ -155,9 +155,9 @@ footer{font-size:12px;color:var(--mute)}footer a{color:var(--ac)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const DEF={jeonse:5000,cash:13000,reserve:500,fsFree:21700,fsRepay:5,rate:5.0,bankAmt:10000,cut:60000,bondDisc:14,lawyer:90,etc:250};
-const LBL={jeonse:['지금 집 전세보증금','만원'],cash:['예금·주식 등','만원'],reserve:['비상금으로 남길 돈','만원'],fsFree:['부모님 무이자 차용','만원'],fsRepay:['차용 매년 상환 %',''],rate:['은행 금리 %',''],bankAmt:['“은행 1억 고정”일 때 대출','만원'],cut:['대출 기준 매매가','만원'],bondDisc:['채권 즉시매도 할인율 %',''],lawyer:['법무사 보수+부가세+실비 (상단)','만원'],etc:['이사 200·세무사 33·공증 등','만원']};
-const KEY='house-compare-standalone-v3';
+const DEF={famCap:50000,jeonse:5000,cash:13000,reserve:500,fsFree:21700,fsRepay:5,rate:5.0,bankAmt:10000,cut:60000,bondDisc:14,lawyer:90,etc:250};
+const LBL={famCap:['부모님 돈(차용+증여) 상한','만원'],jeonse:['지금 집 전세보증금','만원'],cash:['예금·주식 등','만원'],reserve:['비상금으로 남길 돈','만원'],fsFree:['부모님 무이자 차용','만원'],fsRepay:['차용 매년 상환 %',''],rate:['은행 금리 %',''],bankAmt:['“은행 1억 고정”일 때 대출','만원'],cut:['대출 기준 매매가','만원'],bondDisc:['채권 즉시매도 할인율 %',''],lawyer:['법무사 보수+부가세+실비 (상단)','만원'],etc:['이사 200·세무사 33·공증 등','만원']};
+const KEY='house-compare-standalone-v4';
 const H=[
 {id:'hr',rooms:'방2 · 욕실1',roomsNote:'매물 설명 기준, 욕실 수 확인',when:'2027년 1~2월',whenNote:'계약 후 잔금까지 1~2개월, 매도인 협의',stn:'버스 (도보권 역 없음)',gs:21525,gsNote:'보수적 · 같은 단지 24평 공시가를 그대로 적용',nm:'DMC해링턴플레이스',dong:'1014동',loc:'고양 덕양구 향동동',price:60000,area:51.96,sup:71,pyeong:21,floor:'중층 / 17층',dir:'남향',
  built:'2019년 7월 (8년차)',units:'1,521세대 · 17~21층',park:'세대당 0.92대',fee:'확인 필요',cond:'채광 좋음, 관리 잘된 집, 입주 협의',move:'즉시 입주 가능 (토허제 없음, 날짜는 매도인과 협의)',mt:['g','즉시 입주'],warn:'',
@@ -208,14 +208,20 @@ const B=(c,t)=>`<span class="badge ${c}">${t}</span>`;
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 $('inputs').innerHTML=Object.keys(DEF).map(k=>`<div class="f"><label for="i_${k}">${LBL[k][0]}${LBL[k][1]?` <small>(${LBL[k][1]})</small>`:''}</label><input id="i_${k}" type="text" inputmode="decimal" value="${(k in S?S[k]:DEF[k]).toLocaleString('ko-KR')}"></div>`).join('');
 function read(){const I={};for(const k in DEF)I[k]=parseFloat($('i_'+k).value.replace(/[^0-9.\-]/g,''))||0;return I}
-let MODE='gift';try{MODE=localStorage.getItem('house-compare-mode2')||'gift'}catch(e){}
+let MODE='cap';try{MODE=localStorage.getItem('house-compare-mode3')||'cap'}catch(e){}
 function calc(h,I,mode){mode=mode||MODE;
  const p=h.price,R={};R.rate=acqRate(p);R.acq=p*R.rate/100;R.edu=R.acq*.1;R.relief=-Math.min(200,R.acq);
  R.broker=p*0.4/100*1.1;const gs=h.gs||p*0.45;R.bondRate=gs<2000?0:gs<5000?13:gs<10000?14:gs<16000?16:gs<26000?18:gs<60000?21:26;
  R.bondBuy=gs*R.bondRate/1000;R.bond=R.bondBuy*I.bondDisc/100;R.law=I.lawyer;R.reg=1.5;R.cstamp=p>10000&&p<=100000?15:p>100000?35:p>5000?4:0;
  R.costs=R.acq+R.edu+R.relief+R.broker+R.bond+R.law+R.reg+R.cstamp+I.etc;R.free=Math.min(I.fsFree,p);R.over=p>I.cut;
  const base=I.jeonse+I.cash-R.costs-I.reserve;let G=0,T=0;
- if(R.over&&mode==='match'){
+ if(mode==='cap'){
+  const r0=calc(h,I,'gift');G=r0.G;
+  if(G+R.free>I.famCap){G=Math.max(0,I.famCap-R.free);T=giftTax(G,1200);R.bank=0;
+   for(let k=0;k<20;k++){R.st=stampTax(R.bank)/2;const b=Math.max(0,p-R.free-G-(base-R.st-T));if(Math.abs(b-R.bank)<0.01)break;R.bank=b}}
+  else R.bank=0;
+  R.st=stampTax(R.bank)/2;R.own0=base-R.st;
+ }else if(R.over&&mode==='match'){
   G=calc(H.find(x=>x.price===I.cut)||{price:I.cut},I,'fixed').G;T=giftTax(G,1200);R.bank=0;
   for(let k=0;k<20;k++){R.st=stampTax(R.bank)/2;const b=Math.max(0,p-R.free-G-(base-R.st-T));if(Math.abs(b-R.bank)<0.01)break;R.bank=b}
   R.st=stampTax(R.bank)/2;R.own0=base-R.st;
@@ -227,7 +233,7 @@ function calc(h,I,mode){mode=mode||MODE;
  R.bm=pmt(R.bank,I.rate,30);R.bInt1=R.bank*I.rate/1200;R.bPrin1=R.bm-R.bInt1;R.iAll=R.bank?R.bm*360-R.bank:0;R.fm=R.free*I.fsRepay/1200;R.m=R.bm+R.fm;
  R.i5=cumInt(R.bank,I.rate,30,60);R.c5=R.T+R.i5;R.cash=I.jeonse+I.cash;R.fam=R.G+R.free;return R}
 const fmtA=v=>v>=10000?(Math.round(v/1000)/10)+'억':fmtE(v);
-const modeBox=(h)=>{const I=read(),M=[['gift','전부 증여'],['match','해링턴만큼 증여'],['fixed','대출 1억']].map(m=>{const R=calc(h,I,m[0]);return [m[0],m[1],R.bank?`증여 ${fmtA(R.G)} + 대출 ${fmtE(R.bank)}`:`증여 ${fmtA(R.G)} · 대출 없음`]});
+const modeBox=(h)=>{const I=read(),M=[['cap','부모님 돈 5억까지'],['gift','전부 증여'],['match','해링턴만큼 증여'],['fixed','대출 1억']].map(m=>{const R=calc(h,I,m[0]);return [m[0],m[1],R.bank?`증여 ${fmtA(R.G)} + 대출 ${fmtE(R.bank)}`:`증여 ${fmtA(R.G)} · 대출 없음`]});
  return `<div class="modebox"><p class="mt">6억 넘는 부분을 채우는 방법</p><div class="seg" role="group" aria-label="6억 넘는 부분을 채우는 방법">${M.map(m=>`<button type="button" data-mode="${m[0]}" aria-pressed="${MODE===m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div></div>`};
 const costLine=(R,I,h)=>`<details class="cost"><summary>부대비용 ${fmtE(R.costs)} 내역</summary><dl class="facts">
 <dt>취득세</dt><dd>${fmtE(R.acq)} (${R.rate}%)</dd><dt>지방교육세</dt><dd>${fmtE(R.edu)} (취득세의 10%)</dd><dt>생애최초 감면</dt><dd>−${fmtE(-R.relief)}</dd>
@@ -322,7 +328,7 @@ $('prev').addEventListener('click',()=>{go(T-1)});
 $('next').addEventListener('click',()=>{go(T+1)});
 addEventListener('hashchange',()=>{fromHash();render()});
 $('inputs').addEventListener('input',render);
-$('view').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;MODE=b.dataset.mode;try{localStorage.setItem('house-compare-mode2',MODE)}catch(e){}render()});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;MODE=b.dataset.mode;try{localStorage.setItem('house-compare-mode3',MODE)}catch(e){}render()});
 render();
 }
 </script>
