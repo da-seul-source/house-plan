@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
+<title>안양 집 자금계산기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, like a bank's worksheet a careful person keeps.
+   IDEA: a household ledger: inputs on the left, the ledger reconciles on the right.
+   PICTURE: the four headline figures and the monthly salary bar, live.
+   COLOUR and TYPE: white / deep night, one calm teal accent; Plex Sans KR + Plex Mono numbers.
+   LAYOUT: 380px input panel, results column; one column under 900px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1615);--panel:light-dark(#f2f7f6,#122220);--ink:light-dark(#14201f,#e3eeec);--mute:light-dark(#5b6b69,#93a6a3);
+--line:light-dark(#d8e3e1,#24403c);--ac:light-dark(#0f766e,#3cc2b3);--acs:light-dark(#d7efec,#173a36);
+--ok:light-dark(#1d7a3e,#56c983);--okb:light-dark(#e3f4e8,#14301f);--warn:light-dark(#8a6200,#e6b84a);--warnb:light-dark(#fdf3d6,#33290f);
+--bad:light-dark(#b42318,#f07a6e);--badb:light-dark(#fde6e3,#3a1714);
+--c1:light-dark(#0f766e,#3cc2b3);--c2:light-dark(#7fb8b1,#2c7a71);--c3:light-dark(#e3ecea,#1c2f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.num,td.n,input[type=number],.big{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+header{padding:28px max(4vw,16px) 18px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.1;text-wrap:balance}
+header p{margin:8px 0 0;color:var(--mute);max-width:70ch}
+.wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;padding:24px max(4vw,16px) 48px;max-width:1440px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--panel);border-radius:12px;padding:18px;align-self:start}
+@media(min-width:901px){aside{position:sticky;top:76px;max-height:calc(100vh - 88px);overflow:auto}}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 10px}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{font-weight:700;color:var(--ac);padding:0;margin-bottom:6px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:4px 10px;align-items:center;margin:8px 0}
+.f label{font-size:14px}.f small,.hint{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.4}
+input[type=number],select{width:100%;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right;min-height:40px}
+input:disabled{opacity:.6}
+select{text-align:left;font-family:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ck{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:15px;min-height:32px}.ck input{width:20px;height:20px;accent-color:var(--ac)}
+input[type=range]{width:100%;accent-color:var(--ac);height:28px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.auto{grid-column:1/-1;background:var(--acs);border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.auto b{font-family:"IBM Plex Mono",monospace}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg button{margin:0;border:0;min-height:40px;color:var(--ink);padding:6px}.seg button[aria-pressed=true]{background:var(--ac);color:light-dark(#fff,#04201d);font-weight:700}
+button{font:inherit;font-size:15px;padding:10px 14px;border-radius:8px;border:1px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer;min-height:44px;width:100%;margin-top:10px}
+main{display:grid;gap:30px;align-content:start}
+section h2{font-size:19px;margin:0 0 10px;line-height:1.25}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .l{font-size:14px;color:var(--mute)}.card .big{font-size:clamp(20px,2.3vw,26px);font-weight:600;line-height:1.2;margin:4px 0;white-space:nowrap}
+.card .s{font-size:13px;color:var(--mute)}
+.card.hi{background:var(--ac);border-color:var(--ac);color:#fff}.card.hi .l,.card.hi .s{color:#e6f7f5}
+:root[data-theme=dark] .card.hi,.card.hi{color:light-dark(#fff,#04201d)}
+.bar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:14px 0 6px;background:var(--c3)}
+.bar div{height:100%}.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.warns{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.warns li{padding:8px 12px;border-radius:8px;font-size:14px;border-left:4px solid}
+.g{background:var(--okb);border-color:var(--ok)!important;color:var(--ok)}.y{background:var(--warnb);border-color:var(--warn)!important;color:var(--warn)}.r{background:var(--badb);border-color:var(--bad)!important;color:var(--bad)}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;font-family:"IBM Plex Sans KR",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.gt th{white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+tr.em td{background:var(--acs)}
+.note{color:var(--mute);font-size:14px;margin:8px 0 0}
+.sent{font-size:16px;line-height:1.6;max-width:70ch}.sent b{font-family:"IBM Plex Mono",monospace;color:var(--ac)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+pre,.scroll{overflow-x:auto}
+nav.top{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:4px;padding:8px max(4vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}nav.top a{padding:10px 12px;font-size:15px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px}nav.top a[aria-current=page]{background:var(--ac);color:light-dark(#fff,#04201d)}nav.top a:not([aria-current]):hover{background:var(--acs)}
+@media(max-width:600px){table{font-size:13px}}
+@media(max-width:900px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:right}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);text-align:left}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+details.set{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}details.set summary{font-weight:700;color:var(--ac);cursor:pointer;min-height:36px}
+.hero{border:2px solid var(--ac);border-radius:12px;padding:16px 18px;margin-bottom:22px}.hero .big{font-size:clamp(26px,4vw,34px);font-weight:600}
+.hero h2{margin:0 0 6px;font-size:15px;color:var(--mute)}.hero p{margin:6px 0;line-height:1.6}
+
+main section+section,main #out>section:first-child{margin-top:36px}
+main section h2{margin:0 0 12px}.hv{color:var(--ac);font-family:"IBM Plex Mono",monospace}
+.note{margin:12px 0 0;line-height:1.55}
+.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;border-top:1px solid var(--line);font-size:15px}.list li:first-child{border-top:0}
+.list li span{min-width:0}.list li b{font:600 15px "IBM Plex Mono",monospace;white-space:nowrap}.list li.tot{background:var(--panel)}.list li.tot b{color:var(--ac)}
+.cmp3 u{text-decoration:none;font-size:.78em;font-family:"IBM Plex Sans KR",sans-serif;margin-left:1px;opacity:.8}
+footer{margin-top:36px}
+.tag{display:inline-block;background:var(--ac);color:light-dark(#fff,#04201d);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}.tag.sm{font-size:11px;padding:1px 7px}
+.u{font-size:12px;color:var(--mute);font-weight:400}aside legend{margin-bottom:2px}
+:root{--fam:light-dark(#c2740c,#f0b35a);--bank:light-dark(#2f66c9,#7fa8ff)}
+.f{grid-template-columns:minmax(0,1fr) 140px;margin:6px 0}.f label{font-size:15px}
+input[type=number]{min-height:46px;font-size:17px;font-weight:600}
+aside fieldset{padding:10px 0 6px}
+.hero2{border-radius:16px;padding:16px;border:2px solid var(--ac);background:var(--bg)}
+.htop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hname{font-size:22px;font-weight:700}
+.why{margin:6px 0 12px;font-size:14px;color:var(--mute)}.why b{color:var(--ac);font-family:"IBM Plex Mono",monospace}
+.pay{display:grid}.pay span{font-size:13px;color:var(--mute)}.pay b{font:600 44px/1.1 "IBM Plex Mono",monospace;color:var(--ink)}.pay b small{font-size:18px;margin-left:2px}.pay em{font-style:normal;font-size:13px;color:var(--mute)}
+.sbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line);margin:12px 0 6px}.sbar i{display:block;height:100%}
+.cf{background:var(--fam)}.cb{background:var(--bank)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.kv div{background:var(--panel);border-radius:10px;padding:8px 10px;display:grid}.kv span{font-size:12px;color:var(--mute)}.kv b{font:600 16px "IBM Plex Mono",monospace}
+.warnbox{border:1px solid light-dark(#e0a33a,#a87a2a);background:light-dark(#fff8eb,#2a2210);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;margin:12px 0 0}
+.unit{font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
+.cmpwrap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp3{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}.cmp3 th,.cmp3 td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.cmp3 thead th{font-size:16px;text-align:center;vertical-align:top;background:var(--panel)}.cmp3 thead small{font-size:11px;color:var(--mute);font-weight:600}
+.cmp3 tbody th{text-align:left;font-weight:600;font-size:13px;width:31%}.cmp3 td.n{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.cmp3 .w{background:var(--acs)}.cmp3 thead th.w{background:var(--ac);color:light-dark(#fff,#04201d)}.cmp3 thead th.w small{color:inherit;opacity:.85}.cmp3 thead th.w .tag{background:light-dark(#fff,#04201d);color:var(--ac)}
+.cmp3 tr.grp th{background:var(--panel);font-size:12px;color:var(--mute);padding:5px 8px}.cmp3 tr.big td{font-weight:700;font-size:15px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.pct{font-weight:700;background:none!important;padding:0}.pct.g{color:var(--ac)}.pct.y{color:light-dark(#b26b00,#f0b35a)}.pct.r,small.r{color:#d9534f}
+@media(max-width:380px){.cmp3{font-size:12px}.cmp3 td.n{font-size:12.5px}.pay b{font-size:38px}}
+</style>
+<link rel="stylesheet" href="common.css?v=202611300420">
+</head>
+<body>
+<nav class="top"><a class="home" href="../" aria-label="전체 메뉴">홈</a><a href="./" aria-current="page">계산기</a><a href="schedule.html">일정표</a><a href="fund.html">조달계획서</a><a href="taxpro.html">세무사</a></nav>
+<header>
+<h1>안양 집 자금계산기</h1>
+<p>매매가와 내 돈만 넣으면 뭐가 이득인지, 매달 얼마 내는지 바로 나옵니다. 단위는 만원입니다.</p>
+</header>
+<div class="wrap">
+<aside>
+<form id="form" onsubmit="return false">
+<fieldset><legend>집</legend>
+<div class="f"><label for="price">매매가 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="price" step="100"></div>
+</fieldset>
+<fieldset><legend>내 돈</legend>
+<div class="f"><label for="jeonse">지금 집 전세보증금 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="jeonse" step="100"></div>
+<div class="f"><label for="cash">예금·주식 등 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="cash" step="100"></div>
+<div class="f"><label for="reserve">비상금으로 남길 돈 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="reserve" step="100"></div>
+<div class="f"><label for="income">월 실수령 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="income" step="10"></div>
+</fieldset>
+<fieldset><legend>은행</legend>
+<div class="f"><label for="rate">은행 금리 %</label><input type="text" inputmode="decimal" autocomplete="off" id="rate" step="0.1"></div>
+</fieldset>
+<fieldset><legend>가족 무이자 차용 (한 분)</legend>
+<div class="f"><label for="fsFree">무이자 차용액 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="fsFree" step="100"><small id="limD"></small></div>
+<div class="f"><label for="fsTerm">만기 (년)</label><input type="text" inputmode="decimal" autocomplete="off" id="fsTerm" step="1"><small>만기에 남은 돈은 집 팔아서 상환</small></div>
+<div class="f"><label for="fsRepay">매년 상환 비율 %</label><input type="text" inputmode="decimal" autocomplete="off" id="fsRepay" step="0.5"></div>
+</fieldset>
+<details class="set"><summary>부대비용 (견적 받으면 고치기)</summary>
+<div class="f"><label for="lawyer">법무사·등기 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="lawyer"></div>
+<div class="f"><label for="bond">국민주택채권 할인 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="bond"></div>
+<div class="f"><label for="move">이사비 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="move"></div>
+<div class="f"><label for="taxpro">세무사 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="taxpro"><small>모담 견적 33 (조달계획서 포함)</small></div>
+<div class="f"><label for="notary">차용증 확정일자·공증 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="notary"></div>
+<div class="f"><label for="floor">도배·바닥 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="floor"></div>
+<div class="f"><label for="appl">가전·가구 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="appl"></div>
+<p class="hint">취득세·중개보수·은행 인지세는 자동 계산합니다.</p>
+</details>
+<p class="hint">고정값: 생애최초 예, 85㎡ 초과 아니오, 은행 30년, 대출 한도 매매가의 40%, 적정이자율 4.6%, 남은 증여 공제 1,200만.</p>
+<p><button type="button" id="reset">처음 값으로 되돌리기</button></p>
+</form>
+</aside>
+<main><div id="hero" style="margin-bottom:22px"></div><div id="out"></div></main>
+</div>
+<script>
+{
+const DEF={price:58000,jeonse:5000,cash:13000,reserve:500,income:450,rate:5.0,fsFree:21700,fsTerm:5,fsRepay:5,lawyer:100,bond:40,move:150,taxpro:30,notary:10,floor:0,appl:0};
+const FIX={first:true,over85:false,years:30,ltv:40,fsMkt:4.6,giftDed:1200},KEY='anyang-home-calc-v1',TK=KEY+'-t',ids=Object.keys(DEF),$=id=>document.getElementById(id);
+function pmt(P,r,y){const n=Math.round(y*12),i=r/1200;if(P<=0||n<=0)return 0;return i===0?P/n:P*i/(1-Math.pow(1+i,-n))}
+function cumInt(P,r,y,m){const n=Math.round(y*12),i=r/1200,M=pmt(P,r,y);let b=P,s=0;for(let k=0;k<Math.min(m,n);k++){const it=b*i;s+=it;b-=M-it}return s}
+function bal(P,r,y,m){const i=r/1200,M=pmt(P,r,y);let b=P;for(let k=0;k<m;k++)b-=M-b*i;return Math.max(0,b)}
+function giftTax(a,d){const t=Math.max(0,a-d);let x;if(t<=10000)x=t*.1;else if(t<=50000)x=t*.2-1000;else if(t<=100000)x=t*.3-6000;else if(t<=300000)x=t*.4-16000;else x=t*.5-46000;return Math.max(0,x)*0.97}
+function acqRate(p){if(p<=60000)return 1;if(p<=90000)return Math.round((p/10000*2/3-3)*100)/100;return 3}
+function stampTax(l){return l<=5000?0:l<=10000?3.5:l<=100000?7.5:17.5}
+function fmt(v,d=0){const x=Math.abs(v)<0.5*Math.pow(10,-d)?0:v;return x.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+const fmtM=v=>fmt(v,1);
+function fmtE(v){const neg=v<0,a=Math.round(Math.abs(v));let s;if(a>=10000){const e=Math.floor(a/10000),r=a%10000;s=e+'억'+(r?' '+r.toLocaleString('ko-KR')+'만':'')}else s=a.toLocaleString('ko-KR')+'만';return(neg?'−':'')+s}
+const B=(c,t)=>`<span class="badge ${c}">${t}</span>`;
+function load(s){if(!s){s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}}for(const k of ids){const v=k in s?s[k]:DEF[k],el=$(k);if(el.type==='checkbox')el.checked=!!v;else el.value=typeof v==='number'?v.toLocaleString('ko-KR',{maximumFractionDigits:2}):v}}
+function read(){const I=Object.assign({},FIX);for(const k of ids){const el=$(k);I[k]=el.type==='checkbox'?el.checked:(parseFloat(String(el.value).replace(/[^0-9.\-]/g,''))||0)}return I}
+function save(I){let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}for(const k of ids)o[k]=I[k];try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+const touch=()=>{try{localStorage.setItem(TK,Date.now())}catch(e){}if(window.CPush)CPush()};
+window.CALC={get:()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}return{s:JSON.stringify(Object.assign(o,read())),t:+(localStorage.getItem(TK)||0)}},apply(o){try{localStorage.setItem(KEY,o.s);localStorage.setItem(TK,o.t)}catch(e){}load();render()}};
+function calc(I){
+ const R={};R.acqRate=acqRate(I.price);R.acq=I.price*R.acqRate/100;R.edu=R.acq*.1;R.agri=I.over85?I.price*.002:0;
+ R.relief=(I.first&&I.price<=120000)?-Math.min(200,R.acq):0;R.brokerRate=I.price<90000?.4:.5;R.broker=I.price*R.brokerRate/100;R.vat=R.broker*.1;
+ R.direct=I.lawyer+I.bond+I.move+I.taxpro+I.notary+I.floor+I.appl;
+ R.costs=R.acq+R.edu+R.agri+R.relief+R.broker+R.vat+R.direct;
+ R.own0=I.jeonse+I.cash-R.costs-I.reserve;R.free=Math.min(Math.max(0,I.fsFree),I.price);R.need=I.price-R.free;
+ R.lim=1000/(Math.max(0.01,I.fsMkt)/100);R.limit=I.price*I.ltv/100;
+ const RP=I.fsRepay,famM=R.free*RP/1200,N=Math.round(I.fsTerm*12),ball=Math.max(0,R.free*(1-RP*I.fsTerm/100));R.famM=famM;R.ball=ball;R.N=N;
+ const plan=(k,name,gCap)=>{let G=0,bank=0,T=0,st=0;
+  for(let i=0;i<80;i++){T=giftTax(G,I.giftDed);const gap=R.need-(R.own0-T-st);const g=Math.max(0,Math.min(gCap,gap));bank=Math.max(0,gap-g);st=stampTax(bank);if(Math.abs(g-G)<0.01&&i>2){G=g;break}G=g}
+  T=giftTax(G,I.giftDed);const m=famM+pmt(bank,I.rate,I.years),i5=cumInt(bank,I.rate,I.years,N),iAll=cumInt(bank,I.rate,I.years,1e9);
+  const put=Math.max(0,R.own0-T-st);
+  return{k,name,G,T,bank,st,m,c5:T+i5,cAll:T+iAll,left5:bal(bank,I.rate,I.years,N),pct:m/Math.max(I.income,1e-9)*100,rest:I.income-m,put,over:bank>R.limit+0.5}};
+ R.p=[plan('①','전부 증여',1e12),plan('②','증여 10% 구간까지 + 은행',I.giftDed+10000),plan('③','은행 대출',I.giftDed)];
+ R.best=[...R.p].sort((a,b)=>(a.over-b.over)||(a.cAll-b.cAll)||(a.m-b.m))[0];
+ return R}
+function render(){
+ const I=read();save(I);const R=calc(I),b=R.best,y=I.fsTerm;
+ $('limD').textContent='무이자 한도 약 '+fmtE(R.lim)+' (1천만 ÷ 적정이자율)'+'';
+ const lv=p=>p<=50?'g':p<=60?'y':'r';
+ const p2=R.p[1],close=Math.abs(p2.c5-R.p[0].c5)<Math.max(200,R.p[0].c5*0.05);
+ const T=b.T>0.5?`증여세 <b>${fmt(b.T)}만</b>은 내 돈에서 내고`:'증여세 없이';
+ const others=R.p.filter(p=>p!==b),alt=others.filter(p=>!p.over).sort((x,z)=>x.cAll-z.cAll)[0]||others[0];
+ for(const p of R.p){p.mF=R.famM;p.mB=p.m-R.famM}
+ const why=alt?[alt.m-b.m>0.5?`매달 <b>${fmtM(alt.m-b.m)}만</b> 덜 갚고`:'',alt.cAll-b.cAll>0.5?`총비용 <b>${fmtE(alt.cAll-b.cAll)}</b> 절약`:''].filter(Boolean):[];
+ const cap=R.famM*100,capBad=R.free>cap+0.5;
+ const seg=(f,bk)=>{const t=Math.max(f+bk,1e-9);return `<div class="sbar"><i class="cf" style="width:${(f/t*100).toFixed(1)}%"></i><i class="cb" style="width:${(bk/t*100).toFixed(1)}%"></i></div>`};
+ $('hero').innerHTML=`${I.fsFree>R.lim+0.5?`<p class="warnbox">${B('r','무이자 한도 초과')} 차용 ${fmtE(I.fsFree)} > 한도 ${fmtE(R.lim)}. 이자 혜택에 증여세가 나올 수 있어요 (확인 필요).</p>`:''}
+<section class="hero2">
+<div class="htop"><span class="tag">추천</span><span class="hname">${b.k} ${b.name}</span></div>
+${alt&&why.length?`<p class="why">${alt.k}보다 ${why.join(', ')}</p>`:''}
+<div class="pay"><span>매달 갚는 돈</span><b>${fmtM(b.m)}<small>만</small></b><em>실수령 ${I.income}만의 ${b.pct.toFixed(0)}% · ${fmtM(b.rest)}만 남음</em></div>
+${seg(b.mF,b.mB)}
+<div class="legend"><span><i class="cf"></i>부모님께 ${fmtM(b.mF)}만</span><span><i class="cb"></i>은행에 ${fmtM(b.mB)}만</span></div>
+<div class="kv"><div><span>증여받는 돈</span><b>${fmtE(b.G)}</b></div><div><span>증여세 (내 돈)</span><b>${fmtE(b.T)}</b></div><div><span>은행 대출</span><b>${b.bank>0.5?fmtE(b.bank):'없음'}</b></div><div><span>부모님 차용</span><b>${fmtE(R.free)}</b></div></div>
+
+</section>`;
+ const cols=R.p,cell=(f,cls='')=>cols.map(p=>`<td class="n${p===b?' w':''}${cls}">${f(p)}</td>`).join('');
+ const n=v=>v>0.5?fmt(v)+'<u>만</u>':'0';
+ $('out').innerHTML=`<section><h2>나란히 비교</h2>
+<div class="cmpwrap"><table class="cmp3"><thead><tr><th></th>${cols.map(p=>`<th class="${p===b?'w':''}">${p.k}<br><small>${p.k==='①'?'전부 증여':p.k==='②'?'증여+은행':'은행'}</small>${p===b?'<br><span class="tag sm">추천</span>':''}</th>`).join('')}</tr></thead><tbody>
+<tr class="grp"><th colspan="4">매달 갚는 돈</th></tr>
+<tr class="big"><th>합계</th>${cell(p=>fmtM(p.m)+'<u>만</u>')}</tr>
+<tr><th><i class="dot cf"></i>부모님</th>${cell(p=>fmtM(p.mF)+'<u>만</u>')}</tr>
+<tr><th><i class="dot cb"></i>은행</th>${cell(p=>fmtM(p.mB)+'<u>만</u>')}</tr>
+<tr><th>실수령 대비</th>${cell(p=>`<span class="pct ${p.pct<=50?'g':p.pct<=60?'y':'r'}">${p.pct.toFixed(0)}%</span>`)}</tr>
+<tr class="grp"><th colspan="4">받는 돈</th></tr>
+<tr><th>증여</th>${cell(p=>n(p.G))}</tr>
+<tr><th><i class="dot cb"></i>은행 대출</th>${cell(p=>n(p.bank)+(p.over?'<br><small class="r">한도 초과</small>':''))}</tr>
+<tr class="grp"><th colspan="4">비용 (안 돌아오는 돈)</th></tr>
+<tr><th>증여세</th>${cell(p=>n(p.T))}</tr>
+<tr><th>${y}년 비용</th>${cell(p=>n(p.c5))}</tr>
+<tr class="big"><th>전체 비용</th>${cell(p=>n(p.cAll))}</tr>
+<tr class="grp"><th colspan="4">${y}년 뒤 남는 빚</th></tr>
+<tr><th><i class="dot cf"></i>부모님</th>${cell(p=>n(R.ball))}</tr>
+<tr><th><i class="dot cb"></i>은행</th>${cell(p=>n(p.left5))}</tr>
+</tbody></table></div>
+<p class="note">부모님 빚 ${fmtE(R.ball)}은 ${y}년 뒤 집 팔아서 갚는 계획. 비용 = 증여세 + 은행 이자(${I.years}년). ②는 공제 + 과세표준 1억(10%)까지 증여. 세율·한도는 예상치, 확인 필요.</p>
+</section>
+<section><h2>부대비용 <span class="hv">${fmtE(R.costs)}</span></h2>
+<ul class="list">
+${[['취득세 (매매가 × '+R.acqRate+'%)',R.acq],['지방교육세',R.edu],...(R.agri?[['농어촌특별세',R.agri]]:[]),...(R.relief?[['생애최초 감면 (확인 필요)',R.relief]]:[]),['중개보수 (상한 '+R.brokerRate+'%) + 부가세',R.broker+R.vat],['법무사·채권·이사·세무사·공증 등',R.direct]].map(r=>`<li><span>${r[0]}</span><b>${fmtE(r[1])}</b></li>`).join('')}
+</ul></section>
+<section><h2>자금조달계획서에 적을 금액 <span class="unit">${b.k} 기준</span></h2>
+<ul class="list">
+${[['예금·주식 등',Math.max(0,b.put-Math.min(I.jeonse,b.put))],['지금 집 전세보증금',Math.min(I.jeonse,b.put)],['부모님 증여',b.G-b.T>0?b.G:0],['주택담보대출',b.bank],['가족 무이자 차용',R.free]].filter(r=>r[1]>0.5).map(r=>`<li><span>${r[0]}</span><b>${fmtE(r[1])}</b></li>`).join('')}<li class="tot"><span>합계 (= 매매가)</span><b>${fmtE(I.price)}</b></li>
+</ul>
+<p class="note">증여받은 ${fmtE(b.G)} 중 증여세만큼은 세금으로 나가서, 집에 들어가는 돈은 내 돈 ${fmtE(b.put)} + 증여 + 차용 + 대출 = 매매가입니다.</p></section>
+<footer>참고용 대략치입니다. 은행 인지세는 넣었고 회사 이자지원은 뺐습니다. 은행 금리는 은행에서 받은 값으로 바꿔 보세요. <a href="old.html">예전 상세 계산기</a></footer>`}
+load();render();
+$('form').addEventListener('input',()=>{render();touch()});
+$('form').addEventListener('change',e=>{const t=e.target;if(t.inputMode==='decimal'){const v=parseFloat(String(t.value).replace(/[^0-9.\-]/g,''));if(!isNaN(v))t.value=v.toLocaleString('ko-KR',{maximumFractionDigits:2})}render();touch()});
+$('reset').addEventListener('click',()=>{load(DEF);render();touch()});
+}
+</script>
+<div id="csync" style="position:fixed;left:0;right:0;bottom:0;z-index:20;padding:6px max(4vw,16px) calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);font-size:13px;color:var(--mute)">불러오는 중…</div>
+<style>body{padding-bottom:52px}#csync[data-s=ok]{color:var(--ac)!important}#csync[data-s=bad]{color:#d9534f!important}</style>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/11.10.0/',KK='anyang-taxpro-pad',st=document.getElementById('csync');
+const say=(t,c)=>{st.textContent=t;st.dataset.s=c||''},hm=()=>new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+let key=(location.hash.match(/k=([0-9a-f]{32,})/)||[])[1];
+try{if(key)localStorage.setItem(KK,key);else key=localStorage.getItem(KK)}catch(x){}
+if(!key)say('이 기기에만 저장 중. 클라우드 링크(#k=…)로 열면 Firebase에도 저장됩니다');
+else try{
+ if(!location.hash.includes(key))history.replaceState(null,'','#k='+key);
+ const [{initializeApp},F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-firestore.js')]);
+ const app=initializeApp({apiKey:"AIzaSyBrs4EjzSSICFxlWgazb_zyahEjiaVsRGg",authDomain:"house-plan-f67a7.firebaseapp.com",projectId:"house-plan-f67a7",storageBucket:"house-plan-f67a7.firebasestorage.app",messagingSenderId:"897737312298",appId:"1:897737312298:web:9d024c9495f10699465b53"});
+ const ref=F.doc(F.getFirestore(app),'pads',key+'c');let timer=null,busy=0;
+ const err=e=>say('클라우드 저장 실패, 이 기기에는 저장됨 ('+(e&&e.code||e)+')','bad');
+ async function push(){clearTimeout(timer);busy++;say('저장 중…');try{await F.setDoc(ref,window.CALC.get());if(!--busy)say('저장됨 '+hm()+' · 클라우드','ok')}catch(e){busy--;err(e)}}
+ window.CPush=()=>{say(navigator.onLine?'저장 중…':'인터넷 끊김, 이 기기에만 저장됨');clearTimeout(timer);timer=setTimeout(push,700)};
+ addEventListener('online',()=>push());
+ say('클라우드 불러오는 중…');
+ const d=await F.getDoc(ref),L=window.CALC.get();
+ if(d.exists()&&(d.data().t||0)>L.t){window.CALC.apply(d.data());say('클라우드에서 불러옴 '+hm(),'ok')}
+ else await push();
+ F.onSnapshot(ref,x=>{if(x.metadata.hasPendingWrites||!x.exists())return;if((x.data().t||0)>window.CALC.get().t){window.CALC.apply(x.data());say('다른 기기 값 반영 '+hm(),'ok')}},()=>{});
+}catch(e){say('클라우드 연결 실패 (인터넷 확인). 이 기기에는 저장됩니다','bad')}
+</script>
+</body>
+
+</html>
