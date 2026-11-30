@@ -76,6 +76,13 @@ dl.facts{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 10px;marg
 .seg button[aria-pressed=true]{background:var(--bg);color:var(--ac);font-weight:700;box-shadow:0 1px 3px light-dark(#0002,#0006)}
 details.cost summary{cursor:pointer;font-size:12.5px;color:var(--ac);min-height:32px;display:flex;align-items:center}details.cost dl{margin-top:4px}details.cost dt{font-size:12px}details.cost dd{font-size:12.5px}
 .alert{margin:0;background:var(--badb);color:var(--bad);border-left:4px solid var(--bad);border-radius:8px;padding:8px 10px;font-size:13.5px;font-weight:700;line-height:1.5}
+.scroll{overflow-x:auto}
+table.spec{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4;table-layout:fixed;min-width:340px}
+table.spec th,table.spec td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.spec thead th{font-size:13px;color:var(--ink);border-bottom:2px solid var(--line)}
+table.spec tbody th{width:64px;color:var(--mute);font-weight:500;font-size:11.5px}
+table.spec small{font-size:11px;color:var(--mute)}
+table.spec .badge{font-size:11px;padding:1px 6px}
 .nav2{display:flex;justify-content:space-between;gap:8px}
 .nav2 button{font:inherit;font-size:13.5px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .nav2 button:disabled{visibility:hidden}
@@ -138,7 +145,7 @@ const DEF={jeonse:5000,cash:13000,reserve:500,fsFree:21700,fsRepay:5,rate:5.0,ba
 const LBL={jeonse:['지금 집 전세보증금','만원'],cash:['예금·주식 등','만원'],reserve:['비상금으로 남길 돈','만원'],fsFree:['부모님 무이자 차용','만원'],fsRepay:['차용 매년 상환 %',''],rate:['은행 금리 %',''],bankAmt:['“은행 1억 고정”일 때 대출','만원'],cut:['대출 기준 매매가','만원'],bondDisc:['채권 즉시매도 할인율 %',''],lawyer:['법무사 보수+부가세+실비 (상단)','만원'],etc:['이사 200·세무사 33·공증 등','만원']};
 const KEY='house-compare-standalone-v3';
 const H=[
-{id:'hr',gs:21525,gsNote:'보수적 · 같은 단지 24평 공시가를 그대로 적용',nm:'DMC해링턴플레이스',dong:'1014동',loc:'고양 덕양구 향동동',price:60000,area:51.96,sup:71,pyeong:21,floor:'중층 / 17층',dir:'남향',
+{id:'hr',rooms:'방2 · 욕실1',roomsNote:'매물 설명 기준, 욕실 수 확인',when:'2027년 1~2월',whenNote:'계약 후 잔금까지 1~2개월, 매도인 협의',stn:'도보권 역 없음 (버스)',gs:21525,gsNote:'보수적 · 같은 단지 24평 공시가를 그대로 적용',nm:'DMC해링턴플레이스',dong:'1014동',loc:'고양 덕양구 향동동',price:60000,area:51.96,sup:71,pyeong:21,floor:'중층 / 17층',dir:'남향',
  built:'2019년 7월 (8년차)',units:'1,521세대 · 17~21층',park:'세대당 0.92대',fee:'확인 필요',cond:'채광 좋음, 관리 잘된 집, 입주 협의',move:'즉시 입주 가능 (토허제 없음, 날짜는 매도인과 협의)',mt:['g','즉시 입주'],warn:'',
  toh:['g','토허제 아님'],tohTxt:'덕양구는 2026년 8월 그린벨트(GB) 109㎢만 지정. 향동 택지지구 아파트는 대상 아님. 비규제지역.',
  reg:'비규제지역 · 6억 이상이라 자금조달계획서 제출 대상',
@@ -151,7 +158,7 @@ const H=[
  pros:['토허제가 없어 허가 없이 즉시 계약·입주 가능','8년차 신축급, 조용하고 공기 좋음','향동천 산책로, 초·중 학교 바로 옆','채광·환기 좋고 이중창 방음','서울(상암·은평) 가까움'],
  cons:['대중교통이 가장 큰 단점: 버스 배차 길고 지하철 멀다','주차 세대당 0.9대, 저녁 이중주차','층간소음 후기 있음','수색교 방면 출근길 정체'],
  one:'가장 새 집, 대출 없이 가능하고 토허제가 없어 즉시 입주. 대신 지하철이 생기기 전까지는 버스 생활.'},
-{id:'ig',gs:26000,gsNote:'보수적 추정 · 채권 매입률이 높아지는 2.6억 구간으로',nm:'안양임곡휴먼시아',dong:'205동',loc:'안양 동안구 비산동',price:58000,area:46.78,sup:63,pyeong:19,floor:'2층 / 19층',dir:'남동향',
+{id:'ig',rooms:'방2 · 욕실1',roomsNote:'추정, 확인 필요',when:'2027년 8월',whenNote:'집주인 거주 · 4월 허가 신청',stn:'안양역(1호선) 도보 약 12분',gs:26000,gsNote:'보수적 추정 · 채권 매입률이 높아지는 2.6억 구간으로',nm:'안양임곡휴먼시아',dong:'205동',loc:'안양 동안구 비산동',price:58000,area:46.78,sup:63,pyeong:19,floor:'2층 / 19층',dir:'남동향',
  built:'2007년 7월 (19년차)',units:'492세대 · 6개 동 · 최고 20층',park:'세대당 1.02대',fee:'확인 필요',cond:'샷시 포함 특올수리, 공원뷰',move:'2027년 8월 (집주인 거주 중)',mt:['r','27년 8월까지 대기'],warn:'2층 저층 · 2027년 8월까지 약 9개월 기다려야 함 · 그 사이 호가 상승이나 토허제·대출 규제가 바뀔 위험',
  toh:['r','토허제 대상'],tohTxt:'동안구 전체 지정(~2026.12.31, 12월 중 연장 결정). 허가 후 2년 실거주. 집주인 거주 중이라 지금 약정 → 2027년 4월 허가 신청 → 허가 후 본계약 → 8월 잔금·입주 순서.',
  reg:'투기과열지구·조정대상지역 · 자금조달계획서 + 증빙 제출',
@@ -164,7 +171,7 @@ const H=[
  pros:['셋 중 역이 가장 가까움(1호선 도보권)','남향 채광, 동 간 거리 넓음','샷시까지 올수리','가장 싸서 가족 돈 부담이 가장 적음'],
  cons:['2층 저층: 사생활·조망 불리','전용 46㎡로 가장 좁음','492세대 소단지, 커뮤니티 시설 적음','경수대로 소음 문의 많음','집주인 사정으로 2027년 8월 잔금·입주'],
  one:'역세권·최저가. 대신 가장 좁고 2층에, 잔금이 2027년 8월이라 그때까지 가격·규제가 바뀔 수 있음.'},
-{id:'fh',gs:28248,gsNote:'2026년 공시가격, 23평',nm:'더포레스트힐',dong:'103동',loc:'안양 동안구 비산동',price:64000,area:59,sup:78,pyeong:24,floor:'중층 / 23층',dir:'남동향',
+{id:'fh',rooms:'방3 · 욕실1',roomsNote:'추정, 확인 필요',when:'2027년 1~2월',whenNote:'허가(15일) → 본계약 → 잔금',stn:'안양역 도보 약 20분 · 마을버스',gs:28248,gsNote:'2026년 공시가격, 23평',nm:'더포레스트힐',dong:'103동',loc:'안양 동안구 비산동',price:64000,area:59,sup:78,pyeong:24,floor:'중층 / 23층',dir:'남동향',
  built:'2003년 3월 (24년차)',units:'2,044세대 · 18개 동 · 12~25층',park:'세대당 1.0대',fee:'월 23만원 (정액)',cond:'입주물 특올수리',move:'토허제 허가 후 입주 (빈집, 허가 신청부터 약 1~2개월)',mt:['y','허가 후 입주'],warn:'',
  toh:['r','토허제 대상'],tohTxt:'동안구 전체 지정(~2026.12.31, 12월 중 연장 결정). 허가 후 2년 실거주. 빈집이라 약정 → 허가 신청(법정 15일 처리) → 본계약 → 잔금·입주 순서, 허가 후 4개월 안에 입주. 전체 약 1~2개월.',
  reg:'투기과열지구·조정대상지역 · 자금조달계획서 + 증빙 · 주담대 시 전입 의무',
@@ -224,7 +231,26 @@ const win=(C,f)=>{const v=C.map(f),m=Math.min(...v);return v.map(x=>Math.abs(x-m
 const TABS=[
 {id:'sum',t:'요약',q:'세 집 한눈에',qs:'가장 중요한 차이만 모았어요.',r(C){
  const w=win(C,c=>c.R.c5);
- return `<div class="verdict"><p><b>돈 부담</b>은 증여세 + 은행 이자 5년치 기준으로 ${[...C].sort((a,b)=>a.R.c5-b.R.c5).map(c=>`${short(c.h)} ${fmtE(c.R.c5)}`).join(' &lt; ')} 순이에요.</p>
+ const sp=(t,f)=>`<tr><th>${t}</th>${C.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`;
+ return `<div class="scroll"><table class="spec"><thead><tr><th></th>${C.map((c,i)=>`<th>${NO[i]} ${({hr:'해링턴',ig:'임곡',fh:'포레스트힐'})[c.h.id]}</th>`).join('')}</tr></thead><tbody>
+ ${sp('매매가',c=>`<b>${fmtE(c.h.price)}</b>`)}
+ ${sp('평형',c=>`${c.h.pyeong}평<br><small>공급 ${c.h.sup}㎡ · 전용 ${c.h.area}㎡</small>`)}
+ ${sp('방·욕실',c=>`${c.h.rooms}<br><small>${c.h.roomsNote}</small>`)}
+ ${sp('층·향',c=>`${/^2층/.test(c.h.floor)?'<b style="color:var(--bad)">'+c.h.floor.replace(' / ','/')+'</b>':c.h.floor.replace(' / ','/')}<br><small>${c.h.dir}</small>`)}
+ ${sp('준공',c=>c.h.built.replace(/년 \d+월 \(/,'년<br><small>(').replace(')',')</small>'))}
+ ${sp('세대수',c=>c.h.units.split(' · ')[0])}
+ ${sp('주차',c=>c.h.park.replace('세대당 ',''))}
+ ${sp('관리비',c=>c.h.fee)}
+ ${sp('역',c=>c.h.stn)}
+ ${sp('지형',c=>B(c.h.slope[0],c.h.slope[1]))}
+ ${sp('토허제',c=>B(c.h.toh[0],c.h.toh[1]))}
+ ${sp('입주 가능',c=>`<b style="color:var(--${c.h.mt[0]==='g'?'ok':c.h.mt[0]==='y'?'warn':'bad'})">${c.h.when}</b><br><small>${c.h.whenNote}</small>`)}
+ ${sp('은행 대출',c=>c.R.bank?fmtE(c.R.bank):'없음')}
+ ${sp('증여세',c=>fmtE(c.R.T))}
+ ${sp('부대비용',c=>fmtE(c.R.costs))}
+ ${sp('매달 나가는 돈',c=>`<b>${fmtE(c.R.m)}</b>`)}
+ </tbody></table></div>
+ <div class="verdict"><p><b>돈 부담</b>은 증여세 + 은행 이자 5년치 기준으로 ${[...C].sort((a,b)=>a.R.c5-b.R.c5).map(c=>`${short(c.h)} ${fmtE(c.R.c5)}`).join(' &lt; ')} 순이에요.</p>
  <p><b>살기</b>: 지하철 출퇴근이면 임곡휴먼시아, 넓이·대단지는 더포레스트힐, 새 집·조용함은 해링턴.</p>
  <p><b>입주 시기</b>: 해링턴은 토허제가 없어 <b>즉시</b> 계약·입주할 수 있어요. 더포레스트힐은 빈집이라 허가 신청부터 <b>약 1~2개월</b>(허가 법정 15일 → 본계약 → 잔금·입주). 임곡휴먼시아는 <b style="color:var(--bad)">2027년 8월까지 약 9개월 대기</b>예요.</p></div>
  <div class="list">${C.map((c,i)=>`<article class="it${w[i]?' win':''}">${head(c,i,fmtE(c.R.m)+'/월',w[i]?'돈 부담 가장 적음':'')}
