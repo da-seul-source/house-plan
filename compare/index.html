@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-11-30T05:52">
+<meta name="build" content="2026-11-30T05:55">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -297,6 +297,18 @@ ${sp('교통 호재',c=>c.h.hoj.map(x=>x[0].replace(' (경강선 연장)','')).j
  ${sp('매달',c=>`<b>${fmtE(c.R.m)}</b>`)}
  </tbody></table>
  <p class="note">방·욕실은 해링턴만 매물 설명 기준이고 나머지는 추정이에요. 입주 시기: 해링턴은 계약 후 1~2개월, 포레스트힐은 허가·본계약·대출 심사 후, 임곡은 집주인 일정.</p>`}},
+{id:'unit',t:'집·단지',q:'집 자체와 단지',qs:'면적, 층, 상태, 연식, 최근 실거래.',r(C){
+ return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i,'전용 '+c.h.area+'㎡','약 '+c.h.pyeong+'평')}${mapFig(c.h,i)}
+ <dl class="facts">${c.h.addr?`<dt>주소</dt><dd>${c.h.addr}</dd>`:''}<dt>층·향</dt><dd>${c.h.floor} · ${c.h.dir}</dd><dt>상태</dt><dd>${c.h.cond}</dd><dt>입주</dt><dd>${c.h.move}</dd><dt>준공</dt><dd>${c.h.built}</dd><dt>규모</dt><dd>${c.h.units}</dd><dt>주차</dt><dd>${c.h.park}</dd><dt>관리비</dt><dd>${c.h.fee}</dd><dt>실거래</dt><dd>${B(c.h.priceTag[0],c.h.priceTag[1])} ${c.h.trade}</dd></dl></article>`).join('')}</div>`}},
+{id:'transit',t:'교통',q:'지하철과 앞으로 생길 노선',qs:'거리는 지도·후기 기준 추정이에요. 호재는 2026년 11월 기사 기준.',r(C){
+ return `<div class="list">${C.map((c,i)=>`<article class="it${c.h.id==='ig'?' win':''}">${head(c,i)}<p class="tx">${c.h.subway}</p><p class="sub">교통 호재</p>${c.h.hoj.map(x=>`<div class="hoj"><b>${x[0]}</b><p>${x[1]}</p><p class="rk">${x[2]}</p></div>`).join('')}<div class="lk"><a href="https://m.land.naver.com/search/result/${encodeURIComponent(c.h.nm)}" target="_blank" rel="noopener">네이버 부동산</a></div></article>`).join('')}</div>`}},
+{id:'town',t:'상권·지형',q:'동네 생활과 언덕',qs:'장보기, 걷기, 학교를 봤어요.',r(C){
+ return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i)}<div class="tags">${B(c.h.slope[0],c.h.slope[1])}</div>
+ <dl class="facts"><dt>지형</dt><dd>${c.h.slopeTxt}</dd><dt>상권</dt><dd>${c.h.shop}</dd><dt>학교</dt><dd>${c.h.school}</dd></dl></article>`).join('')}</div>`}},
+{id:'review',t:'거주자 후기',q:'실제로 사는 사람들 이야기',qs:'후기 사이트와 커뮤니티 글을 요약했어요.',r(C){
+ return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i)}<p class="sub">좋은 점</p>${li(c.h.pros,'pros')}<p class="sub">아쉬운 점</p>${li(c.h.cons,'cons')}</article>`).join('')}</div>`}},
+{id:'toh',t:'토허제',q:'토지거래허가구역인가',qs:'허가구역이면 허가 후 2년 실거주해야 해요.',r(C){
+ return `<div class="list">${C.map((c,i)=>`<article class="it${c.h.toh[0]==='g'?' win':''}">${head(c,i)}<div class="tags">${B(c.h.toh[0],c.h.toh[1])}</div><p class="tx">${c.h.tohTxt}</p><p class="tx" style="color:var(--mute);font-size:12.5px">${c.h.reg}</p></article>`).join('')}</div>`}},
 {id:'money',t:'필요한 돈',q:'집마다 누구 돈이 얼마나 들어가나',qs:'증여세는 기존 계산기와 같이 남은 증여공제 1,200만(5천만 중 이미 쓴 3,800만 제외)만 빼고, 신고세액공제 3%를 넣어 계산했어요.',r(C){
  const I=read();return `<div class="list">${C.map((c,i)=>{const R=c.R,p=c.h.price,seg=[[R.free,'var(--fam)','차용'],[R.G,'light-dark(#e08a1e,#f0b35a)','증여'],[R.put,'var(--ac)','내 돈'],[R.bank,'var(--bank)','은행']].filter(s=>s[0]>0.5);
  return `<article class="it">${head(c,i)}${R.over?modeBox(c.h):''}
@@ -316,18 +328,6 @@ ${sp('교통 호재',c=>c.h.hoj.map(x=>x[0].replace(' (경강선 연장)','')).j
  <div class="mrow"><span><i class="dot" style="background:var(--bank)"></i>은행 원리금</span><b>${R.bank?fmtE(R.bm):'0원'}</b><small>${R.bank?`첫 달 이자 ${fmtE(R.bInt1)} + 원금 ${fmtE(R.bPrin1)} · 금리 ${I.rate}% 30년 · 이자 총 ${fmtE(R.iAll)}`:'은행 대출 없음'}</small></div>
  <div class="mrow tot"><span>합계</span><b>${fmtE(R.m)}</b></div></div></article>`}).join('')}</div>
  <h2 style="margin-top:16px">증여세 + 은행 이자 5년</h2>${bars(C,c=>c.R.c5)}`}},
-{id:'toh',t:'토허제',q:'토지거래허가구역인가',qs:'허가구역이면 허가 후 2년 실거주해야 해요.',r(C){
- return `<div class="list">${C.map((c,i)=>`<article class="it${c.h.toh[0]==='g'?' win':''}">${head(c,i)}<div class="tags">${B(c.h.toh[0],c.h.toh[1])}</div><p class="tx">${c.h.tohTxt}</p><p class="tx" style="color:var(--mute);font-size:12.5px">${c.h.reg}</p></article>`).join('')}</div>`}},
-{id:'transit',t:'교통',q:'지하철과 앞으로 생길 노선',qs:'거리는 지도·후기 기준 추정이에요. 호재는 2026년 11월 기사 기준.',r(C){
- return `<div class="list">${C.map((c,i)=>`<article class="it${c.h.id==='ig'?' win':''}">${head(c,i)}${mapFig(c.h,i)}<p class="tx">${c.h.subway}</p><p class="sub">교통 호재</p>${c.h.hoj.map(x=>`<div class="hoj"><b>${x[0]}</b><p>${x[1]}</p><p class="rk">${x[2]}</p></div>`).join('')}<div class="lk"><a href="https://m.land.naver.com/search/result/${encodeURIComponent(c.h.nm)}" target="_blank" rel="noopener">네이버 부동산</a></div></article>`).join('')}</div>`}},
-{id:'town',t:'상권·지형',q:'동네 생활과 언덕',qs:'장보기, 걷기, 학교를 봤어요.',r(C){
- return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i)}<div class="tags">${B(c.h.slope[0],c.h.slope[1])}</div>
- <dl class="facts"><dt>지형</dt><dd>${c.h.slopeTxt}</dd><dt>상권</dt><dd>${c.h.shop}</dd><dt>학교</dt><dd>${c.h.school}</dd></dl></article>`).join('')}</div>`}},
-{id:'unit',t:'집·단지',q:'집 자체와 단지',qs:'면적, 층, 상태, 연식, 최근 실거래.',r(C){
- return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i,'전용 '+c.h.area+'㎡','약 '+c.h.pyeong+'평')}
- <dl class="facts">${c.h.addr?`<dt>주소</dt><dd>${c.h.addr}</dd>`:''}<dt>층·향</dt><dd>${c.h.floor} · ${c.h.dir}</dd><dt>상태</dt><dd>${c.h.cond}</dd><dt>입주</dt><dd>${c.h.move}</dd><dt>준공</dt><dd>${c.h.built}</dd><dt>규모</dt><dd>${c.h.units}</dd><dt>주차</dt><dd>${c.h.park}</dd><dt>관리비</dt><dd>${c.h.fee}</dd><dt>실거래</dt><dd>${B(c.h.priceTag[0],c.h.priceTag[1])} ${c.h.trade}</dd></dl></article>`).join('')}</div>`}},
-{id:'review',t:'거주자 후기',q:'실제로 사는 사람들 이야기',qs:'후기 사이트와 커뮤니티 글을 요약했어요.',r(C){
- return `<div class="list">${C.map((c,i)=>`<article class="it">${head(c,i)}<p class="sub">좋은 점</p>${li(c.h.pros,'pros')}<p class="sub">아쉬운 점</p>${li(c.h.cons,'cons')}</article>`).join('')}</div>`}},
 {id:'check',t:'계약 전 체크',q:'계약 전에 꼭 확인할 것',qs:'토허제, 약정서, 등기, 현장 확인할 것들이에요.',r(){return $('chkSrc').innerHTML}}];
 
 let T=0;const fromHash=()=>{const k=TABS.findIndex(t=>t.id===location.hash.slice(1));if(k>=0)T=k};
