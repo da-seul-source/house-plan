@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>후보 3곳 집 비교</title>
-<meta name="build" content="2026-12-01T08:15">
+<meta name="build" content="2026-12-01T09:57">
 <script>
 // GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
@@ -168,8 +168,8 @@ footer{font-size:12px;color:var(--mute)}footer a{color:var(--ac)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const DEF={giftAdd:10000,famCap:50000,giftDed:1200,jeonse:5000,cash:13000,reserve:500,fsFree:21000,fsRepay:5,rate:5.0,bankAmt:10000,cut:60000,bondDisc:14,lawyer:90,etc:250};
-const LBL={giftDed:['남은 증여재산공제','만원'],giftAdd:['공제 넘는 추가 증여','만원'],famCap:['부모님 돈(차용+증여) 상한','만원'],jeonse:['지금 집 전세보증금','만원'],cash:['예금·주식 등','만원'],reserve:['비상금으로 남길 돈','만원'],fsFree:['부모님 무이자 차용','만원'],fsRepay:['차용 매년 상환 %',''],rate:['은행 금리 %',''],bankAmt:['“은행 1억 고정”일 때 대출','만원'],cut:['대출 기준 매매가','만원'],bondDisc:['채권 즉시매도 할인율 %',''],lawyer:['법무사 보수+부가세+실비 (상단)','만원'],etc:['이사 200·세무사 33·공증 등','만원']};
+const DEF={income:450,giftAdd:10000,famCap:50000,giftDed:1200,jeonse:5000,cash:13000,reserve:500,fsFree:21000,fsRepay:5,rate:5.0,bankAmt:10000,cut:60000,bondDisc:14,lawyer:90,etc:250};
+const LBL={income:['월 실수령','만원'],giftDed:['남은 증여재산공제','만원'],giftAdd:['공제 넘는 추가 증여','만원'],famCap:['부모님 돈(차용+증여) 상한','만원'],jeonse:['지금 집 전세보증금','만원'],cash:['예금·주식 등','만원'],reserve:['비상금으로 남길 돈','만원'],fsFree:['부모님 무이자 차용','만원'],fsRepay:['차용 매년 상환 %',''],rate:['은행 금리 %',''],bankAmt:['“은행 1억 고정”일 때 대출','만원'],cut:['대출 기준 매매가','만원'],bondDisc:['채권 즉시매도 할인율 %',''],lawyer:['법무사 보수+부가세+실비 (상단)','만원'],etc:['이사 200·세무사 33·공증 등','만원']};
 const KEY='house-compare-standalone-v6';
 const H=[
 {id:'hr',addr:'경기 고양시 덕양구 향기로 185',nlink:'https://naver.me/xCjDrC7t',map:{img:'img/map-hr.jpg',x:81.7,y:50,q:'%EB%94%94%EC%97%A0%EC%94%A8%ED%95%B4%EB%A7%81%ED%84%B4%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4',cap:'향동초 바로 위. 아래 회색 점선이 고양은평선 예정 노선(남쪽 상가 쪽 향동지구역), 왼쪽 초록 영역이 창릉 공공주택지구예요.'},rooms:'방2 · 욕실1',roomsNote:'매물 설명 기준, 욕실 수 확인',when:'2027년 1~2월',whenNote:'계약 후 잔금까지 1~2개월, 매도인 협의',stn:'버스 (도보권 역 없음)',gs:21525,gsNote:'보수적 · 같은 단지 24평 공시가를 그대로 적용',nm:'DMC해링턴플레이스',dong:'1014동',loc:'고양 덕양구 향동동',price:60000,area:51.96,sup:71,pyeong:21,floor:'중층 / 17층',dir:'남향',
@@ -328,7 +328,7 @@ ${sp('교통 호재',c=>c.h.hoj.map(x=>x[0].replace(' (경강선 연장)','')).j
  <li>결혼 전후 2년이나 출산 2년 안이면 <b>혼인·출산 공제 1억</b>을 더 받을 수 있어요. 해당되면 증여세가 약 ${fmtE(10000*0.2*0.97)} 줄어요("내 자금 조건"의 남은 공제에 1억 더해 보세요).</li></ul></div>`}},
 {id:'month',t:'매달 내는 돈',q:'매달 부모님과 은행에 각각 얼마',qs:'부모님께는 차용 상환, 은행에는 원리금이에요.',r(C){
  const w=win(C,c=>c.R.m),I=read();
- return `<div class="list">${C.map((c,i)=>{const R=c.R;return `<article class="it${w[i]?' win':''}">${head(c,i,fmtE(R.m),'매달 합계')}${modeBox(c.h)}
+ return `<div class="list">${C.map((c,i)=>{const R=c.R;return `<article class="it${w[i]?' win':''}">${head(c,i,fmtE(R.m),`매달 합계 · 실수령 ${I.income}만의 ${Math.round(R.m/Math.max(I.income,1)*100)}%`)}${modeBox(c.h)}
  <div><div class="mrow"><span><i class="dot" style="background:var(--fam)"></i>부모님께 갚는 돈</span><b>${fmtE(R.fm)}</b><small>차용 ${fmtE(R.free)} × ${I.fsRepay}% ÷ 12 · 1년 ${fmtE(R.fm*12)}</small></div>
  <div class="mrow"><span><i class="dot" style="background:var(--bank)"></i>은행 원리금</span><b>${R.bank?fmtE(R.bm):'0원'}</b><small>${R.bank?`첫 달 이자 ${fmtE(R.bInt1)} + 원금 ${fmtE(R.bPrin1)} · 금리 ${I.rate}% 30년 · 이자 총 ${fmtE(R.iAll)}`:'은행 대출 없음'}</small></div>
  <div class="mrow tot"><span>합계</span><b>${fmtE(R.m)}</b></div></div></article>`}).join('')}</div>
