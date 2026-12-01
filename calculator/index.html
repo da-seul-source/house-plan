@@ -125,7 +125,7 @@ aside fieldset{padding:10px 0 6px}
 <nav class="top"><a class="home" href="../" aria-label="전체 메뉴">홈</a><a href="./" aria-current="page">계산기</a><a href="schedule.html">일정표</a><a href="fund.html">조달계획서</a><a href="taxpro.html">세무사</a></nav>
 <header>
 <h1>안양 집 자금계산기</h1>
-<p>매매가와 내 돈만 넣으면 뭐가 이득인지, 매달 얼마 내는지 바로 나옵니다. 단위는 만원입니다.</p>
+<p>부모님과 정한 계획(면세 증여 1,200만 + 증여 1억 + 무이자 차용 2.1억 + 나머지 은행)으로 계산해요. 단위는 만원.</p>
 </header>
 <div class="wrap">
 <aside>
@@ -142,7 +142,8 @@ aside fieldset{padding:10px 0 6px}
 <fieldset><legend>은행</legend>
 <div class="f"><label for="rate">은행 금리 %</label><input type="text" inputmode="decimal" autocomplete="off" id="rate" step="0.1"></div>
 </fieldset>
-<fieldset><legend>가족 무이자 차용 (한 분)</legend>
+<fieldset><legend>부모님 (증여 + 무이자 차용)</legend>
+<div class="f"><label for="gift10">증여 (세금 10% 구간) <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="gift10"><small>면세 1,200만에 더해서 받는 증여. 1억까지 세율 10%</small></div>
 <div class="f"><label for="fsFree">무이자 차용액 <span class="u">만원</span></label><input type="text" inputmode="decimal" autocomplete="off" id="fsFree" step="100"><small id="limD"></small></div>
 <div class="f"><label for="fsTerm">만기 (년)</label><input type="text" inputmode="decimal" autocomplete="off" id="fsTerm" step="1"><small>만기에 남은 돈은 집 팔아서 상환</small></div>
 <div class="f"><label for="fsRepay">매년 상환 비율 %</label><input type="text" inputmode="decimal" autocomplete="off" id="fsRepay" step="0.5"></div>
@@ -165,7 +166,7 @@ aside fieldset{padding:10px 0 6px}
 </div>
 <script>
 {
-const DEF={price:58000,jeonse:5000,cash:13000,reserve:500,income:450,rate:5.0,fsFree:21700,fsTerm:5,fsRepay:5,lawyer:100,bond:40,move:150,taxpro:30,notary:10,floor:0,appl:0};
+const DEF={price:58000,jeonse:5000,cash:13000,reserve:500,income:450,rate:5.0,fsFree:21000,gift10:10000,fsTerm:5,fsRepay:5,lawyer:100,bond:40,move:150,taxpro:30,notary:10,floor:0,appl:0};
 const FIX={first:true,over85:false,years:30,ltv:40,fsMkt:4.6,giftDed:1200},KEY='anyang-home-calc-v1',TK=KEY+'-t',ids=Object.keys(DEF),$=id=>document.getElementById(id);
 function pmt(P,r,y){const n=Math.round(y*12),i=r/1200;if(P<=0||n<=0)return 0;return i===0?P/n:P*i/(1-Math.pow(1+i,-n))}
 function cumInt(P,r,y,m){const n=Math.round(y*12),i=r/1200,M=pmt(P,r,y);let b=P,s=0;for(let k=0;k<Math.min(m,n);k++){const it=b*i;s+=it;b-=M-it}return s}
@@ -195,57 +196,48 @@ function calc(I){
   T=giftTax(G,I.giftDed);const m=famM+pmt(bank,I.rate,I.years),i5=cumInt(bank,I.rate,I.years,N),iAll=cumInt(bank,I.rate,I.years,1e9);
   const put=Math.max(0,R.own0-T-st);
   return{k,name,G,T,bank,st,m,c5:T+i5,cAll:T+iAll,left5:bal(bank,I.rate,I.years,N),pct:m/Math.max(I.income,1e-9)*100,rest:I.income-m,put,over:bank>R.limit+0.5}};
- R.p=[plan('①','전부 증여',1e12),plan('②','증여 10% 구간까지 + 은행',I.giftDed+10000),plan('③','은행 대출',I.giftDed)];
- R.best=[...R.p].sort((a,b)=>(a.over-b.over)||(a.cAll-b.cAll)||(a.m-b.m))[0];
+ R.p=[plan('','우리 계획',I.giftDed+Math.max(0,I.gift10))];R.best=R.p[0];
  return R}
 function render(){
  const I=read();save(I);const R=calc(I),b=R.best,y=I.fsTerm;
  $('limD').textContent='무이자 한도 약 '+fmtE(R.lim)+' (1천만 ÷ 적정이자율)'+'';
  const lv=p=>p<=50?'g':p<=60?'y':'r';
- const p2=R.p[1],close=Math.abs(p2.c5-R.p[0].c5)<Math.max(200,R.p[0].c5*0.05);
- const T=b.T>0.5?`증여세 <b>${fmt(b.T)}만</b>은 내 돈에서 내고`:'증여세 없이';
- const others=R.p.filter(p=>p!==b),alt=others.filter(p=>!p.over).sort((x,z)=>x.cAll-z.cAll)[0]||others[0];
- for(const p of R.p){p.mF=R.famM;p.mB=p.m-R.famM}
- const why=alt?[alt.m-b.m>0.5?`매달 <b>${fmtM(alt.m-b.m)}만</b> 덜 갚고`:'',alt.cAll-b.cAll>0.5?`총비용 <b>${fmtE(alt.cAll-b.cAll)}</b> 절약`:''].filter(Boolean):[];
- const cap=R.famM*100,capBad=R.free>cap+0.5;
+ const p=b;p.mF=R.famM;p.mB=p.m-R.famM;
  const seg=(f,bk)=>{const t=Math.max(f+bk,1e-9);return `<div class="sbar"><i class="cf" style="width:${(f/t*100).toFixed(1)}%"></i><i class="cb" style="width:${(bk/t*100).toFixed(1)}%"></i></div>`};
+ const gFree=Math.min(I.giftDed,p.G),gTax=Math.max(0,p.G-gFree);
  $('hero').innerHTML=`${I.fsFree>R.lim+0.5?`<p class="warnbox">${B('r','무이자 한도 초과')} 차용 ${fmtE(I.fsFree)} > 한도 ${fmtE(R.lim)}. 이자 혜택에 증여세가 나올 수 있어요 (확인 필요).</p>`:''}
 <section class="hero2">
-<div class="htop"><span class="tag">추천</span><span class="hname">${b.k} ${b.name}</span></div>
-${alt&&why.length?`<p class="why">${alt.k}보다 ${why.join(', ')}</p>`:''}
-<div class="pay"><span>매달 갚는 돈</span><b>${fmtM(b.m)}<small>만</small></b><em>실수령 ${I.income}만의 ${b.pct.toFixed(0)}% · ${fmtM(b.rest)}만 남음</em></div>
-${seg(b.mF,b.mB)}
-<div class="legend"><span><i class="cf"></i>부모님께 ${fmtM(b.mF)}만</span><span><i class="cb"></i>은행에 ${fmtM(b.mB)}만</span></div>
-<div class="kv"><div><span>증여받는 돈</span><b>${fmtE(b.G)}</b></div><div><span>증여세 (내 돈)</span><b>${fmtE(b.T)}</b></div><div><span>은행 대출</span><b>${b.bank>0.5?fmtE(b.bank):'없음'}</b></div><div><span>부모님 차용</span><b>${fmtE(R.free)}</b></div></div>
-
+<div class="htop"><span class="hname">매매가 ${fmtE(I.price)} 기준</span></div>
+<div class="pay"><span>매달 갚는 돈</span><b>${fmtM(p.m)}<small>만</small></b><em>실수령 ${I.income}만의 ${p.pct.toFixed(0)}% · ${fmtM(p.rest)}만 남음</em></div>
+${seg(p.mF,p.mB)}
+<div class="legend"><span><i class="cf"></i>부모님께 ${fmtM(p.mF)}만</span><span><i class="cb"></i>은행에 ${fmtM(p.mB)}만</span></div>
+<div class="kv"><div><span>증여 (안 갚음)</span><b>${fmtE(p.G)}</b></div><div><span>증여세 (내 돈)</span><b>${fmtE(p.T)}</b></div><div><span>부모님 무이자</span><b>${fmtE(R.free)}</b></div><div><span>은행 대출</span><b>${p.bank>0.5?fmtE(p.bank):'없음'}</b></div></div>
+${p.over?`<p class="warnbox">${B('r','대출 한도 초과')} 은행 ${fmtE(p.bank)}이 한도 ${fmtE(R.limit)}(매매가 ${I.ltv}%)를 넘어요.</p>`:''}
 </section>`;
- const cols=R.p,cell=(f,cls='')=>cols.map(p=>`<td class="n${p===b?' w':''}${cls}">${f(p)}</td>`).join('');
- const n=v=>v>0.5?fmt(v)+'<u>만</u>':'0';
- $('out').innerHTML=`<section><h2>나란히 비교</h2>
-<div class="cmpwrap"><table class="cmp3"><thead><tr><th></th>${cols.map(p=>`<th class="${p===b?'w':''}">${p.k}<br><small>${p.k==='①'?'전부 증여':p.k==='②'?'증여+은행':'은행'}</small>${p===b?'<br><span class="tag sm">추천</span>':''}</th>`).join('')}</tr></thead><tbody>
-<tr class="grp"><th colspan="4">매달 갚는 돈</th></tr>
-<tr class="big"><th>합계</th>${cell(p=>fmtM(p.m)+'<u>만</u>')}</tr>
-<tr><th><i class="dot cf"></i>부모님</th>${cell(p=>fmtM(p.mF)+'<u>만</u>')}</tr>
-<tr><th><i class="dot cb"></i>은행</th>${cell(p=>fmtM(p.mB)+'<u>만</u>')}</tr>
-<tr><th>실수령 대비</th>${cell(p=>`<span class="pct ${p.pct<=50?'g':p.pct<=60?'y':'r'}">${p.pct.toFixed(0)}%</span>`)}</tr>
-<tr class="grp"><th colspan="4">받는 돈</th></tr>
-<tr><th>증여</th>${cell(p=>n(p.G))}</tr>
-<tr><th><i class="dot cb"></i>은행 대출</th>${cell(p=>n(p.bank)+(p.over?'<br><small class="r">한도 초과</small>':''))}</tr>
-<tr class="grp"><th colspan="4">비용 (안 돌아오는 돈)</th></tr>
-<tr><th>증여세</th>${cell(p=>n(p.T))}</tr>
-<tr><th>${y}년 비용</th>${cell(p=>n(p.c5))}</tr>
-<tr class="big"><th>전체 비용</th>${cell(p=>n(p.cAll))}</tr>
-<tr class="grp"><th colspan="4">${y}년 뒤 남는 빚</th></tr>
-<tr><th><i class="dot cf"></i>부모님</th>${cell(p=>n(R.ball))}</tr>
-<tr><th><i class="dot cb"></i>은행</th>${cell(p=>n(p.left5))}</tr>
-</tbody></table></div>
-<p class="note">부모님 빚 ${fmtE(R.ball)}은 ${y}년 뒤 집 팔아서 갚는 계획. 비용 = 증여세 + 은행 이자(${I.years}년). ②는 공제 + 과세표준 1억(10%)까지 증여. 세율·한도는 예상치, 확인 필요.</p>
+ $('out').innerHTML=`<section><h2>집값은 이렇게 채워요</h2>
+<ul class="list">
+<li><span>내 돈 (부대비용·비상금·증여세 빼고)</span><b>${fmtE(p.put)}</b></li>
+<li><span>면세 증여</span><b>${fmtE(gFree)}</b></li>
+<li><span>증여 (10% 구간)</span><b>${fmtE(gTax)}</b></li>
+<li><span><i class="dot cf"></i>부모님 무이자 차용</span><b>${fmtE(R.free)}</b></li>
+<li><span><i class="dot cb"></i>은행 대출 (${I.rate}%, ${I.years}년)</span><b>${fmtE(p.bank)}</b></li>
+<li class="tot"><span>합계 (= 매매가)</span><b>${fmtE(I.price)}</b></li>
+</ul></section>
+<section><h2>비용과 남는 빚</h2>
+<ul class="list">
+<li><span>증여세 (한 번, 내 돈에서)</span><b>${fmtE(p.T)}</b></li>
+<li><span>은행 이자 ${y}년</span><b>${fmtE(p.c5-p.T)}</b></li>
+<li><span>은행 이자 ${I.years}년 전체</span><b>${fmtE(p.cAll-p.T)}</b></li>
+<li><span><i class="dot cf"></i>${y}년 뒤 부모님께 남은 돈 (집 팔아서 상환)</span><b>${fmtE(R.ball)}</b></li>
+<li><span><i class="dot cb"></i>${y}년 뒤 은행 대출 잔액</span><b>${fmtE(p.left5)}</b></li>
+</ul>
+<p class="note">증여세 = (증여 − 면세 ${fmtE(I.giftDed)}) × 10% × 0.97(신고 공제). 부모님 차용은 무이자, 매년 원금 ${I.fsRepay}% 상환. 세율·한도는 예상치라 확인 필요.</p>
 </section>
 <section><h2>부대비용 <span class="hv">${fmtE(R.costs)}</span></h2>
 <ul class="list">
 ${[['취득세 (매매가 × '+R.acqRate+'%)',R.acq],['지방교육세',R.edu],...(R.agri?[['농어촌특별세',R.agri]]:[]),...(R.relief?[['생애최초 감면 (확인 필요)',R.relief]]:[]),['중개보수 (상한 '+R.brokerRate+'%) + 부가세',R.broker+R.vat],['법무사·채권·이사·세무사·공증 등',R.direct]].map(r=>`<li><span>${r[0]}</span><b>${fmtE(r[1])}</b></li>`).join('')}
 </ul></section>
-<section><h2>자금조달계획서에 적을 금액 <span class="unit">${b.k} 기준</span></h2>
+<section><h2>자금조달계획서에 적을 금액</h2>
 <ul class="list">
 ${[['예금·주식 등',Math.max(0,b.put-Math.min(I.jeonse,b.put))],['지금 집 전세보증금',Math.min(I.jeonse,b.put)],['부모님 증여',b.G-b.T>0?b.G:0],['주택담보대출',b.bank],['가족 무이자 차용',R.free]].filter(r=>r[1]>0.5).map(r=>`<li><span>${r[0]}</span><b>${fmtE(r[1])}</b></li>`).join('')}<li class="tot"><span>합계 (= 매매가)</span><b>${fmtE(I.price)}</b></li>
 </ul>
