@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
+<title>집 보러 가기 체크리스트</title>
+<meta name="build" content="2026-12-01T11:20">
+<script>
+// GitHub Pages는 페이지를 10분간 캐시해요. 새 버전이 올라왔으면 받아서 다시 엽니다.
+(function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
+var me=document.querySelector('meta[name=build]').content;
+fetch(location.pathname,{cache:'reload'}).then(function(r){return r.text()}).then(function(t){
+var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==me){try{if(sessionStorage.getItem('bld')===m[1])return;sessionStorage.setItem('bld',m[1])}catch(e){}location.reload()}}).catch(function(){})})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 허브·비교 페이지와 같은 차분한 한 줄 목록. IDEA: 현장에서 들고 다니는 점검표 클립보드.
+   PICTURE: 집 칩을 누르면 그 집의 기본 정보, 항목별 좋음/보통/나쁨 버튼, 메모·사진이 위아래로.
+   COLOUR/TYPE: 흰색·밤색 + 청록 하나, Noto Sans KR. LAYOUT: 가운데 720px 한 줄, 칩 바는 위에 붙어 있음. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1615);--panel:light-dark(#f2f7f6,#122220);--ink:light-dark(#14201f,#e3eeec);--mute:light-dark(#5b6b69,#93a6a3);
+--line:light-dark(#d8e3e1,#24403c);--ac:light-dark(#0f766e,#3cc2b3);--acs:light-dark(#d7efec,#173a36);
+--ok:light-dark(#1d7a3e,#56c983);--okb:light-dark(#e3f4e8,#14301f);--warn:light-dark(#8a6200,#e6b84a);--warnb:light-dark(#fdf3d6,#33290f);
+--bad:light-dark(#b42318,#f07a6e);--badb:light-dark(#fde6e3,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+header{padding:20px max(4vw,16px) 8px;max-width:720px;margin:0 auto}
+.home{display:inline-block;font-size:12.5px;color:var(--mute);text-decoration:none;margin-bottom:6px}
+h1{margin:0 0 4px;font-size:22px;line-height:1.3}
+header p{margin:0;color:var(--mute);font-size:13px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px max(4vw,16px);max-width:720px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:inherit;font-size:13.5px;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button small{font-size:11px;color:var(--mute);margin-left:4px}
+.chips button[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:light-dark(#fff,#04201d);font-weight:700}
+.chips button[aria-selected=true] small{color:inherit;opacity:.8}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{padding:14px max(4vw,16px) 64px;max-width:720px;margin:0 auto;display:grid;gap:20px}
+h2{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mute);margin:0 0 8px}
+.ttl{font-size:18px;font-weight:700;margin:0;line-height:1.35}
+.sub{font-size:12.5px;color:var(--mute);margin:2px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.facts span{background:var(--panel);border-radius:8px;padding:3px 9px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid .w2{grid-column:span 2}.grid .w3{grid-column:1/-1}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .w2{grid-column:1/-1}}
+label.fl{display:grid;gap:2px;font-size:12px;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:42px;width:100%}
+textarea{min-height:88px;line-height:1.6;resize:vertical}
+.must{background:var(--warnb);border-radius:12px;padding:10px 14px}
+.must h2{color:var(--warn);margin-bottom:4px}
+.grp{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.grp>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;min-height:48px;cursor:pointer;font-weight:700;font-size:15px;background:var(--panel)}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::after{content:"›";color:var(--mute);transform:rotate(90deg);transition:transform .15s}
+.grp:not([open])>summary::after{transform:none}
+.cnt{margin-left:auto;font-size:12px;font-weight:500;color:var(--mute)}
+.cnt b{color:var(--bad)}
+.it{padding:10px 14px;border-top:1px solid var(--line);display:grid;gap:6px}
+.it:first-of-type{border-top:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.q{font-size:14.5px;font-weight:500;line-height:1.4}
+.how{font-size:12px;color:var(--mute);line-height:1.45;margin-top:1px}
+.seg{display:flex;gap:4px}
+.seg button{font:inherit;font-size:13px;width:44px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;padding:0}
+.seg button[aria-pressed=true][data-v=g]{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:700}
+.seg button[aria-pressed=true][data-v=y]{background:var(--warnb);border-color:var(--warn);color:var(--warn);font-weight:700}
+.seg button[aria-pressed=true][data-v=r]{background:var(--badb);border-color:var(--bad);color:var(--bad);font-weight:700}
+.it input.nt{min-height:36px;font-size:14px;padding:5px 10px}
+.it.r{background:light-dark(#fff8f7,#1a1110)}
+.stars{display:flex;gap:4px}
+.stars button{font:inherit;font-size:24px;width:44px;height:44px;border:0;background:none;color:var(--line);cursor:pointer;padding:0}
+.stars button.on{color:var(--warn)}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.ph figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}
+.ph figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.ph figcaption input{border:0;border-radius:0;font-size:13px;min-height:36px}
+.ph figcaption button{border:0;background:none;color:var(--bad);font-size:16px;width:36px;cursor:pointer}
+.btn{font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--ac);background:var(--bg);color:var(--ac);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:var(--ac);color:light-dark(#fff,#04201d)}
+.btn.ghost{border-color:var(--line);color:var(--mute);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.hint{font-size:12px;color:var(--mute);margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+.cmp{display:grid;gap:8px}
+.cc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.cc .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.cc .nm{font-weight:700;font-size:15.5px}
+.cc .st{color:var(--warn);font-size:15px;letter-spacing:1px}
+.bars{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--panel)}
+.bars i{display:block;height:100%}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--badb);color:var(--bad)}
+.tag.y{background:var(--warnb);color:var(--warn)}
+.cc p{margin:0;font-size:13px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:92vh}
+dialog::backdrop{background:#000c}
+dialog img{max-width:96vw;max-height:88vh;display:block;border-radius:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="home" href="../">‹ 홈</a>
+<h1>집 보러 가기 체크리스트</h1>
+<p>집을 고르고 위에서부터 차례로 보면서 좋음·보통·나쁨을 누르세요. 입력한 내용은 이 폰 브라우저에 자동 저장돼요.</p>
+</header>
+<div class="bar"><div class="chips" id="chips" role="tablist"></div></div>
+<main id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg"><img id="big" alt=""></dialog>
+<script>
+{
+const HOUSES=[
+ {id:'hr',nm:'해링턴',full:'DMC해링턴플레이스NHF',addr:'고양 덕양구 향기로 185',ask:60000,facts:['전용 51.96㎡ (21평)','중층 / 17층','2019년 준공','주차 세대당 0.92대','관리비 확인 필요'],
+  must:[
+   ['층간소음','후기가 있는 단지예요. 조용히 1~2분 있어 보고, 매도인에게 윗집이 어떤지 물어보기'],
+   ['저녁 주차','세대당 0.9대라 저녁 이중주차가 많대요. 지하주차장에서 동 엘리베이터로 바로 이어지는지'],
+   ['분양전환·등기','임대리츠 분양전환 단지라 매도인이 등기상 소유자인지 중개사에게 등기부등본 보여 달라고 하기'],
+   ['버스 정류장','동에서 정류장까지 실제로 걸어 보고 배차 간격 확인'],
+   ['관리비','아직 모름. 겨울 관리비 고지서 보여 달라고 하기']]},
+ {id:'ig',nm:'임곡',full:'안양임곡휴먼시아',addr:'안양 동안구 임곡로 16',ask:58000,facts:['전용 46.78㎡','2층 / 19층','2007년 준공','주차 세대당 1.02대','특올수리(샷시 포함)'],
+  must:[
+   ['2층 사생활·방범','밖에서 거실·안방이 들여다보이는지, 방범창 있는지, 화단 쪽 벌레'],
+   ['경수대로 소음','창문을 모두 열고 1분, 닫고 1분 들어 보기'],
+   ['올수리 범위·시기','샷시·욕실·주방·바닥·배관까지 언제 무엇을 했는지 물어보고 적기'],
+   ['입주 일정','집주인 거주 중. 2027년 8월 잔금·입주가 확실한지, 더 앞당길 수 있는지'],
+   ['가격 협상','같은 평형 실거래 5.1~5.2억. 호가 5.8억의 근거와 조정 여지 물어보기']]},
+ {id:'fh',nm:'포레스트힐',full:'더포레스트힐',addr:'안양 동안구 임곡로 43',ask:64000,facts:['전용 59㎡','중층 / 23층','2003년 준공','주차 세대당 1.0대','관리비 월 23만 (정액)'],
+  must:[
+   ['언덕','정류장이나 상가에서 이 동까지 걸어서 올라와 보기. 몇 분, 얼마나 숨찬지'],
+   ['결로·곰팡이','위쪽 동 결로 후기가 있어요. 북쪽 방 모서리, 붙박이장 뒤, 베란다 천장 꼼꼼히'],
+   ['빈집 설비','비어 있어서 물·보일러를 직접 켜 봐야 해요. 온수 나오는 시간, 녹물 여부'],
+   ['24년차 배관','배관 교체했는지(올수리 범위), 욕실 배수 냄새'],
+   ['관리비 23만 정액','무엇이 포함인지, 난방비는 별도인지']]}
+];
+const GROUPS=[
+ ['물·누수·곰팡이',[
+  ['l1','천장·벽 누수 자국','욕실 천장, 베란다 천장, 창문 위 벽지 얼룩'],
+  ['l2','곰팡이','안방 붙박이장 뒤, 북쪽 벽 모서리, 베란다 구석'],
+  ['l3','수압','주방·욕실 물을 같이 틀어도 세기가 유지되는지'],
+  ['l4','배수·하수 냄새','세면대·싱크·욕조에 물 받아 빼 보기, 하수구 냄새'],
+  ['l5','온수','틀고 따뜻한 물 나올 때까지 몇 초인지']]],
+ ['채광·조망·방향',[
+  ['s1','거실 방향','폰 나침반으로 확인 (남향이 좋음)'],
+  ['s2','햇빛','앞 동과의 거리, 낮에 불 켜지 않아도 밝은지'],
+  ['s3','조망·사생활','창밖 풍경, 맞은편 동에서 보이는지']]],
+ ['소음',[
+  ['n1','도로·바깥 소음','창문 열었을 때와 닫았을 때 비교'],
+  ['n2','층간소음','윗집 발소리, 벽 너머 소리'],
+  ['n3','엘리베이터·복도','현관 옆 엘리베이터 소리, 복도 소음']]],
+ ['창호·결로',[
+  ['w1','샷시 상태','교체 연도, 이중창인지, 여닫이·잠금 부드러운지'],
+  ['w2','결로 흔적','창틀 실리콘 검은 곰팡이, 창 아래 벽지 들뜸'],
+  ['w3','외풍','창틀에 손 대 보기']]],
+ ['구조·수리 상태',[
+  ['c1','확장 여부','거실·방 베란다 확장했는지, 어느 쪽인지'],
+  ['c2','수리 범위·시기','도배·바닥·주방·욕실 언제 했는지'],
+  ['c3','벽·바닥 균열','벽 갈라짐, 바닥 들뜸·꺼짐, 문 닫힘'],
+  ['c4','욕실','타일 깨짐, 실리콘 곰팡이, 환풍기 작동'],
+  ['c5','전기·콘센트','콘센트 위치·개수, 차단기 상태'],
+  ['c6','현관·수납','신발장·팬트리·붙박이장 크기, 냉장고 자리']]],
+ ['보일러·설비',[
+  ['b1','보일러','제조사·설치 연도(본체 스티커), 개별/지역난방'],
+  ['b2','에어컨','배관 구멍, 실외기 자리, 시스템에어컨 여부'],
+  ['b3','환기·주방 후드','후드 흡입력, 주방 환기']]],
+ ['옵션·포함 품목',[
+  ['o1','두고 가는 것','에어컨·붙박이장·조명·커튼·식기세척기 등 포함 여부'],
+  ['o2','빼 가는 것','계약서에 적을 항목']]],
+ ['단지·주차·관리비',[
+  ['p1','주차','저녁 상황, 지하주차장, 동 엘리베이터 연결'],
+  ['p2','관리비','겨울·여름 평균 금액 (고지서 보기)'],
+  ['p3','단지 관리','엘리베이터·복도·분리수거장 청결, 경비'],
+  ['p4','동 위치','정문·정류장·상가까지 거리, 경사']]],
+ ['거래 조건 (중개사·매도인에게)',[
+  ['d1','입주 가능일','잔금·이사 날짜 조정 가능한지'],
+  ['d2','가격 조정','호가에서 얼마나 가능한지, 다른 매수 문의 있는지'],
+  ['d3','대출·근저당','집에 남은 대출, 잔금 때 말소하는지'],
+  ['d4','하자 이력','누수·결로로 수리한 적 있는지, 윗집 누수 분쟁']]]
+];
+const ALL=GROUPS.flatMap(g=>g[1]);
+const KEY='visit-checklist-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+let tab='hr';try{tab=localStorage.getItem(KEY+'-tab')||'hr'}catch(e){}
+if(location.hash){const h=location.hash.slice(1);if(h==='sum'||HOUSES.some(x=>x.id===h))tab=h}
+const H=id=>S[id]||(S[id]={info:{},ck:{},nt:{},mk:{},mn:{},memo:'',star:0,one:''});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('저장 공간이 부족해요')}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=v=>{v=+v;if(!v)return '';const e=Math.floor(v/10000),m=v%10000;return (e?e+'억':'')+(m?(e?' ':'')+m.toLocaleString()+'만':'')};
+const $=s=>document.querySelector(s);
+const tEl=$('#toast');let tT;function toast(m){tEl.textContent=m;tEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>tEl.classList.remove('on'),1800)}
+const SEG=[['g','좋음'],['y','보통'],['r','나쁨']];
+const segH=(k,cur)=>`<div class="seg" role="group">${SEG.map(([v,l])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+function stats(id){const d=H(id);let n=0,r=0,y=0;const h=HOUSES.find(x=>x.id===id);const keys=[...ALL.map(a=>a[0]),...h.must.map((_,i)=>'m'+i)];keys.forEach(k=>{const v=k[0]==='m'?d.mk[k]:d.ck[k];if(v){n++;if(v==='r')r++;if(v==='y')y++}});return {n,r,y,t:keys.length}}
+
+/* IndexedDB: 사진은 용량이 커서 따로 저장 */
+let db=null;const dbReady=new Promise(res=>{try{const q=indexedDB.open('visit-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p',{keyPath:'k'});q.onsuccess=()=>{db=q.result;res()};q.onerror=()=>res()}catch(e){res()}});
+const tx=(m,f)=>new Promise((res,rej)=>{if(!db)return rej();const t=db.transaction('p',m);const st=t.objectStore('p');const r=f(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej()});
+const PH={};
+async function loadPh(){await dbReady;if(!db)return;const all=await tx('readonly',s=>s.getAll()).catch(()=>[]);(all||[]).forEach(p=>{(PH[p.h]||(PH[p.h]=[])).push(p)});Object.values(PH).forEach(a=>a.sort((x,y)=>x.t-y.t))}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+
+function chips(){$('#chips').innerHTML=HOUSES.map(h=>{const s=stats(h.id);return `<button role="tab" data-t="${h.id}" aria-selected="${tab===h.id}">${h.nm}<small>${s.n}/${s.t}</small></button>`}).join('')+`<button role="tab" data-t="sum" aria-selected="${tab==='sum'}">세 집 정리</button>`}
+
+function house(h){
+ const d=H(h.id),I=d.info,s=stats(h.id);
+ const f=(k,l,ph,cls='',type='text',im='')=>`<label class="fl ${cls}">${l}<input data-i="${k}" type="${type}" ${im?`inputmode="${im}"`:''} placeholder="${esc(ph)}" value="${esc(I[k])}"></label>`;
+ const dirs=['','남향','남동향','남서향','동향','서향','북향','북동향','북서향'];
+ let o=`<section><p class="ttl">${h.full}</p><p class="sub">${h.addr} · 호가 ${won(h.ask)}</p><div class="facts">${h.facts.map(x=>`<span>${x}</span>`).join('')}</div></section>
+ <section><h2>기본 정보</h2><div class="grid">
+ ${f('dong','동','예: 103','', 'text','numeric')}${f('floor','층','예: 12','','text','numeric')}${f('ho','호','예: 1201','','text','numeric')}
+ <label class="fl">방향 (거실)<select data-i="dir">${dirs.map(x=>`<option ${I.dir===x?'selected':''} value="${x}">${x||'선택'}</option>`).join('')}</select></label>
+ ${f('top','총 층수','예: 17','', 'text','numeric')}${f('area','평형·전용','예: 21평 / 51㎡')}
+ <label class="fl w2">방문 일시<input data-i="when" type="datetime-local" value="${esc(I.when)}"></label>
+ ${f('price','호가 (만원)','예: 60000','','text','numeric')}
+ ${f('move','입주 가능일','예: 2027년 3월')}${f('fix','수리 연도','예: 2022 올수리')}
+ ${f('agent','중개사·연락처','예: OO부동산 010-…')}
+ </div>${I.price?`<p class="hint">호가 ${won(String(I.price).replace(/\D/g,''))}</p>`:''}</section>
+ <section class="must"><h2>이 집에서 꼭 볼 것</h2></section>`;
+ o=o.replace('<section class="must"><h2>이 집에서 꼭 볼 것</h2></section>',`<section><div class="must"><h2>이 집에서 꼭 볼 것</h2><p class="hint" style="margin:0">후기·비교 페이지에서 나온 이 집만의 걱정거리예요.</p></div>
+ <details class="grp" open style="margin-top:8px"><summary>이 집 확인 포인트<span class="cnt">${cntTxt(h.must.map((_,i)=>d.mk['m'+i]))}</span></summary>
+ ${h.must.map((m,i)=>item('m'+i,m[0],m[1],d.mk['m'+i],d.mn['m'+i])).join('')}</details></section>`);
+ o+=`<section><h2>기본 체크리스트 · ${s.n}/${s.t} 확인${s.r?` · 나쁨 ${s.r}`:''}</h2><div style="display:grid;gap:8px">
+ ${GROUPS.map(([g,its],gi)=>`<details class="grp" ${openG(h.id,gi)?'open':''} data-g="${gi}"><summary>${g}<span class="cnt">${cntTxt(its.map(a=>d.ck[a[0]]))}</span></summary>${its.map(a=>item(a[0],a[1],a[2],d.ck[a[0]],d.nt[a[0]])).join('')}</details>`).join('')}
+ </div></section>
+ <section><h2>총평</h2><div class="stars" role="group" aria-label="별점">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" class="${d.star>=n?'on':''}" aria-label="${n}점">★</button>`).join('')}</div>
+ <input data-f="one" placeholder="한 줄 평 (예: 밝고 조용한데 주차가 걱정)" value="${esc(d.one)}" style="margin-top:6px"></section>
+ <section><h2>자유 메모</h2><textarea data-f="memo" placeholder="중개사·매도인에게 들은 말, 느낌, 협상 내용 등">${esc(d.memo)}</textarea></section>
+ <section><h2>사진 메모</h2><div class="acts"><label class="btn pri"><input type="file" accept="image/*" multiple id="pf" hidden>사진 찍기·추가</label></div>
+ <p class="hint">사진은 이 폰 브라우저에만 저장돼요. 아래 칸에 무엇을 찍었는지 적어 두세요 (예: 안방 곰팡이).</p>
+ <div class="ph">${(PH[h.id]||[]).map(p=>`<figure><img src="${p.d}" alt="${esc(p.c||'사진')}" data-big="${p.k}"><figcaption><input data-cap="${p.k}" value="${esc(p.c)}" placeholder="설명"><button type="button" data-del="${p.k}" aria-label="사진 삭제">✕</button></figcaption></figure>`).join('')}</div></section>
+ <section><h2>정리</h2><div class="acts"><button type="button" class="btn" id="copy">이 집 메모 복사</button><button type="button" class="btn ghost" id="reset">이 집 기록 지우기</button></div>
+ <p class="hint">복사하면 카톡 등에 붙여 넣어 공유할 수 있어요.</p><div id="cfm"></div></section>`;
+ return o}
+function item(k,q,how,v,nt){return `<div class="it ${v==='r'?'r':''}" data-row="${k}"><div class="row"><div><div class="q">${esc(q)}</div><div class="how">${esc(how)}</div></div>${segH(k,v)}</div>
+ ${v&&v!=='g'||nt?`<input class="nt" data-n="${k}" placeholder="메모 (어디가, 얼마나)" value="${esc(nt)}">`:''}</div>`}
+function cntTxt(vs){const n=vs.filter(Boolean).length,r=vs.filter(v=>v==='r').length;return `${n}/${vs.length}${r?` · <b>나쁨 ${r}</b>`:''}`}
+const OG={};function openG(id,gi){const k=id+gi;return OG[k]!==undefined?OG[k]:gi<2}
+
+function summary(){
+ return `<section><p class="ttl">세 집 정리</p><p class="sub">보고 온 내용을 한 화면에서 비교해요. 나쁨·보통으로 표시한 항목만 모았어요.</p></section>
+ <section class="cmp">${HOUSES.map(h=>{const d=H(h.id),I=d.info,s=stats(h.id);
+  const bad=[],mid=[];const lab=k=>k[0]==='m'?h.must[+k.slice(1)][0]:(ALL.find(a=>a[0]===k)||[])[1];
+  [...h.must.map((_,i)=>['m'+i,d.mk['m'+i],d.mn['m'+i]]),...ALL.map(a=>[a[0],d.ck[a[0]],d.nt[a[0]]])].forEach(([k,v,n])=>{if(v==='r')bad.push([lab(k),n]);if(v==='y')mid.push([lab(k),n])});
+  const loc=[I.dong&&I.dong+'동',I.floor&&I.floor+(I.top?'/'+I.top:'')+'층',I.ho&&I.ho+'호',I.dir].filter(Boolean).join(' · ');
+  return `<div class="cc"><div class="hd"><span class="nm">${h.nm}</span><span class="st">${d.star?'★'.repeat(d.star)+'<span style="color:var(--line)">'+'★'.repeat(5-d.star)+'</span>':'<small style="color:var(--mute);font-size:12px">별점 없음</small>'}</span></div>
+  <p style="color:var(--mute);font-size:12.5px">${esc(loc)||'동·층·호 미입력'}${I.price?' · 호가 '+won(String(I.price).replace(/\D/g,'')):''}${I.when?' · '+esc(I.when.replace('T',' ')):''}</p>
+  <div class="bars" title="확인 ${s.n}/${s.t}"><i style="width:${(s.n-s.r-s.y)/s.t*100}%;background:var(--ok)"></i><i style="width:${s.y/s.t*100}%;background:var(--warn)"></i><i style="width:${s.r/s.t*100}%;background:var(--bad)"></i></div>
+  <p style="font-size:12px;color:var(--mute)">${s.n}/${s.t} 확인 · 좋음 ${s.n-s.r-s.y} · 보통 ${s.y} · 나쁨 ${s.r}</p>
+  ${d.one?`<p><b>${esc(d.one)}</b></p>`:''}
+  ${bad.length||mid.length?`<div class="tags">${bad.map(([l,n])=>`<span class="tag">${esc(l)}${n?': '+esc(n):''}</span>`).join('')}${mid.map(([l,n])=>`<span class="tag y">${esc(l)}${n?': '+esc(n):''}</span>`).join('')}</div>`:''}
+  ${(PH[h.id]||[]).length?`<p style="font-size:12px;color:var(--mute)">사진 ${PH[h.id].length}장</p>`:''}</div>`}).join('')}</section>
+ <section><div class="acts"><button type="button" class="btn" id="copyall">세 집 메모 모두 복사</button></div></section>`}
+
+function text(h){const d=H(h.id),I=d.info,L=[];
+ L.push(`[${h.full}] ${h.addr}`);
+ const loc=[I.dong&&I.dong+'동',I.floor&&I.floor+(I.top?'/'+I.top:'')+'층',I.ho&&I.ho+'호',I.dir,I.area].filter(Boolean).join(' ');if(loc)L.push(loc);
+ [['방문',I.when&&I.when.replace('T',' ')],['호가',I.price&&won(String(I.price).replace(/\D/g,''))],['입주',I.move],['수리',I.fix],['중개사',I.agent]].forEach(([a,b])=>b&&L.push(a+': '+b));
+ if(d.star)L.push('별점: '+'★'.repeat(d.star)+'☆'.repeat(5-d.star));if(d.one)L.push('한줄평: '+d.one);
+ const lb={g:'좋음',y:'보통',r:'나쁨'};
+ h.must.forEach((m,i)=>{const v=d.mk['m'+i],n=d.mn['m'+i];if(v||n)L.push(`- ${m[0]}: ${lb[v]||''}${n?' ('+n+')':''}`)});
+ ALL.forEach(a=>{const v=d.ck[a[0]],n=d.nt[a[0]];if(v||n)L.push(`- ${a[1]}: ${lb[v]||''}${n?' ('+n+')':''}`)});
+ if(d.memo)L.push('메모: '+d.memo);return L.join('\n')}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했어요')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();toast(ok?'복사했어요':'복사가 안 돼요. 길게 눌러 직접 복사하세요')}}
+
+function render(keepScroll){const y=scrollY;chips();const h=HOUSES.find(x=>x.id===tab);$('#main').innerHTML=h?house(h):summary();if(keepScroll)scrollTo(0,y)}
+function soft(){chips();}
+
+const M=$('#main');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;try{localStorage.setItem(KEY+'-tab',tab)}catch(_){}history.replaceState(null,'','#'+tab);render();scrollTo(0,0)});
+M.addEventListener('click',e=>{
+ const b=e.target.closest('button,img');if(!b)return;const d=H(tab);
+ if(b.dataset.k){const k=b.dataset.k,v=b.dataset.v,m=k[0]==='m'?d.mk:d.ck;m[k]=m[k]===v?'':v;save();
+  const row=b.closest('.it'),h=HOUSES.find(x=>x.id===tab);const isM=k[0]==='m';
+  const nw=document.createElement('div');nw.innerHTML=item(k,isM?h.must[+k.slice(1)][0]:ALL.find(a=>a[0]===k)[1],isM?h.must[+k.slice(1)][1]:ALL.find(a=>a[0]===k)[2],m[k],(isM?d.mn:d.nt)[k]);row.replaceWith(nw.firstChild);
+  const g=b.closest('details');updCnt(g);soft();return}
+ if(b.dataset.star){const n=+b.dataset.star;d.star=d.star===n?0:n;save();b.parentNode.querySelectorAll('button').forEach((x,i)=>x.classList.toggle('on',i<d.star));return}
+ if(b.dataset.big){const p=(PH[tab]||[]).find(x=>x.k===b.dataset.big);if(p){$('#big').src=p.d;try{$('#dlg').showModal()}catch(_){}}return}
+ if(b.dataset.del){const k=b.dataset.del;const f=b.closest('figure');if(f.dataset.sure!=='1'){f.dataset.sure='1';b.textContent='삭제?';setTimeout(()=>{f.dataset.sure='';b.textContent='✕'},2500);return}
+  tx('readwrite',s=>s.delete(k)).catch(()=>{});PH[tab]=(PH[tab]||[]).filter(x=>x.k!==k);f.remove();toast('사진을 지웠어요');return}
+ if(b.id==='copy'){copy(text(HOUSES.find(x=>x.id===tab)));return}
+ if(b.id==='copyall'){copy(HOUSES.map(text).join('\n\n'));return}
+ if(b.id==='reset'){const c=$('#cfm');c.innerHTML=`<p class="hint" style="color:var(--bad)">${HOUSES.find(x=>x.id===tab).nm} 기록(입력·체크·메모)을 지울까요? 사진은 남아요.</p><div class="acts"><button type="button" class="btn" id="yes" style="border-color:var(--bad);color:var(--bad)">지우기</button><button type="button" class="btn ghost" id="no">취소</button></div>`;return}
+ if(b.id==='yes'){delete S[tab];save();render();toast('지웠어요');return}
+ if(b.id==='no'){$('#cfm').innerHTML='';return}
+});
+function updCnt(g){if(!g)return;const d=H(tab);const ks=[...g.querySelectorAll('.it')].map(x=>x.dataset.row);g.querySelector('.cnt').innerHTML=cntTxt(ks.map(k=>k[0]==='m'?d.mk[k]:d.ck[k]))}
+M.addEventListener('input',e=>{const t=e.target,d=H(tab);
+ if(t.dataset.i){d.info[t.dataset.i]=t.value;save();if(t.dataset.i==='price'){const p=t.closest('section').querySelector('.hint');const w=won(t.value.replace(/\D/g,''));if(p)p.textContent=w?'호가 '+w:'';else if(w)t.closest('.grid').insertAdjacentHTML('afterend',`<p class="hint">호가 ${w}</p>`)}return}
+ if(t.dataset.n){const k=t.dataset.n;(k[0]==='m'?d.mn:d.nt)[k]=t.value;save();return}
+ if(t.dataset.f){d[t.dataset.f]=t.value;save();return}
+ if(t.dataset.cap){const p=(PH[tab]||[]).find(x=>x.k===t.dataset.cap);if(p){p.c=t.value;clearTimeout(p._t);p._t=setTimeout(()=>tx('readwrite',s=>s.put({k:p.k,h:p.h,t:p.t,d:p.d,c:p.c})).catch(()=>{}),400)}}
+});
+M.addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.i==='dir'||t.dataset.i==='when'){H(tab).info[t.dataset.i]=t.value;save();return}
+ if(t.id==='pf'){const files=[...t.files];t.value='';if(!files.length)return;await dbReady;if(!db){toast('이 브라우저에선 사진을 저장할 수 없어요');return}
+  toast('사진 저장 중…');for(const f of files){try{const dd=await shrink(f);const p={k:tab+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),h:tab,t:Date.now(),d:dd,c:''};await tx('readwrite',s=>s.put(p));(PH[tab]||(PH[tab]=[])).push(p)}catch(_){toast('사진 하나를 저장하지 못했어요')}}
+  render(true);toast('사진을 저장했어요')}
+});
+M.addEventListener('toggle',e=>{const g=e.target;if(g.dataset&&g.dataset.g!==undefined)OG[tab+g.dataset.g]=g.open},true);
+$('#dlg').addEventListener('click',()=>$('#dlg').close());
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==tab&&(h==='sum'||HOUSES.some(x=>x.id===h))){tab=h;render()}});
+render();loadPh().then(()=>render(true));
+}
+</script>
+</body>
+</html>
