@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
+<title>엄마 아빠께 브리핑</title>
+<meta name="build" content="2026-12-02T14:40">
+<script>
+(function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
+var me=document.querySelector('meta[name=build]').content;
+fetch(location.pathname,{cache:'reload'}).then(function(r){return r.text()}).then(function(t){
+var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==me){try{if(sessionStorage.getItem('bld')===m[1])return;sessionStorage.setItem('bld',m[1])}catch(e){}location.reload()}}).catch(function(){})})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 폰에서는 한 줄로 스크롤, 태블릿(768px~)에서는 글자를 키우고 카드 두 칸. 부모님이 읽기 쉽게 큰 숫자 위주. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1615);--panel:light-dark(#f2f7f6,#122220);--ink:light-dark(#14201f,#e3eeec);--mute:light-dark(#5b6b69,#93a6a3);
+--line:light-dark(#d8e3e1,#24403c);--ac:light-dark(#0f766e,#3cc2b3);--acs:light-dark(#d7efec,#173a36);
+--warn:light-dark(#8a6200,#e6b84a);--warnb:light-dark(#fdf3d6,#33290f);
+--me:light-dark(#0f766e,#3cc2b3);--gift:light-dark(#c2740c,#f0b35a);--lend:light-dark(#7a5bc7,#b49cf5);--bank:light-dark(#2f66c9,#7fa8ff);
+--fs:17px}
+@media(min-width:768px){:root{--fs:20px}}
+@media(min-width:1100px){:root{--fs:22px}}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:1.2rem 0 .6rem}
+.home{font-size:.75rem;color:var(--mute);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.25;margin:.3rem 0}
+header p{margin:0;color:var(--mute);font-size:.85rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:.4rem;overflow-x:auto;padding:.5rem 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;font-size:.8rem;min-height:44px;display:inline-flex;align-items:center;padding:.2rem .9rem;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+section{scroll-margin-top:70px;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.no{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ac);color:var(--bg);font-size:.85rem;font-weight:700;margin-right:.4rem;vertical-align:.15rem}
+h2{font-size:1.3rem;line-height:1.35;margin:0 0 .8rem}
+p{margin:.4rem 0}
+.lead{font-size:1.05rem}
+.grid{display:grid;gap:.8rem}
+@media(min-width:768px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;background:var(--panel)}
+.card .k{font-size:.8rem;color:var(--mute)}
+.card .v{font-size:1.5rem;font-weight:700;line-height:1.3}
+.card .s{font-size:.8rem;color:var(--mute)}
+.card.ac{background:var(--acs);border-color:var(--ac)}
+.stack{display:flex;height:2.4rem;border-radius:10px;overflow:hidden;margin:.6rem 0 .8rem}
+.stack div{display:grid;place-items:center;color:#fff;font-size:.75rem;font-weight:700;white-space:nowrap;overflow:hidden}
+.rows{display:grid;gap:.1rem}
+.row{display:grid;grid-template-columns:1rem minmax(0,1fr) auto;gap:.7rem;align-items:baseline;padding:.6rem 0;border-bottom:1px dashed var(--line)}
+.row .dot{width:1rem;height:1rem;border-radius:4px;align-self:center}
+.row b{display:block}
+.row small{color:var(--mute);font-size:.78rem;line-height:1.45;display:block}
+.row .amt{font-weight:700;font-size:1.1rem;white-space:nowrap}
+.row.tot{border-bottom:2px solid var(--ac);border-top:2px solid var(--ac)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.8rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.tl .d{font-weight:700;color:var(--ac);line-height:1.35}
+.tl .d small{display:block;color:var(--mute);font-weight:400;font-size:.75rem}
+.tl b{display:block}
+.tl li.hl{background:var(--acs);border-radius:10px;padding:.7rem .6rem;border:0}
+ul.plain{margin:.3rem 0;padding-left:1.2em;display:grid;gap:.35rem}
+.chk{display:inline-block;font-size:.65rem;font-weight:700;padding:0 .45rem;border-radius:99px;background:var(--warnb);color:var(--warn);white-space:nowrap;vertical-align:.1rem}
+.warn{background:var(--warnb);border-radius:12px;padding:.8rem 1rem;margin-top:.8rem}
+footer{padding:1rem 0 3rem;font-size:.75rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="home" href="../">‹ 홈</a>
+<h1>엄마 아빠께 드리는 집 이야기</h1>
+<p>안양 임곡휴먼시아 · 2026년 12월 2일 정리 · 가격은 아직 협상 중</p>
+</header>
+</div>
+<div class="bar"><nav class="chips wrap" aria-label="바로가기">
+<a href="#house">어떤 집</a><a href="#money">돈 구성</a><a href="#parents">부탁드릴 것</a><a href="#pay">갚는 방법</a><a href="#when">일정</a><a href="#jeonse">지금 전세</a>
+</nav></div>
+<main class="wrap">
+
+<section id="house">
+<h2><span class="no">1</span>어떤 집이에요?</h2>
+<div class="grid three">
+<div class="card"><div class="k">어디</div><div class="v">안양 비산동</div><div class="s">임곡휴먼시아 205동 2층 · 안양역 걸어서 약 12분</div></div>
+<div class="card"><div class="k">크기</div><div class="v">전용 14평</div><div class="s">전용 46.78㎡ (공급 약 19평) · 샷시 포함 올수리</div></div>
+<div class="card ac"><div class="k">가격</div><div class="v">5억 3~4천 목표</div><div class="s">부르는 값 5억 5천, 최근 실거래 5억 1~2천</div></div>
+</div>
+<p class="lead" style="margin-top:.9rem">등기부등본을 떼 봤는데 <b>빚(근저당)이나 압류가 없는 깨끗한 집</b>이에요. 집주인이 2027년 8월에 나가고 싶어 해서, 그때 잔금을 치르고 이사해요.</p>
+</section>
+
+<section id="money">
+<h2><span class="no">2</span>돈은 이렇게 마련해요</h2>
+<p>5억 5천에 산다고 가정한 계산이에요. 가격을 깎으면 은행 대출부터 줄어요.</p>
+<div class="stack" role="img" aria-label="내 돈 28%, 증여 20%, 무이자 차용 38%, 은행 13%">
+<div style="flex:15550;background:var(--me)">내 돈</div>
+<div style="flex:11200;background:var(--gift)">증여</div>
+<div style="flex:21000;background:var(--lend)">빌림</div>
+<div style="flex:7250;background:var(--bank)">은행</div>
+</div>
+<div class="rows">
+<div class="row"><span class="dot" style="background:var(--me)"></span><span><b>제 돈</b><small>예금 1억 3천 + 전세보증금 중 제 몫 5천에서 세금·수수료·비상금을 빼고</small></span><span class="amt">약 1억 5,550만</span></div>
+<div class="row"><span class="dot" style="background:var(--gift)"></span><span><b>엄마·아빠가 주시는 돈 (증여)</b><small>세금 없는 1,200만 + 1억. 증여세 약 970만은 제가 내요</small></span><span class="amt">1억 1,200만</span></div>
+<div class="row"><span class="dot" style="background:var(--lend)"></span><span><b>엄마·아빠께 빌리는 돈 (무이자)</b><small>차용증 쓰고, 20년 동안 매달 갚아요</small></span><span class="amt">2억 1,000만</span></div>
+<div class="row"><span class="dot" style="background:var(--bank)"></span><span><b>은행 대출</b><small>약 4.8% · 30년 · 매달 약 38만</small></span><span class="amt">약 7,250만</span></div>
+<div class="row tot"><span></span><span><b>집값</b></span><span class="amt">5억 5,000만</span></div>
+</div>
+<p style="margin-top:.6rem">5억 3천에 사면 은행 대출이 <b>약 5,300만</b>으로 줄어요.</p>
+</section>
+
+<section id="parents">
+<h2><span class="no">3</span>엄마·아빠께 부탁드릴 것</h2>
+<div class="grid two">
+<div class="card"><div class="k">주시는 돈</div><div class="v">1억 1,200만</div>
+<ul class="plain"><li>잔금 전(2027년 6~8월)에 보내 주시면 돼요</li><li>증여 신고는 제가 해요(보낸 달 말일부터 3개월 안)</li><li>10년 안에 저한테 주신 돈이 더 있으면 합쳐서 계산돼요 <span class="chk">세무사 확인</span></li></ul></div>
+<div class="card"><div class="k">빌려주시는 돈</div><div class="v">2억 1,000만</div>
+<ul class="plain"><li>엄마·아빠 나눠서 (나누는 비율은 세무사 상담 후 정해요)</li><li><b>차용증</b>을 엄마, 아빠 각각 쓰고 확정일자 받기 (돈 보내기 전에)</li><li>꼭 <b>엄마·아빠 본인 통장에서</b> 제 통장으로, 차용증 금액 그대로</li><li>보내는 날: 잔금 1~2주 전 (2027년 8월 중순)</li></ul></div>
+</div>
+<div class="warn">국세청과 구청이 "진짜 빌린 돈인지"를 봐요. 그래서 <b>차용증 → 본인 통장 송금 → 매달 자동이체 상환</b> 기록이 다 남아 있어야 해요. 집을 사려면 이 돈을 어디서 받았는지 서류(자금조달계획서)로 내야 하거든요.</div>
+</section>
+
+<section id="pay">
+<h2><span class="no">4</span>이렇게 갚아요</h2>
+<div class="grid three">
+<div class="card ac"><div class="k">엄마·아빠께 매달</div><div class="v">87.5만</div><div class="s">매년 빌린 돈의 5% = 1,050만 · 20년이면 다 갚음 · 자동이체</div></div>
+<div class="card"><div class="k">은행에 매달</div><div class="v">약 38만</div><div class="s">7,250만 기준 · 5억 3천이면 약 28만</div></div>
+<div class="card"><div class="k">합쳐서</div><div class="v">약 126만</div><div class="s">월급(실수령 450만)의 약 28% · 생활비 약 324만 남아요</div></div>
+</div>
+<p>회사에서 처음 2년은 대출 이자 절반을 지원해 줘서 매달 약 12만 덜 나가요. 상환은 이사한 다음 달부터 시작해요.</p>
+</section>
+
+<section id="when">
+<h2><span class="no">5</span>언제 뭘 하나요</h2>
+<p>이 동네는 <b>토지거래허가구역</b>이라 구청 허가를 먼저 받고 계약해요. 허가받으면 <b>2년은 제가 직접 살아야</b> 해요.</p>
+<ol class="tl">
+<li class="hl"><span class="d">12/5 (토)<small>이번 주</small></span><span><b>같이 집 보기 · 가격 이야기</b>오후 3시, 행운부동산</span></li>
+<li><span class="d">12월<small>합의되면</small></span><span><b>약정서 쓰고 약정금 조금 보내기</b>허가가 안 나면 전액 돌려받는 조건</span></li>
+<li><span class="d">1~3월<small>준비</small></span><span><b>세무사 상담 · 차용증 쓰기</b>증여·차용 금액과 나누는 방법 확정</span></li>
+<li><span class="d">2027년 4월<small>허가 신청</small></span><span><b>구청에 토지거래허가 신청</b>약 2주 걸려요 <span class="chk">확인 필요</span></span></li>
+<li><span class="d">5월<small>허가 나면</small></span><span><b>정식 계약 · 지금 집주인에게 나간다고 통보</b>계약금은 집값의 10% (약 5천만대), 제 예금에서</span></li>
+<li><span class="d">6~7월<small>대출</small></span><span><b>은행 대출 신청 · 증여 송금</b></span></li>
+<li class="hl"><span class="d">8월 말<small>잔금·이사</small></span><span><b>전세 보증금 받기 → 잔금 → 이사 → 전입신고</b>8월 21일 이후 날짜로 (집주인이 원함). 엄마·아빠 차용금은 그 1~2주 전에</span></li>
+<li><span class="d">9월부터<small>상환</small></span><span><b>매달 87.5만 자동이체 시작</b></span></li>
+</ol>
+</section>
+
+<section id="jeonse">
+<h2><span class="no">6</span>지금 사는 전세는요</h2>
+<div class="grid two">
+<div class="card"><div class="k">지금 전세</div><div class="v">보증금 2억 3천</div><div class="s">은행 전세대출 1억 8천 + 제 돈 5천 · 만기 2027년 2월 28일</div></div>
+<div class="card ac"><div class="k">계획</div><div class="v">그대로 연장 → 8월 말 이사</div><div class="s">12/28까지 아무 말 안 하면 자동 연장</div></div>
+</div>
+<ol class="tl" style="margin-top:.6rem">
+<li><span class="d">~12/28<small>연장</small></span><span><b>집주인에게 아무 말 안 하기</b>그러면 같은 조건으로 자동 연장돼요(묵시적 갱신). 새 계약서는 안 써요.</span></li>
+<li><span class="d">2월<small>은행</small></span><span><b>전세대출 1억 8천 연장</b></span></li>
+<li><span class="d">5월<small>통보</small></span><span><b>허가 나오면 바로 "8월 말에 나가요" 문자로 통보</b>자동 연장된 전세는 통보하고 <b>3개월 뒤</b>에 끝나요 <span class="chk">확인 필요</span>. 그래서 잔금일보다 3개월 넘게 먼저 알려야 해요.</span></li>
+<li><span class="d">8월 말<small>같은 날</small></span><span><b>보증금 2억 3천 받기 → 전세대출 1억 8천 갚기 → 남은 5천으로 잔금</b>새 집 잔금일과 같은 날로 맞춰요</span></li>
+</ol>
+<div class="warn"><b>아직 확인 중인 것</b>
+<ul class="plain">
+<li>자동 연장된 전세를 중간에 나갈 때 중개수수료는 원래 집주인 부담인지 <span class="chk">확인 필요</span></li>
+<li>전세대출이 남은 상태에서 집을 사도 되는지 (잔금 날 같이 갚으면 괜찮은지) <span class="chk">은행 확인</span></li>
+<li>이 지역 토지거래허가구역이 2027년에도 연장되는지 (12월 발표)</li>
+<li>증여·차용을 엄마·아빠 어떻게 나눌지 <span class="chk">세무사 확인</span></li>
+</ul></div>
+</section>
+</main>
+<footer class="wrap">금액은 대략 계산이에요. 가격이 정해지면 다시 맞춰요. 자세한 내용은 <a href="../imgok/" style="color:var(--ac)">임곡휴먼시아 계약 준비</a> 페이지에 있어요.</footer>
+</body>
+</html>

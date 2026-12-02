@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
+<title>임곡휴먼시아 계약 준비</title>
+<meta name="build" content="2026-12-02T14:40">
+<script>
+(function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
+var me=document.querySelector('meta[name=build]').content;
+fetch(location.pathname,{cache:'reload'}).then(function(r){return r.text()}).then(function(t){
+var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==me){try{if(sessionStorage.getItem('bld')===m[1])return;sessionStorage.setItem('bld',m[1])}catch(e){}location.reload()}}).catch(function(){})})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1615);--panel:light-dark(#f2f7f6,#122220);--ink:light-dark(#14201f,#e3eeec);--mute:light-dark(#5b6b69,#93a6a3);
+--line:light-dark(#d8e3e1,#24403c);--ac:light-dark(#0f766e,#3cc2b3);--acs:light-dark(#d7efec,#173a36);
+--ok:light-dark(#1d7a3e,#56c983);--okb:light-dark(#e3f4e8,#14301f);--warn:light-dark(#8a6200,#e6b84a);--warnb:light-dark(#fdf3d6,#33290f);
+--bad:light-dark(#b42318,#f07a6e);--badb:light-dark(#fde6e3,#3a1714)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+header{padding:20px max(4vw,16px) 8px;max-width:720px;margin:0 auto}
+.home{display:inline-block;font-size:12.5px;color:var(--mute);text-decoration:none;margin-bottom:6px}
+h1{margin:0 0 4px;font-size:22px;line-height:1.3}
+header p{margin:0;color:var(--mute);font-size:13px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);max-width:720px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;font-size:13.5px;min-height:38px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.chips a:hover{border-color:var(--ac);background:var(--panel)}
+main{padding:8px max(4vw,16px) 64px;max-width:720px;margin:0 auto}
+section{scroll-margin-top:64px;padding-top:20px}
+h2{font-size:18px;margin:0 0 10px;line-height:1.35}
+h2 small{font-size:12.5px;color:var(--mute);font-weight:400;margin-left:6px}
+h3{font-size:14.5px;margin:16px 0 6px}
+p{margin:6px 0}
+ul,ol{margin:4px 0;padding-left:1.3em;display:grid;gap:5px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--panel)}
+.box.ac{border-color:var(--ac);background:var(--acs)}
+.box.warn{border-color:transparent;background:var(--warnb)}
+.box.warn b.t{color:var(--warn)}
+.chk{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:99px;background:var(--warnb);color:var(--warn);white-space:nowrap;vertical-align:1px}
+.ok{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:99px;background:var(--okb);color:var(--ok);white-space:nowrap}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:6px 0}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
+.big{font-size:20px;font-weight:700;color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.pick td{background:var(--acs)}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:6px;border:1px solid var(--line);color:var(--mute);margin:2px 2px 0 0;white-space:nowrap}
+.step{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step .w{font-weight:700;color:var(--ac);font-size:13px;line-height:1.4}
+.step .w span{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.step b.h{display:block;font-size:14.5px;margin-bottom:2px}
+.script{border-left:3px solid var(--ac);padding:6px 12px;margin:8px 0;background:var(--panel);border-radius:0 8px 8px 0}
+.script p{margin:3px 0}
+.note{color:var(--mute);font-size:12.5px}
+label.c{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+label.c input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ac)}
+label.c:has(input:checked) span{color:var(--mute);text-decoration:line-through}
+footer{max-width:720px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:12px;color:var(--mute)}
+@media(max-width:480px){table.st thead{display:none}table.st tr{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px solid var(--line)}table.st td{border:0;padding:1px 0}table.st td.full{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+<a class="home" href="../">‹ 홈</a>
+<h1>임곡휴먼시아 계약 준비</h1>
+<p>205동 2층 202호 · 전용 46.78㎡ · 호가 5억 5,000만. 토요일 다시 보기부터 계약·잔금까지 한 페이지에. 2026년 12월 2일 기준이에요.</p>
+</header>
+<div class="bar"><nav class="chips" aria-label="바로가기">
+<a href="#sat">토요일 방문</a><a href="#nego">가격 협상</a><a href="#reg">등기부</a><a href="#flow">계약하면</a><a href="#bank">은행 대출</a>
+</nav></div>
+<main>
+
+<section id="sat">
+<h2>토요일 다시 보기 <small>12/5(토) 오후 3시 · 부모님 · 행운부동산</small></h2>
+<div class="box ac"><b>오늘 목표</b>: 부모님이 집을 직접 보고 OK인지, 그리고 집주인 쪽 <b>잔금 날짜·최저 가격·이사비</b> 감을 잡아 오기. 그 자리에서 도장 찍거나 돈 보내지 않기.</div>
+<h3>다시 확인할 것 (누르면 체크돼요, 이 기기에 저장)</h3>
+<div id="chk">
+<label class="c"><input type="checkbox"><span><b>샷시</b>: 언제·어느 브랜드로 바꿨는지, 이중창인지. 창 닫고 경수대로 쪽 소음</span></label>
+<label class="c"><input type="checkbox"><span><b>누수·결로</b>: 베란다 천장, 창틀 아래, 욕실 천장, 붙박이장 안 곰팡이. 겨울이라 결로가 보이는 계절</span></label>
+<label class="c"><input type="checkbox"><span><b>보일러</b>: 교체 연도(본체 라벨), 난방 켜고 바닥 데워지는 속도</span></label>
+<label class="c"><input type="checkbox"><span><b>수압·배수</b>: 부엌·욕실 물 동시에 틀어 보기, 변기 내려 보기</span></label>
+<label class="c"><input type="checkbox"><span><b>2층 채광·사생활</b>: 오후 3시에 거실 해 드는지, 밖에서 안이 보이는지, 1층 화단·나무</span></label>
+<label class="c"><input type="checkbox"><span><b>올수리 범위</b>: 도배·바닥·욕실·주방·전기·문까지 어디까지 했는지. 영수증이나 시공 내역 있는지</span></label>
+<label class="c"><input type="checkbox"><span><b>두고 가는 것</b>: 에어컨, 붙박이장, 조명, 식세기 등</span></label>
+<label class="c"><input type="checkbox"><span><b>단지</b>: 주차(저녁 상황), 엘리베이터, 쓰레기장, 관리비 고지서(겨울 난방비)</span></label>
+<label class="c"><input type="checkbox"><span><b>평면</b>: 방 개수·욕실 개수 실제로 세기 (비교 페이지엔 방2·욕실1 추정)</span></label>
+</div>
+<h3>중개사·집주인에게 물어볼 것</h3>
+<ol>
+<li>잔금(이사 나가는) 날짜는 <b>정확히 언제</b>가 좋은지, 앞뒤로 얼마나 조정되는지</li>
+<li>지금 집주인 가족이 살고 있는지, 나갈 곳은 정해졌는지</li>
+<li>약정(가계약) 방식: 약정금 얼마, <b>허가 안 나면 전액 반환</b> 문구 넣어 주는지</li>
+<li>수리비 5천만 내역 (언제, 무엇을)</li>
+<li>같은 동·같은 평형 다른 매물, 최근에 실제 거래된 가격</li>
+<li>다른 매수 문의가 있는지 (서두를 이유가 있는지 확인)</li>
+<li>중개보수 요율 (상한 0.4%, 협의 가능)</li>
+</ol>
+<p class="note">부모님은 보통 <b>구조·누수·소음·동네 분위기</b>를 잘 보세요. 마음에 걸리는 점을 그 자리에서 말하기보다 나와서 같이 정리하는 게 협상에 유리해요.</p>
+</section>
+
+<section id="nego">
+<h2>가격 협상 <small>목표 5억 3,000~5억 4,000만</small></h2>
+<dl class="kv">
+<dt>호가</dt><dd>5억 5,000만 (처음 5억 8,000만에서 내려옴)</dd>
+<dt>집주인 산 값</dt><dd>3억 7,000만 (2025년 6월 계약, 8월 21일 등기)</dd>
+<dt>집주인 말 수리비</dt><dd>약 5,000만</dd>
+<dt>같은 평형 실거래</dt><dd>최근 5억 1,000~5억 2,000만</dd>
+<dt>집주인 쪽 힌트</dt><dd>이사비 정도(100~300만)는 빼 줄 수 있다</dd>
+</dl>
+<div class="box">
+<b>우리 쪽 근거</b>
+<ul>
+<li>실거래 5.1~5.2억 + 올수리 감안해도 5.5억은 3~4천 높아요.</li>
+<li>2층은 보통 로열층보다 싸게 거래돼요.</li>
+<li><b>집주인이 원하는 8월 잔금을 맞춰 줄 수 있는 매수자</b>예요. 토지거래허가구역이라 지금 사는 사람은 바로 실거주해야 해서, 8개월 기다려 주는 매수자는 드물어요.</li>
+<li>집주인은 다주택자로 정리 중이고, <b>2027년 8월 21일이 지나야 보유 2년</b>이 돼요. 2년 안에 팔면 양도세 단기세율(주택 1~2년 60%)이라 그 날짜 이후 잔금이 집주인에게 크게 유리해요 <span class="chk">확인 필요</span>. 다주택 중과가 붙는지는 집주인 상황에 따라 달라요 <span class="chk">확인 필요</span>.</li>
+</ul>
+</div>
+<h3>이렇게 말해 보기</h3>
+<div class="script">
+<p>1. "집은 마음에 들어요. 다만 같은 평형이 5억 1~2천에 거래돼서, <b>5억 3천</b>이면 바로 진행하고 싶어요."</p>
+<p>2. "잔금은 사장님 편하신 날로, <b>8월 21일 이후</b>로 맞춰 드릴게요. 허가도 4월에 바로 넣을게요."</p>
+<p>3. (5억 4천 이상 고집하면) "그럼 5억 4천에 <b>이사비 정도는 빼 주시는 걸로</b>(약 5억 3,700~3,800만) 맞추면 어떨까요."</p>
+</div>
+<table>
+<thead><tr><th>단계</th><th class="n">금액</th><th>메모</th></tr></thead>
+<tbody>
+<tr><td>처음 제시</td><td class="n">5억 3,000만</td><td>실거래 + 수리 1천 정도 인정</td></tr>
+<tr class="pick"><td>목표</td><td class="n">5억 3,000~4,000만</td><td>날짜 맞춰 주는 대가</td></tr>
+<tr><td>상한</td><td class="n">5억 4,000만 − 이사비</td><td>이 이상이면 하루 생각해 보기</td></tr>
+</tbody></table>
+<p class="note">천만 원 깎을 때마다 은행 대출이 약 천만 원 줄고, 매달 약 5만 원 덜 내요(30년, 4.8%).</p>
+</section>
+
+<section id="reg">
+<h2>등기부등본 확인 <small>12/2 오후 1시 열람</small></h2>
+<dl class="kv">
+<dt>주소</dt><dd>안양시 동안구 비산동 1163 외 1필지, 안양임곡휴먼시아 205동 2층 202호 (임곡로 16)</dd>
+<dt>면적</dt><dd>전용 46.78㎡ · 대지권 23.30㎡ · 2007년 9월 등록</dd>
+<dt>소유자</dt><dd>2025년 8월 21일 매매로 이전, 거래가액 3억 7,000만 (계약 2025년 6월 12일)</dd>
+<dt>갑구 (소유권)</dt><dd>2008년 압류는 2009년 말소. <span class="ok">살아 있는 압류·가압류 없음</span></dd>
+<dt>을구 (빚)</dt><dd>예전 근저당 4건 모두 말소(마지막 2025년 7월). <span class="ok">살아 있는 근저당 없음</span></dd>
+</dl>
+<div class="box warn"><b class="t">다시 떼 볼 때</b>: ① 약정금 보내기 직전 ② 본계약 날 ③ 잔금 날 아침. 그 사이에 근저당·가압류가 새로 생기면 잔금 때 말소 조건을 특약으로 넣어야 해요. 약정금·계약금은 반드시 <b>등기부상 소유자 본인 계좌</b>로 보내기.</div>
+</section>
+
+<section id="flow">
+<h2>계약하게 되면 <small>잔금 2027년 8월 말 기준</small></h2>
+<p>토지거래허가구역이라 <b>허가 → 본계약</b> 순서예요. 허가 전에는 약정만 하고, 허가 신청은 중개사 안내대로 2027년 4월이에요.</p>
+<div class="step"><div class="w">12월<span>합의</span></div><div><b class="h">가격·날짜 합의 → 약정서</b>약정금은 작게(수백만 원). 특약: 허가가 안 나거나 규제가 바뀌면 <b>전액 반환</b>, 집주인이 깨면 <b>배액 반환</b>, 허가 신청일·잔금일·매매가·수리 상태 유지. 허가 전 계약은 효력이 없어서 약정서 문구가 안전장치예요 <span class="chk">확인 필요</span>.</div></div>
+<div class="step"><div class="w">12월<span>~12/28</span></div><div><b class="h">지금 전세는 아무 말 안 하기</b>12/28까지 통보가 없으면 묵시적 갱신. 그 뒤엔 언제든 통보하고 3개월 뒤에 나갈 수 있어요 <span class="chk">확인 필요</span>. 새 계약서는 쓰지 않기. 12월 중 토허구역 연장 발표 확인.</div></div>
+<div class="step"><div class="w">2월<span>전세 만기</span></div><div><b class="h">전세대출 1억 8천 연장</b>갱신된 전세 기준으로 은행에 연장 신청.</div></div>
+<div class="step"><div class="w">1~3월<span>준비</span></div><div><b class="h">세무사 상담 · 차용증 · 서류</b>증여 1억 1,200만과 무이자 차용 2억 1,000만 구조 확인, 차용증(엄마·아빠 각각) 작성·확정일자. 잔고증명·원천징수영수증 준비.</div></div>
+<div class="step"><div class="w">4월<span>허가 신청</span></div><div><b class="h">토지거래허가 신청</b>토지취득자금 조달계획서 + 증빙 제출. 처리 약 15일 <span class="chk">확인 필요</span>. 허가되면 <b>2년 실거주</b> 의무.</div></div>
+<div class="step"><div class="w">5월<span>허가 후</span></div><div><b class="h">본계약 · 신고 · 전세 통보</b>계약금(보통 10%, 약정금 포함) → 30일 안에 실거래 신고 + 자금조달계획서. 같은 주에 <b>지금 집주인에게 퇴거 통보</b>(잔금일 3개월 이상 전, 문자로 기록 남기기).</div></div>
+<div class="step"><div class="w">6~7월<span>대출·증여</span></div><div><b class="h">은행 대출 신청 · 증여 실행</b>잔금 4~6주 전 대출 신청(금리 다시 비교). 증여는 송금 후 증여한 달 말일부터 3개월 안에 신고, 증여세 약 970만은 내 돈으로.</div></div>
+<div class="step"><div class="w">8월 말<span>잔금일</span></div><div><b class="h">보증금 받기 → 전세대출 상환 → 잔금 → 등기 → 이사</b>부모님 차용금은 잔금 1~2주 전 각자 본인 계좌에서 송금. 법무사가 등기, 취득세 납부(생애최초 감면 최대 200만).</div></div>
+<div class="step"><div class="w">잔금 후<span>입주</span></div><div><b class="h">전입신고 · 상환 시작</b>전입신고 14일 안(생애최초 감면은 3개월 안 전입) <span class="chk">확인 필요</span>. 부모님 차용 상환 자동이체 시작(월 87.5만).</div></div>
+<div class="box warn"><b class="t">미리 확인할 것</b>
+<ul>
+<li>전세대출이 있는 상태로 투기과열지구 3억 넘는 아파트를 사면 전세대출 회수 규정이 있어요. <b>잔금 날 전세대출을 같이 갚는 순서</b>면 괜찮은지 은행에 확인 <span class="chk">확인 필요</span></li>
+<li>토허 허가 실거주 시작 시점, 생애최초 LTV(규제지역 70%?) <span class="chk">확인 필요</span></li>
+</ul></div>
+<h3>자금 구성 (5억 5,000만 기준)</h3>
+<table class="st">
+<thead><tr><th>어디서</th><th class="n">금액</th></tr></thead>
+<tbody>
+<tr><td>내 돈 (전세 내 몫 5,000 + 예금 1억 3,000 − 부대비용 − 증여세 − 비상금)</td><td class="n">약 1억 5,550만</td></tr>
+<tr><td>부모님 증여 (면세 1,200만 + 1억)</td><td class="n">1억 1,200만</td></tr>
+<tr><td>부모님 무이자 차용 (매년 5%, 20년)</td><td class="n">2억 1,000만</td></tr>
+<tr><td>은행 주택담보대출</td><td class="n">약 7,250만</td></tr>
+</tbody></table>
+<p class="note">5억 3,000만이면 은행 대출이 약 5,300만으로 줄어요. 부모님께 보여 드릴 쉬운 버전은 <a href="../briefing/">부모님 브리핑</a>에 있어요.</p>
+</section>
+
+<section id="bank">
+<h2>은행 대출 비교 <small>카카오뱅크 대출비교, 12/2 조회</small></h2>
+<p>필요한 대출은 <b>약 5,300~7,250만</b>이라 한도(최대 3억 3,600만)는 충분해요. 그래서 <b>금리 + 중도상환수수료 + 고정 기간</b>으로 고르면 돼요.</p>
+<table class="st">
+<thead><tr><th>은행 · 상품</th><th class="n">금리</th><th class="n">한도</th></tr></thead>
+<tbody>
+<tr><td class="full">SC제일 퍼스트홈론<br><span class="tag">최대 5년 고정</span><span class="tag">전화상담</span></td><td class="n">4.82%</td><td class="n">3억 3,520만</td></tr>
+<tr class="pick"><td class="full">카카오뱅크 주택담보대출<br><span class="tag">중도상환수수료 면제</span><span class="tag">1년 거치 가능</span></td><td class="n">4.834%</td><td class="n">3억 3,600만</td></tr>
+<tr><td class="full">경남은행 BNK모바일주담대</td><td class="n">4.9%</td><td class="n">1억 9,200만</td></tr>
+<tr><td class="full">카카오뱅크 아낌e 보금자리론<br><span class="tag">전기간 고정</span><span class="tag">DSR 미적용</span><span class="tag">비대면</span></td><td class="n">5.1%</td><td class="n">2억 8,800만</td></tr>
+<tr><td class="full">부산은행 ONE주택담보대출<br><span class="tag">최대 7년 고정</span><span class="tag">40년 가능</span></td><td class="n">5.14%</td><td class="n">3억 3,600만</td></tr>
+</tbody></table>
+<div class="box ac"><b>지금 보기엔 카카오뱅크 주담대가 제일 맞아요.</b> 금리 차이는 SC제일과 0.014%p(7천만 기준 월 1천 원 미만)인데, <b>중도상환수수료가 없어서</b> 성과급이나 여윳돈으로 언제든 갚을 수 있어요. 대출이 작으니 빨리 갚는 쪽이 이자를 제일 많이 줄여요. 금리가 오를까 걱정되면 전 기간 고정인 보금자리론(+0.27%p)이 대안이에요(집값 6억 이하·소득 조건 <span class="chk">확인 필요</span>).</div>
+<h3>매달 원리금 (30년 원리금균등)</h3>
+<table>
+<thead><tr><th>대출</th><th class="n">4.834%</th><th class="n">5.1%</th></tr></thead>
+<tbody>
+<tr><td>5,300만 (5억 3,000만에 살 때)</td><td class="n">27.9만</td><td class="n">28.8만</td></tr>
+<tr><td>6,300만 (5억 4,000만)</td><td class="n">33.2만</td><td class="n">34.2만</td></tr>
+<tr><td>7,250만 (5억 5,000만)</td><td class="n">38.2만</td><td class="n">39.4만</td></tr>
+</tbody></table>
+<p>여기에 부모님 상환 월 87.5만을 더하면 매달 약 115~126만, 실수령 450만의 26~28%예요. 회사 이자지원(근속 1~5년, 인정 원금 6천만 × 금리 × 50%)을 받으면 처음 2년은 월 약 12만 덜 내요.</p>
+<div class="box warn"><b class="t">이 금리는 12월 2일 하루 기준</b>이에요("한도와 금리는 오늘까지 유효"). 실제 잔금은 2027년 8월이라 <b>6~7월에 다시 조회</b>하고, 그때 은행 2~3곳에 허가서·계약서 들고 상담하세요. 연봉 6,300만(세전) 기준 DSR은 이 금액이면 여유 있어요 <span class="chk">확인 필요</span>.</div>
+</section>
+</main>
+<footer>참고용 정리예요. 세금·대출·토허 규정은 자주 바뀌니 <span class="chk">확인 필요</span> 항목은 세무사·은행·중개사무소에 꼭 확인하세요.</footer>
+<script>
+(function(){var K='imgok-chk-v1',b=document.querySelectorAll('#chk input'),s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+b.forEach(function(x,i){x.checked=!!s[i];x.addEventListener('change',function(){s[i]=x.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}})})})();
+</script>
+</body>
+</html>
