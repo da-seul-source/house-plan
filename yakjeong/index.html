@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
 <title>약정서 체크리스트</title>
-<meta name="build" content="2026-12-10T15:55">
+<meta name="build" content="2026-12-10T17:40">
 <script>
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
 var me=document.querySelector('meta[name=build]').content;
@@ -85,21 +85,22 @@ section h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;bord
 <main>
 <div class="box warn" style="margin-top:16px"><b class="t">가기 전에</b>
 <ul>
-<li>등기부등본을 떼서 <b>소유자 본인</b>인지, <b>근저당</b>이 얼마인지 보기</li>
-<li>약정금은 꼭 <b>소유자 명의 계좌</b>로 보내기, 너무 크게 걸지 않기</li>
+<li><b>등기부 확인 완료</b>(12/2): 소유자 서미애, 예전 근저당·압류는 전부 말소, 지금 전세 없음 <span class="ok">깨끗해요</span></li>
+<li>약정 직전에 휴대폰으로 <b>오늘 날짜 등기부를 한 번 더</b> 떼서 그 뒤 바뀐 게 없는지 보기</li>
+<li>약정금은 꼭 <b>서미애 명의 계좌</b>로 보내기, 너무 크게 걸지 않기</li>
 <li>허가 전 약정은 허가가 나야 효력이 생겨요. <b>허가가 안 나면 어떻게 되는지</b>를 꼭 적어두기</li>
 </ul></div>
 <div id="chk">
 <section id="basic">
 <h2><span class="n">1</span>기본 정보</h2>
 <label class="c"><input type="checkbox"><span>매도인·매수인 이름, 주민번호 앞자리, 연락처</span></label>
-<label class="c"><input type="checkbox"><span>매도인이 <b>등기부상 소유자 본인</b>인지 (대리인이면 위임장과 인감증명서)</span></label>
-<label class="c"><input type="checkbox"><span>부동산 주소: 동·호수까지 등기부와 똑같은지</span></label>
+<label class="c"><input type="checkbox"><span>매도인이 <b>서미애 본인</b>인지 신분증으로 확인 (대리인이면 위임장과 인감증명서)</span></label>
+<label class="c"><input type="checkbox"><span>부동산 주소·면적이 등기부와 똑같은지: <b>205동 2층 202호, 전용 46.78㎡</b></span></label>
 </section>
 <section id="money">
 <h2><span class="n">2</span>금액·일정</h2>
 <label class="c"><input type="checkbox"><span>매매가</span></label>
-<label class="c"><input type="checkbox"><span>약정금 금액, 입금 계좌 (<b>소유자 이름</b>)</span></label>
+<label class="c"><input type="checkbox"><span>약정금 금액, 입금 계좌 (<b>서미애 이름</b>)</span></label>
 <label class="c"><input type="checkbox"><span>약정금이 나중에 계약금에 포함된다는 문구</span></label>
 <label class="c"><input type="checkbox"><span>계약금·중도금·잔금 금액과 날짜</span></label>
 <label class="c"><input type="checkbox"><span>입주(잔금)일: 2027년 9월 ○일</span></label>
@@ -114,12 +115,11 @@ section h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;bord
 <h2><span class="n">4</span>위약 조건</h2>
 <label class="c"><input type="checkbox"><span>매도인이 계약을 깨면 받은 약정금의 <b>두 배</b>를 돌려준다</span></label>
 <label class="c"><input type="checkbox"><span>매수인이 계약을 깨면 약정금을 포기한다</span></label>
-<label class="c"><input type="checkbox"><span>그사이 매도인이 다른 사람에게 팔거나 담보를 더 잡지 않는다</span></label>
+<label class="c"><input type="checkbox"><span><b>잔금일까지 새 근저당이나 임대차(전세·월세)를 설정하지 않고</b>, 다른 사람에게 팔지 않는다</span></label>
 </section>
 <section id="special">
 <h2><span class="n">5</span>특약</h2>
-<label class="c"><input type="checkbox"><span>근저당은 잔금일까지 매도인이 갚아서 말소한다</span></label>
-<label class="c"><input type="checkbox"><span>세입자가 있으면 잔금일 전까지 집을 비운다</span></label>
+<label class="c"><input type="checkbox"><span>지금 공실인지, 누가 사는지 묻기. 잔금일에 <b>빈 집으로</b> 넘겨준다</span></label>
 <label class="c"><input type="checkbox"><span>관리비·공과금은 잔금일 기준으로 나눈다</span></label>
 <label class="c"><input type="checkbox"><span>남겨두는 옵션(에어컨 등)과 알고 있는 하자</span></label>
 <label class="c"><input type="checkbox"><span>대출이 안 나오면 어떻게 할지 (넣을 수 있으면 좋아요)</span></label>
@@ -135,7 +135,7 @@ section h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;bord
 </main>
 <footer>참고용 체크리스트예요. 문구는 공인중개사와 함께 확인하고, 실거주 의무(허가구역은 보통 2년)를 지킬 수 있는 일정인지도 같이 보세요.</footer>
 <script>
-(function(){var K='yakjeong-chk-v1',b=document.querySelectorAll('#chk input'),p=document.getElementById('prog'),s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+(function(){var K='yakjeong-chk-v2',b=document.querySelectorAll('#chk input'),p=document.getElementById('prog'),s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 function u(){var c=0;b.forEach(function(x){if(x.checked)c++});p.innerHTML='확인한 항목 <b>'+c+'</b> / '+b.length}
 function sv(){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
 b.forEach(function(x,i){x.checked=!!s[i];x.addEventListener('change',function(){s[i]=x.checked;sv();u()})});u();
