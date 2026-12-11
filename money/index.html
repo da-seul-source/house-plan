@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
+<title>낸 돈 · 낼 돈</title>
+<meta name="build" content="2026-12-11T15:40">
+<script>
+(function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
+var me=document.querySelector('meta[name=build]').content;
+fetch(location.pathname,{cache:'reload'}).then(function(r){return r.text()}).then(function(t){
+var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==me){try{if(sessionStorage.getItem('bld')===m[1])return;sessionStorage.setItem('bld',m[1])}catch(e){}location.reload()}}).catch(function(){})})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1615);--panel:light-dark(#f2f7f6,#122220);--ink:light-dark(#14201f,#e3eeec);--mute:light-dark(#5b6b69,#93a6a3);
+--line:light-dark(#d8e3e1,#24403c);--ac:light-dark(#0f766e,#3cc2b3);--acs:light-dark(#d7efec,#173a36);
+--ok:light-dark(#1d7a3e,#56c983);--okb:light-dark(#e3f4e8,#14301f);--warn:light-dark(#8a6200,#e6b84a);--warnb:light-dark(#fdf3d6,#33290f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+header{padding:20px max(4vw,16px) 8px;max-width:720px;margin:0 auto}
+.home{display:inline-block;font-size:12.5px;color:var(--mute);text-decoration:none;margin-bottom:6px}
+h1{margin:0 0 4px;font-size:22px;line-height:1.3}
+header p{margin:0;color:var(--mute);font-size:13px}
+main{padding:8px max(4vw,16px) 64px;max-width:720px;margin:0 auto}
+section{padding-top:20px}
+h2{font-size:18px;margin:0 0 10px;line-height:1.35}
+h2 small{font-size:12.5px;color:var(--mute);font-weight:400;margin-left:6px}
+p{margin:6px 0}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.card .k{font-size:12px;color:var(--mute)}.card .v{font-size:19px;font-weight:700;line-height:1.3}
+.card.ac{background:var(--acs);border-color:var(--ac)}
+.price{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.price label{font-weight:700}
+input.amt{width:100px;font:inherit;text-align:right;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input.amt.ov{border-color:var(--warn)}
+.u{color:var(--mute);font-size:12.5px}
+.row{display:grid;grid-template-columns:28px 78px minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.row input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ac)}
+.row .w{font-weight:700;color:var(--ac);font-size:13px;line-height:1.4}
+.row .w span{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.row b{display:block;font-size:14.5px}
+.row small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45}
+.row .a{text-align:right;white-space:nowrap}
+.row.paid b{color:var(--mute)}
+.row.paid .w{color:var(--ok)}
+.row.in b::after{content:" 받음";font-size:11.5px;font-weight:700;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--okb);color:var(--ok)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:99px;background:var(--okb);color:var(--ok);white-space:nowrap}
+.chk{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:99px;background:var(--warnb);color:var(--warn);white-space:nowrap}
+.note{color:var(--mute);font-size:12.5px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--panel)}
+button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
+footer{max-width:720px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:12px;color:var(--mute)}
+@media(max-width:480px){.row{grid-template-columns:28px minmax(0,1fr) auto}.row .w{grid-column:2/-1}.row .d{grid-column:2/3}.sum .v{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<a class="home" href="../">‹ 홈</a>
+<h1>낸 돈 · 낼 돈</h1>
+<p>임곡휴먼시아 사면서 나가는 돈을 시간 순서로 모았어요. 내면 왼쪽 칸을 체크하고, 실제 금액이 다르면 숫자를 고치세요. 이 기기에 저장돼요. 단위는 만원.</p>
+</header>
+<main>
+<section>
+<div class="sum">
+<div class="card"><div class="k">지금까지 낸 돈</div><div class="v" id="sPaid">-</div></div>
+<div class="card ac"><div class="k">앞으로 낼 돈</div><div class="v" id="sLeft">-</div></div>
+<div class="card"><div class="k">전부 합치면</div><div class="v" id="sAll">-</div></div>
+</div>
+<div class="price"><label for="price">매매가</label><input class="amt" id="price" inputmode="decimal" autocomplete="off"><span class="u">만원</span><span class="note">계약금·중도금·잔금·취득세·중개보수가 따라 바뀌어요</span></div>
+<p class="note" id="pnote"></p>
+</section>
+<section>
+<h2>목록 <small>체크 = 냈어요</small></h2>
+<div id="list"></div>
+<div class="box"><b>잔금 날 따로 오가는 돈</b> (위 합계에는 안 넣었어요)
+<ul style="margin:6px 0;padding-left:1.3em">
+<li>지금 전세 보증금 2억 3,000만 받기 → 그중 전세대출 1억 8,000만은 그 자리에서 은행에 갚기</li>
+<li>잔금·중도금에 들어가는 돈: 은행 주담대, 부모님 무이자 차용 2억 1,000만, 엄마 증여 1억 500만, 전세 내 몫 5,000만, 예금</li>
+</ul></div>
+<div class="box"><b>입주 뒤 매달</b>: 부모님 차용 상환 87.5만 + 은행 원리금 약 36~42만(대출 6,900~7,900만, 30년). 회사 이자지원 받으면 처음 2년은 약 12만 덜 내요.</div>
+<p><button id="reset" type="button">체크·고친 금액 처음으로</button></p>
+</section>
+</main>
+<footer>계약금·중도금 비율은 약정 내용 기준이고, 날짜와 세금·수수료는 예상이에요. 실제로 낸 금액으로 고쳐 두면 합계가 맞아요. 자세한 일정은 <a href="../imgok/" style="color:var(--ac)">임곡휴먼시아 계약 준비</a>.</footer>
+<script>
+(function(){
+var K='money-ledger-v1',DP=54000;
+// f: 매매가 p로 계산하는 기본값. sign -1 = 돌려받는 돈.
+var R=[
+{id:'pre',w:'12월',ws:'완료',t:'가약정금',m:'집주인(서미애) 계좌',a:1000,paid:1},
+{id:'yak',w:'12월',ws:'완료',t:'약정금 나머지',m:'가약정금 포함 약정금 5,000만',a:4000,paid:1},
+{id:'gift',w:'12/11',ws:'완료',t:'증여세',m:'엄마 증여 1억 500만 신고·납부 (아빠 3,800만과 10년 합산)',a:902.1,paid:1},
+{id:'back',w:'2027.5',ws:'허가 후 계약',t:'약정금 5,000만 돌려받기',m:'본계약 때 약정금은 돌려받고 계약금을 새로 넣어요',a:5000,sign:-1},
+{id:'dep',w:'2027.5',ws:'허가 후 계약',t:'계약금 10%',m:'매매가의 10%',f:function(p){return p*.1}},
+{id:'stamp',w:'2027.5',ws:'계약',t:'매매계약서 인지세',m:'1억~10억 15만, 보통 각자 한 부씩',a:15},
+{id:'taxpro',w:'2027.5',ws:'계약 후',t:'세무사 (자금조달계획서)',m:'모담 견적 33',a:33},
+{id:'mid',w:'중도금일',ws:'약정서 날짜',t:'중도금 20%',m:'매매가의 20%',f:function(p){return p*.2}},
+{id:'lstamp',w:'2027.7',ws:'대출',t:'대출 인지세 (내 몫)',m:'대출 5천만~1억이면 3.5만',a:3.5},
+{id:'bal',w:'2027.9',ws:'잔금일',t:'잔금 70%',m:'매매가의 70%',f:function(p){return p*.7}},
+{id:'acq',w:'2027.9',ws:'잔금일',t:'취득세 + 지방교육세',m:'6억 이하 1% + 교육세 0.1%, 생애최초 감면 −200',f:function(p){var r=p<=60000?1:p<=90000?(p*2/30000-3):3;return Math.max(0,p*r/100*1.1-200)}},
+{id:'law',w:'2027.9',ws:'잔금일',t:'법무사 · 국민주택채권',m:'법무사 약 100 + 채권 할인 약 40',a:140},
+{id:'brk',w:'2027.9',ws:'잔금일',t:'중개보수 + 부가세',m:'상한 0.4% (협의 가능)',f:function(p){return p*.004*1.1}},
+{id:'move',w:'2027.9',ws:'이사',t:'이사비',m:'견적 받으면 고치기',a:150}
+];
+var s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+s.p=s.p||DP;s.ov=s.ov||{};s.pd=s.pd||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+function num(v){v=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(v)?v:0}
+function r1(v){return Math.round(v*10)/10}
+function fmt(v){v=r1(v);var neg=v<0;v=Math.abs(v);var e=Math.floor(v/10000),m=r1(v-e*10000),o=(e?e+'억':'')+(m?(e?' ':'')+m.toLocaleString('ko-KR')+'만':(e?'':'0'));return (neg?'−':'')+o}
+function def(r){return r1(r.f?r.f(s.p):r.a)}
+function amt(r){return r.id in s.ov?s.ov[r.id]:def(r)}
+function paid(r){return r.id in s.pd?s.pd[r.id]:!!r.paid}
+var L=document.getElementById('list');
+L.innerHTML=R.map(function(r){return '<div class="row'+(r.sign<0?' in':'')+'" id="r_'+r.id+'"><input type="checkbox" aria-label="'+r.t+' 냈어요"><div class="w">'+r.w+'<span>'+r.ws+'</span></div><div class="d"><b>'+r.t+'</b><small>'+r.m+'</small></div><div class="a"><input class="amt" inputmode="decimal" autocomplete="off" aria-label="'+r.t+' 금액(만원)"><small class="fm"></small></div></div>'}).join('');
+function draw(){
+var P=0,Lf=0;
+R.forEach(function(r){var el=document.getElementById('r_'+r.id),cb=el.querySelector('input[type=checkbox]'),ia=el.querySelector('input.amt'),v=amt(r),pd=paid(r),sg=r.sign<0?-1:1;
+cb.checked=pd;el.classList.toggle('paid',pd);
+if(document.activeElement!==ia)ia.value=v;ia.classList.toggle('ov',r.id in s.ov);
+el.querySelector('.fm').textContent=(sg<0?'+':'')+fmt(v);
+if(pd)P+=sg*v;else Lf+=sg*v});
+document.getElementById('sPaid').textContent=fmt(P);document.getElementById('sLeft').textContent=fmt(Lf);document.getElementById('sAll').textContent=fmt(P+Lf);
+var pi=document.getElementById('price');if(document.activeElement!==pi)pi.value=s.p;
+document.getElementById('pnote').textContent='매매가 '+fmt(s.p)+' 기준: 계약금 '+fmt(s.p*.1)+' · 중도금 '+fmt(s.p*.2)+' · 잔금 '+fmt(s.p*.7)+'. 테두리가 노란 칸은 직접 고친 금액이에요(지우면 예상값으로 돌아가요).'}
+R.forEach(function(r){var el=document.getElementById('r_'+r.id);
+el.querySelector('input[type=checkbox]').addEventListener('change',function(e){s.pd[r.id]=e.target.checked;save();draw()});
+var ia=el.querySelector('input.amt');
+ia.addEventListener('input',function(){if(ia.value.trim()==='')delete s.ov[r.id];else s.ov[r.id]=num(ia.value);save();draw()});
+ia.addEventListener('blur',draw)});
+var pi=document.getElementById('price');
+pi.addEventListener('input',function(){var v=num(pi.value);if(v>0){s.p=v;save();draw()}});pi.addEventListener('blur',draw);
+document.getElementById('reset').addEventListener('click',function(){s={p:DP,ov:{},pd:{}};save();draw()});
+draw()})();
+</script>
+</body>
+</html>
