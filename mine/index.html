@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1615" media="(prefers-color-scheme: dark)">
+<title>우리 집 · 임곡휴먼시아</title>
+<meta name="build" content="2026-12-12T09:40">
+<script>
+(function(){if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
+var me=document.querySelector('meta[name=build]').content;
+fetch(location.pathname,{cache:'reload'}).then(function(r){return r.text()}).then(function(t){
+var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==me){try{if(sessionStorage.getItem('bld')===m[1])return;sessionStorage.setItem('bld',m[1])}catch(e){}location.reload()}}).catch(function(){})})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1615);--panel:light-dark(#f2f7f6,#122220);--ink:light-dark(#14201f,#e3eeec);--mute:light-dark(#5b6b69,#93a6a3);
+--line:light-dark(#d8e3e1,#24403c);--ac:light-dark(#0f766e,#3cc2b3);--acs:light-dark(#d7efec,#173a36);
+--ok:light-dark(#1d7a3e,#56c983);--okb:light-dark(#e3f4e8,#14301f);--warn:light-dark(#8a6200,#e6b84a);--warnb:light-dark(#fdf3d6,#33290f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+header{padding:20px max(4vw,16px) 8px;max-width:720px;margin:0 auto}
+.home{display:inline-block;font-size:12.5px;color:var(--mute);text-decoration:none;margin-bottom:6px}
+h1{margin:0 0 4px;font-size:22px;line-height:1.3}
+header p{margin:0;color:var(--mute);font-size:13px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs div{max-width:720px;margin:0 auto;padding:8px max(4vw,16px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+main{padding:8px max(4vw,16px) 64px;max-width:720px;margin:0 auto}
+section{padding-top:22px;scroll-margin-top:52px}
+h2{font-size:18px;margin:0 0 10px;line-height:1.35}
+h2 small{font-size:12.5px;color:var(--mute);font-weight:400;margin-left:6px}
+h3{font-size:14.5px;margin:18px 0 4px;color:var(--ac)}
+p{margin:6px 0}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:600px){.sum{grid-template-columns:repeat(4,1fr)}}
+.card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.card .k{font-size:12px;color:var(--mute)}.card .v{font-size:18px;font-weight:700;line-height:1.3}
+.card .s{font-size:12px;color:var(--mute)}
+.card.ac{background:var(--acs);border-color:var(--ac)}
+dl.info{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;margin:12px 0 0;font-size:13.5px}
+dl.info dt{color:var(--mute)}dl.info dd{margin:0}
+.inputs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin:8px 0}
+@media(min-width:600px){.inputs{grid-template-columns:repeat(3,1fr)}}
+.inputs label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mute);gap:2px}
+input.amt{width:100%;font:inherit;text-align:right;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row input.amt{width:96px}
+input.amt.ov{border-color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+td small{display:block;color:var(--mute);font-size:12px}
+.row{display:grid;grid-template-columns:28px 74px minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.row input[type=checkbox],.todo input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ac)}
+.row .w{font-weight:700;color:var(--ac);font-size:13px;line-height:1.4}
+.row .w span{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.row b{display:block;font-size:14.5px}
+.row small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45}
+.row small.src{color:var(--ac)}
+.row .a{text-align:right;white-space:nowrap}
+.row .a small{text-align:right}
+.row.paid b{color:var(--mute);text-decoration:line-through}
+.row.paid .w{color:var(--ok)}
+.todo{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.todo span small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45}
+.todo.done>span>b,.todo.done>span>:first-child{color:var(--mute);text-decoration:line-through}
+.phase{display:flex;justify-content:space-between;align-items:baseline}
+.phase .cnt{font-size:12px;color:var(--mute)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:99px;background:var(--okb);color:var(--ok);white-space:nowrap}
+.chk{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:99px;background:var(--warnb);color:var(--warn);white-space:nowrap}
+.now{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:99px;background:var(--ac);color:var(--bg);white-space:nowrap}
+.note{color:var(--mute);font-size:12.5px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--panel)}
+.box.warn{background:var(--warnb);border-color:transparent}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
+footer{max-width:720px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+<a class="home" href="../">‹ 홈</a>
+<h1>우리 집 · 임곡휴먼시아</h1>
+<p>약정한 이 집 하나만 보는 페이지예요. 할 일, 들어갈 돈, 매달 나갈 돈을 순서대로 모았어요. 체크와 고친 숫자는 이 기기에 저장돼요. 단위는 만원.</p>
+</header>
+<nav class="tabs"><div><a href="#now">한눈에</a><a href="#todo">할 일</a><a href="#flow">돈 나가는 순서</a><a href="#fund">자금 구성</a><a href="#month">매달</a><a href="#ask">확인할 것</a></div></nav>
+<main>
+
+<section id="now">
+<div class="sum">
+<div class="card ac"><div class="k">매매가</div><div class="v" id="cPrice">-</div><div class="s">약정 완료 12/10</div></div>
+<div class="card"><div class="k">은행 대출</div><div class="v" id="cLoan">-</div><div class="s" id="cLoanS"></div></div>
+<div class="card"><div class="k">입주 후 매달</div><div class="v" id="cMonth">-</div><div class="s" id="cMonthS"></div></div>
+<div class="card"><div class="k">할 일</div><div class="v" id="cTodo">-</div><div class="s" id="cTodoS"></div></div>
+</div>
+<dl class="info">
+<dt>집</dt><dd>안양 동안구 비산동 임곡휴먼시아 205동 2층 202호 (임곡로 16)</dd>
+<dt>면적</dt><dd>전용 46.78㎡ · 2007년 · 올수리</dd>
+<dt>매도인</dt><dd>서미애 (등기부 12/2 확인: 근저당·압류 없음, 전세 없음)</dd>
+<dt>잔금</dt><dd>2027년 8월 말~9월 (집주인 보유 2년 8/21 이후) · 약정서 날짜로 확정</dd>
+<dt>규제</dt><dd>토지거래허가구역 → 4월 허가 신청 → 5월 본계약 → 2년 실거주</dd>
+</dl>
+</section>
+
+<section id="todo">
+<h2>할 일 체크리스트 <small>누르면 체크돼요</small></h2>
+<div id="todos"></div>
+</section>
+
+<section id="flow">
+<h2>돈 나가는 순서 <small>언제, 얼마, 어디서</small></h2>
+<p class="note">냈으면 왼쪽 칸을 체크하고, 실제 금액이 다르면 숫자를 고치세요. 노란 테두리는 직접 고친 칸이에요(지우면 예상값으로 돌아가요). "어디서"는 아래 자금 구성 숫자로 자동 계산돼요.</p>
+<div class="sum" style="margin:10px 0">
+<div class="card"><div class="k">낸 돈</div><div class="v" id="sPaid">-</div></div>
+<div class="card"><div class="k">앞으로 낼 돈</div><div class="v" id="sLeft">-</div></div>
+<div class="card"><div class="k">전부 (집값+비용)</div><div class="v" id="sAll">-</div></div>
+<div class="card"><div class="k">남는 비상금</div><div class="v" id="sReserve">-</div></div>
+</div>
+<div id="list"></div>
+<div class="box"><b>잔금 날 따로 오가는 돈</b> (위 합계에는 안 넣었어요)<br>지금 전세 보증금 2억 3,000 받기 → 그중 <b>전세대출 1억 8,000은 그 자리에서 은행에 상환</b>, 내 몫 5,000은 내 통장으로 → 잔금에 넣기.</div>
+</section>
+
+<section id="fund">
+<h2>자금 구성 <small>숫자를 바꾸면 전부 다시 계산돼요</small></h2>
+<div class="inputs">
+<label>매매가<input class="amt" data-k="p" inputmode="decimal"></label>
+<label>계약금 %<input class="amt" data-k="dp" inputmode="decimal"></label>
+<label>중도금 %<input class="amt" data-k="mp" inputmode="decimal"></label>
+<label>예금·주식 (증여 빼고)<input class="amt" data-k="sav" inputmode="decimal"></label>
+<label>전세 내 몫<input class="amt" data-k="jeon" inputmode="decimal"></label>
+<label>엄마 증여 (받음)<input class="amt" data-k="gift" inputmode="decimal"></label>
+<label>엄마 무이자 차용<input class="amt" data-k="fam" inputmode="decimal"></label>
+<label>비상금으로 남길 돈<input class="amt" data-k="res" inputmode="decimal"></label>
+<label>은행 금리 %<input class="amt" data-k="rate" inputmode="decimal"></label>
+</div>
+<div class="bar" id="bar"></div>
+<div class="legend" id="legend"></div>
+<table id="fundT"></table>
+<h3>부대비용</h3>
+<table id="costT"></table>
+<p class="note">은행 대출은 모자라는 돈을 1천만 단위로 올려 잡고, 올린 만큼은 비상금으로 남겨요. 증여세 902만 1천은 12/11에 내 돈으로 이미 냈어요.</p>
+</section>
+
+<section id="month">
+<h2>입주 후 매달 나가는 돈</h2>
+<table id="monthT"></table>
+<p class="note" id="monthN"></p>
+</section>
+
+<section id="ask">
+<h2>아직 확인할 것</h2>
+<div class="box warn">
+<b>은행 (전세대출 연장할 때, 2월)</b><br>
+· 투기과열지구 3억 넘는 집을 사면 전세대출 회수 규정이 있어요. <b>잔금 날 같은 날 전액 상환</b>이면 괜찮은지<br>
+· 중도상환수수료, 만기 전 상환 절차, 보증기관(HUG·HF·SGI)에 따로 할 일<br><br>
+<b>지금 전세</b><br>
+· 묵시적 갱신 후 통보하면 3개월 뒤 종료가 맞는지, 그때 중개수수료는 집주인 부담인지<br><br>
+<b>세무사·법무사</b><br>
+· 엄마 차용 2억 1,000 무이자 구조 (적정이자 기준 약 2억 1,739만 이하), 차용증 확정일자<br>
+· 생애최초 취득세 감면(최대 200만) 조건과 3개월 내 전입<br><br>
+<b>구청·중개사</b><br>
+· 토허구역 2027년 연장 여부(12월 발표), 허가 처리 기간(약 15일), 실거주 시작 시점<br>
+· 약정금 5,000이 계약금에 포함되는지, 중도금 비율·날짜
+</div>
+</section>
+
+<p style="margin-top:20px"><button id="reset">체크·고친 숫자 처음으로</button></p>
+</main>
+<footer>참고용 정리예요. 세금·대출·토허 규정은 자주 바뀌니 노란 표시는 꼭 확인하세요. 예전 비교·협상 자료는 홈의 "예전 자료"에 있어요.</footer>
+
+<script>
+(function(){
+var K='mine-v1';
+var D={p:54000,dp:10,mp:20,sav:13000,jeon:5000,gift:10500,fam:21000,res:500,rate:4.834,yak:5000,gtax:902.1,yrs:30};
+var s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+s.v=s.v||{};s.ov=s.ov||{};s.pd=s.pd||{};s.td=s.td||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+function V(k){return k in s.v?s.v[k]:D[k]}
+function num(v){v=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(v)?v:0}
+function r1(v){return Math.round(v*10)/10}
+function fmt(v){v=r1(v);var neg=v<0;v=Math.abs(v);var e=Math.floor(v/10000),m=r1(v-e*10000),o=(e?e+'억':'')+(m?(e?' ':'')+m.toLocaleString('ko-KR')+'만':(e?'':'0'));return (neg?'−':'')+o}
+function pmt(P,ratePct,yrs){var r=ratePct/100/12,n=yrs*12;return r?P*r/(1-Math.pow(1+r,-n)):P/n}
+
+/* ---------- 할 일 ---------- */
+var T=[
+{h:'12월 · 지금',now:1,it:[
+['약정서 서명, 약정금 5,000 보내기','12/6 가약정 1,000 + 12/10 4,000, 서미애 명의 계좌',1],
+['증여세 신고·납부 (902만 1천)','12/11 홈택스 완료',1],
+['약정서 사본, 이체 영수증, 증여세 신고서·납부확인서 PDF 한 폴더에 보관','허가 신청과 자금조달계획서 증빙으로 써요'],
+['12/28까지 지금 집주인에게 아무 말 안 하기','묵시적 갱신. 새 계약서는 쓰지 않기'],
+['토허구역 2027년 연장 발표 확인','동안구 지정이 2026년 말까지라 12월 중 발표']]},
+{h:'1~3월 · 준비',it:[
+['세무사와 엄마 차용 2억 1,000 구조 확정','무이자, 매년 원금 5% 상환(20년), 매달 자동이체'],
+['차용증 작성 + 확정일자','허가 신청 전에. 송금은 잔금 1~2주 전'],
+['2월: 전세대출 1억 8,000 연장','"8월 말 집 사면서 잔금 날 전액 상환 예정"이라고 말하고 아래 확인할 것 같이 물어보기'],
+['허가 신청 서류 모으기','잔고증명, 원천징수영수증, 증여세 신고서, 차용증, 토지취득자금 조달계획서']]},
+{h:'4월 · 허가',it:[
+['토지거래허가 신청','처리 약 15일. 보완 요청 안 오게 숫자와 증빙 금액 1원까지 맞추기']]},
+{h:'5월 · 본계약',it:[
+['본계약 전 등기부 다시 떼기','새 근저당·가압류 없는지'],
+['허가 후 본계약, 계약금 맞추기','약정금 5,000 포함 계약금 10%, 소유자 본인 계좌'],
+['계약 후 30일 안 실거래 신고 + 자금조달계획서','중개사무소와 같이'],
+['지금 집주인에게 퇴거 통보 (문자)','잔금일보다 3개월 넘게 앞서. "8월 ○일 나가고 그날 보증금 받고 싶어요"']]},
+{h:'중도금 · 6~7월',it:[
+['중도금 보내기','약정서 날짜대로, 소유자 본인 계좌'],
+['주담대 금리 다시 비교하고 신청','잔금 4~6주 전. 허가서·계약서 들고 2~3곳. 지금 1순위는 카카오뱅크(중도상환수수료 없음)'],
+['회사 이자지원 신청 서류 확인','인정 원금 6,000 × 금리 × 50%, 24개월'],
+['예금·주식 현금화','7월 안에'],
+['법무사 견적 (생애최초 감면 포함), 이사업체 예약','']]},
+{h:'8월 · 잔금 직전',it:[
+['엄마 차용금 2억 1,000 송금','잔금 1~2주 전, 엄마 본인 계좌 → 내 계좌, 차용증 금액 그대로'],
+['지금 집주인에게 보증금 나눠 보내 달라고 부탁','1억 8,000은 전세대출 은행으로, 5,000은 내 통장으로']]},
+{h:'잔금일',it:[
+['아침에 등기부 한 번 더','',],
+['보증금 받기 → 전세대출 상환 → 잔금 → 등기·취득세 → 이사','이 순서를 같은 날. 오전 보증금, 오후 잔금'],
+['관리비·공과금 잔금일 기준 정산','']]},
+{h:'입주 후',it:[
+['전입신고','14일 안. 생애최초 감면은 3개월 안 전입'],
+['엄마 상환 자동이체 시작 (매달 87.5)','이체 기록이 증여가 아니라는 증거'],
+['2년 실거주 지키기','토허 허가 조건']]}
+];
+var TD=document.getElementById('todos'),html='',ti=0;
+T.forEach(function(g,gi){html+='<h3 class="phase"><span>'+g.h+(g.now?' <span class="now">지금</span>':'')+'</span><span class="cnt" id="pc'+gi+'"></span></h3>';
+g.it.forEach(function(x){var id='t'+(ti++);x.id=id;html+='<label class="todo" id="'+id+'"><input type="checkbox"><span><b>'+x[0]+'</b>'+(x[1]?'<small>'+x[1]+'</small>':'')+'</span></label>'})});
+TD.innerHTML=html;
+function tdone(x){return x.id in s.td?s.td[x.id]:!!x[2]}
+T.forEach(function(g){g.it.forEach(function(x){document.querySelector('#'+x.id+' input').addEventListener('change',function(e){s.td[x.id]=e.target.checked;save();draw()})})});
+
+/* ---------- 돈 흐름 ---------- */
+var R=[
+{id:'pre',w:'12/6',ws:'완료',t:'가약정금',m:'서미애 계좌',a:1000,paid:1,src:'예금'},
+{id:'yak',w:'12/10',ws:'완료',t:'약정금 나머지',m:'누적 약정금 5,000',a:4000,paid:1,src:'엄마 증여'},
+{id:'gtax',w:'12/11',ws:'완료',t:'증여세',m:'엄마 증여 1억 500 + 아빠 3,800 합산',a:902.1,paid:1,src:'예금'},
+{id:'dep',w:'2027.5',ws:'본계약',t:'계약금 나머지',m:'계약금 10% − 약정금 5,000',f:function(v){return Math.max(0,v.p*v.dp/100-v.yak)},pool:['gift','sav']},
+{id:'stamp',w:'2027.5',ws:'본계약',t:'매매계약서 인지세',m:'1억~10억 15',a:15,pool:['gift','sav']},
+{id:'taxpro',w:'2027.5',ws:'본계약 후',t:'세무사 (자금조달계획서)',m:'모담 견적',a:33,pool:['gift','sav']},
+{id:'mid',w:'중도금일',ws:'약정서 날짜',t:'중도금',m:'매매가 × 중도금 %',f:function(v){return v.p*v.mp/100},pool:['gift','sav']},
+{id:'bal',w:'잔금일',ws:'8월 말~9월',t:'잔금',m:'매매가 − 계약금 − 중도금',f:function(v){return v.p*(1-v.dp/100-v.mp/100)},pool:['gift','sav','jeon','fam','bank'],bal:1},
+{id:'acq',w:'잔금일',ws:'법무사',t:'취득세 + 지방교육세',m:'6억 이하 1% + 0.1%, 생애최초 −200',f:function(v){var p=v.p,r=p<=60000?1:p<=90000?(Math.round((p*2/30000-3)*100)/100):3;return Math.max(0,p*r/100*1.1-200)},pool:['sav','gift','jeon','fam','bank']},
+{id:'law',w:'잔금일',ws:'법무사',t:'법무사 · 국민주택채권',m:'약 100 + 채권 할인 약 40',a:140,pool:['sav','gift','jeon','fam','bank']},
+{id:'brk',w:'잔금일',ws:'중개사',t:'중개보수 + 부가세',m:'0.4% 상한, 협의 가능',f:function(v){return v.p*(v.p<90000?.004:.005)*1.1},pool:['sav','gift','jeon','fam','bank']},
+{id:'lst',w:'잔금일',ws:'은행',t:'대출 인지세 (내 몫)',m:'5천~1억 3.5',f:function(v,L){return L<=5000?0:L<=10000?3.5:L<=100000?7.5:17.5},pool:['sav','gift','jeon','fam','bank']},
+{id:'move',w:'이사',ws:'잔금일',t:'이사비',m:'견적 받으면 고치기',a:150,pool:['sav','gift','jeon','fam','bank']}
+];
+var NM={gift:'엄마 증여',sav:'예금',jeon:'전세 내 몫',fam:'엄마 차용',bank:'은행'};
+var COL={sav:'#0f766e',gift:'#3a9d8f',jeon:'#7cc4b8',fam:'#d29a2a',bank:'#6a7fd1'};
+function vals(){var v={};for(var k in D)v[k]=V(k);return v}
+function base(r,v,L){return r1(r.f?r.f(v,L||0):r.a)}
+function amt(r,v,L){return r.id in s.ov?s.ov[r.id]:base(r,v,L)}
+function paid(r){return r.id in s.pd?s.pd[r.id]:!!r.paid}
+
+function calc(){
+var v=vals();
+// 1차: 은행 대출 추정 (인지세가 대출에 따라 바뀌어서 두 번 계산)
+var L=0,out;
+for(var it=0;it<3;it++){
+ var need=0;R.forEach(function(r){need+=amt(r,v,L)});
+ var have=v.sav+v.gift+v.jeon+v.fam-v.res;
+ var short=Math.max(0,need-have);
+ var Ln=short>0?Math.min(Math.ceil(short/1000)*1000,v.p):0;
+ if(Ln===L&&it>0)break;L=Ln}
+// 배분
+var pot={sav:v.sav-v.res,gift:v.gift,jeon:v.jeon,fam:v.fam,bank:L};
+var order=R.filter(function(r){return !r.bal}).concat(R.filter(function(r){return r.bal}));
+var res={};order.forEach(function(r){var a=amt(r,v,L),src=[];
+ if(r.src){var k=r.src==='예금'?'sav':'gift';pot[k]-=a;src.push([k,a])}
+ else{var left=a;r.pool.forEach(function(k){if(left<=0.001||pot[k]<=0)return;var t=Math.min(pot[k],left);pot[k]-=t;left-=t;src.push([k,t])});if(left>0.05)src.push(['sav',left])}
+ res[r.id]={r:r,a:a,src:src}});
+var rows=R.map(function(r){return res[r.id]});
+var reserve=v.res+Math.max(0,pot.sav)+Math.max(0,pot.gift)+Math.max(0,pot.jeon)+Math.max(0,pot.fam)+Math.max(0,pot.bank);
+var cost=0;rows.forEach(function(x){if(['dep','mid','bal','pre','yak'].indexOf(x.r.id)<0)cost+=x.a});
+return {v:v,L:L,rows:rows,reserve:reserve,cost:cost}}
+
+var Lst=document.getElementById('list');
+Lst.innerHTML=R.map(function(r){return '<div class="row" id="r_'+r.id+'"><input type="checkbox" aria-label="'+r.t+' 냈어요"><div class="w">'+r.w+'<span>'+r.ws+'</span></div><div class="d"><b>'+r.t+'</b><small>'+r.m+'</small><small class="src"></small></div><div class="a"><input class="amt" inputmode="decimal" autocomplete="off" aria-label="'+r.t+' 금액(만원)"><small class="fm"></small></div></div>'}).join('');
+R.forEach(function(r){var el=document.getElementById('r_'+r.id);
+ el.querySelector('input[type=checkbox]').addEventListener('change',function(e){s.pd[r.id]=e.target.checked;save();draw()});
+ var ia=el.querySelector('input.amt');
+ ia.addEventListener('input',function(){if(ia.value.trim()==='')delete s.ov[r.id];else s.ov[r.id]=num(ia.value);save();draw()});
+ ia.addEventListener('blur',draw)});
+document.querySelectorAll('.inputs input').forEach(function(i){var k=i.dataset.k;
+ i.addEventListener('input',function(){if(i.value.trim()==='')delete s.v[k];else s.v[k]=num(i.value);save();draw()});
+ i.addEventListener('blur',draw)});
+document.getElementById('reset').addEventListener('click',function(){s={v:{},ov:{},pd:{},td:{}};save();draw()});
+
+function draw(){
+var c=calc(),v=c.v,L=c.L;
+// inputs
+document.querySelectorAll('.inputs input').forEach(function(i){if(document.activeElement!==i)i.value=V(i.dataset.k);i.classList.toggle('ov',i.dataset.k in s.v)});
+// ledger
+var P=0,Lf=0;
+c.rows.forEach(function(x){var r=x.r,el=document.getElementById('r_'+r.id),cb=el.querySelector('input[type=checkbox]'),ia=el.querySelector('input.amt'),pd=paid(r);
+ cb.checked=pd;el.classList.toggle('paid',pd);
+ if(document.activeElement!==ia)ia.value=x.a;ia.classList.toggle('ov',r.id in s.ov);
+ el.querySelector('.fm').textContent=fmt(x.a);
+ el.querySelector('.src').textContent='← '+x.src.filter(function(q){return q[1]>0.05}).map(function(q){return NM[q[0]]+' '+fmt(q[1])}).join(' + ');
+ if(pd)P+=x.a;else Lf+=x.a});
+document.getElementById('sPaid').textContent=fmt(P);document.getElementById('sLeft').textContent=fmt(Lf);document.getElementById('sAll').textContent=fmt(P+Lf);
+document.getElementById('sReserve').textContent=fmt(c.reserve);
+// fund table
+var used={sav:0,gift:0,jeon:0,fam:0,bank:0};c.rows.forEach(function(x){x.src.forEach(function(q){used[q[0]]+=q[1]})});
+var parts=[['sav','예금·주식','부대비용·증여세 포함, 비상금 '+fmt(c.reserve)+' 남김'],['gift','엄마 증여','12/11 신고 끝'],['jeon','전세 내 몫','잔금 날 보증금에서'],['fam','엄마 무이자 차용','매년 5% 상환, 20년'],['bank','은행 주택담보대출','대출 '+fmt(L)+' 중, 30년 '+v.rate+'%']];
+var tot=0;parts.forEach(function(q){tot+=used[q[0]]});
+document.getElementById('fundT').innerHTML='<tr><th>어디서</th><th class="n">쓰는 돈</th><th class="n">비율</th></tr>'+parts.map(function(q){return '<tr><td>'+q[1]+'<small>'+q[2]+'</small></td><td class="n">'+fmt(used[q[0]])+'</td><td class="n">'+Math.round(used[q[0]]/tot*100)+'%</td></tr>'}).join('')+'<tr class="tot"><td>집값 + 부대비용 + 증여세</td><td class="n">'+fmt(tot)+'</td><td></td></tr>';
+document.getElementById('bar').innerHTML=parts.map(function(q){return '<i style="width:'+(used[q[0]]/tot*100)+'%;background:'+COL[q[0]]+'"></i>'}).join('');
+document.getElementById('legend').innerHTML=parts.map(function(q){return '<span><i style="background:'+COL[q[0]]+'"></i>'+q[1]+'</span>'}).join('');
+// cost table
+var cr=c.rows.filter(function(x){return ['dep','mid','bal','pre','yak'].indexOf(x.r.id)<0&&x.a>0});
+document.getElementById('costT').innerHTML=cr.map(function(x){return '<tr><td>'+x.r.t+'<small>'+x.r.m+'</small></td><td class="n">'+fmt(x.a)+'</td></tr>'}).join('')+'<tr class="tot"><td>합계 (증여세 포함)</td><td class="n">'+fmt(c.cost)+'</td></tr>';
+// monthly
+var bank=pmt(L,v.rate,v.yrs),fam=v.fam*0.05/12,sub=Math.min(L,6000)*v.rate/100*0.5/12,tm=bank+fam;
+document.getElementById('monthT').innerHTML='<tr><td>은행 원리금<small>'+fmt(L)+', '+v.rate+'%, 30년 원리금균등</small></td><td class="n">'+r1(bank)+'만</td></tr><tr><td>엄마 차용 상환<small>'+fmt(v.fam)+' × 5% ÷ 12</small></td><td class="n">'+r1(fam)+'만</td></tr><tr class="tot"><td>합계<small>실수령 450만의 '+Math.round(tm/450*100)+'%</small></td><td class="n">'+r1(tm)+'만</td></tr><tr><td>회사 이자지원 (처음 2년)<small>min(대출, 6,000) × 금리 × 50% ÷ 12</small></td><td class="n">−'+r1(sub)+'만</td></tr>';
+document.getElementById('monthN').textContent='처음 2년은 약 '+r1(tm-sub)+'만, 3년차부터 '+r1(tm)+'만. 대출이 작아서 중도상환수수료 없는 상품이면 성과급·여윳돈으로 먼저 갚는 게 이자를 제일 많이 줄여요.';
+// cards
+document.getElementById('cPrice').textContent=fmt(v.p);
+document.getElementById('cLoan').textContent=fmt(L);document.getElementById('cLoanS').textContent='4~6월에 금리 다시 비교';
+document.getElementById('cMonth').textContent=Math.round(tm)+'만';document.getElementById('cMonthS').textContent='처음 2년 약 '+Math.round(tm-sub)+'만';
+// todos
+var all=0,dn=0;T.forEach(function(g,gi){var a=0,d=0;g.it.forEach(function(x){var on=tdone(x);a++;if(on)d++;var el=document.getElementById(x.id);el.classList.toggle('done',on);el.querySelector('input').checked=on});document.getElementById('pc'+gi).textContent=d+' / '+a;all+=a;dn+=d});
+document.getElementById('cTodo').textContent=dn+' / '+all;
+var nx=null;T.some(function(g){return g.it.some(function(x){if(!tdone(x)){nx=x[0];return true}})});
+document.getElementById('cTodoS').textContent=nx?'다음: '+nx:'다 했어요';
+}
+draw()})();
+</script>
+</body>
+</html>
